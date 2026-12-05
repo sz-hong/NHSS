@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHSS 神經熱插拔睡眠系統</title>
+<meta name="description" content="人文新注目－社會設計 第六組：NHSS 神經熱插拔睡眠系統">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#ffffff; --card:#ffffff; --line:rgba(37,99,235,.18);
+  --text:#1e3a8a; --muted:#516aa3; --blue:#2563eb; --dawn:#f5b700; --mint:#0ea5e9; --rose:#d98a00;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 520px at 92% 4%,#eaf2ff 0%,transparent 60%),#fff}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--glow,0);background:radial-gradient(900px 500px at 20% 110%,rgba(37,99,235,.09),transparent 65%)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:110px 0 30px;position:relative}
+h2{font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:.02em;margin-bottom:44px;display:flex;align-items:center;gap:16px}
+h2 .no{font-size:15px;font-weight:900;color:#fff;background:var(--blue);border-radius:99px;padding:2px 14px;letter-spacing:.1em}
+h3{font-size:20px;font-weight:700}
+sup{font-size:.7em;color:var(--blue)}
+.icon{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 10px 30px rgba(37,99,235,.08);transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 18px 40px rgba(37,99,235,.18)}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}section{padding-top:80px}}
+@media(max-width:620px){.row{grid-template-columns:1fr auto;row-gap:6px}.row .track{grid-column:1/-1;order:3}}
+ul.dots{list-style:none;color:var(--muted);margin-top:12px}
+ul.dots li{position:relative;padding-left:18px;margin:6px 0}
+ul.dots li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:56px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav b{font-weight:900;letter-spacing:.08em;color:var(--blue);margin-right:8px;white-space:nowrap}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:4px 2px;border-bottom:2px solid transparent;transition:.25s}
+nav a:hover,nav a.on{color:var(--text);border-color:var(--dawn);font-weight:700}
+#bar{position:fixed;top:56px;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--dawn));width:0;z-index:51}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 60px;isolation:isolate}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent);mask-image:linear-gradient(180deg,#000 65%,transparent)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.kicker{display:inline-block;background:var(--dawn);color:var(--text);font-weight:900;letter-spacing:.14em;font-size:15px;margin-bottom:16px;padding:3px 14px;border-radius:99px}
+h1{font-size:clamp(40px,7vw,84px);line-height:1.12;font-weight:900;background:linear-gradient(120deg,#1d4ed8 20%,#60a5fa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{display:block;font-size:.5em;font-weight:900;margin-top:6px}
+.meta{margin-top:34px;color:var(--muted);font-size:16px}
+.meta b{color:var(--text)}
+.members{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.members span{border:1px solid var(--blue);background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;color:var(--text)}
+.members i{font-style:normal;color:var(--blue);margin-right:6px;font-size:12px}
+.band-svg{width:100%;max-width:480px;margin:auto;display:block;filter:drop-shadow(0 26px 30px rgba(37,99,235,.28));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.pulse{animation:pulse 2.2s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+
+/* stats */
+.stat{text-align:center}
+.stat .big{font-size:clamp(46px,6vw,72px);font-weight:900;line-height:1;background:linear-gradient(135deg,#1d4ed8,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .big em{font-style:normal;font-size:.5em;margin-left:4px}
+.stat h3{margin-top:12px}
+.ring{width:150px;height:150px;margin:0 auto 14px;display:block}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .tr{stroke:rgba(37,99,235,.12)}
+.ring .fg{stroke:var(--dawn);stroke-dasharray:377;stroke-dashoffset:377;transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1) .3s;transform:rotate(-90deg);transform-origin:center}
+.in .ring .fg{stroke-dashoffset:calc(377 - 377 * var(--p) / 100)}
+.dots57{width:150px;height:150px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(8,1fr);gap:7px;align-content:center}
+.dots57 i{width:100%;aspect-ratio:1;border-radius:50%;background:var(--dawn);opacity:0;transform:scale(.2);transition:opacity .4s,transform .4s;transition-delay:calc(var(--k) * 28ms + .3s)}
+.in .dots57 i{opacity:1;transform:none}
+.ecg{stroke-dasharray:70;stroke-dashoffset:70;animation:ecg 2.2s linear infinite}
+@keyframes ecg{0%{stroke-dashoffset:70}60%,100%{stroke-dashoffset:0}}
+.z{opacity:0;animation:zup 3.9s ease-out infinite;transform-box:fill-box}
+@keyframes zup{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(34px,-80px)}}
+@keyframes seq{0%,22%,100%{border-color:var(--line);box-shadow:0 4px 14px rgba(37,99,235,.07);transform:none}8%,14%{border-color:var(--dawn);box-shadow:0 0 0 4px rgba(245,183,0,.4);transform:translateY(-4px)}}
+.arch.in .node{animation:seq 6s ease-in-out infinite;animation-delay:calc(var(--i) * .6s)}
+.steps.in .step{animation:seq 4.5s ease-in-out infinite;animation-delay:calc(var(--i) * 1.4s)}
+@keyframes blink{50%{background:rgba(217,138,0,.14)}}
+.stop-list.in span{animation:blink 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
+.in .sky .orb{animation:orbpulse 2.4s ease-in-out 3s infinite}
+@keyframes orbpulse{50%{box-shadow:0 0 44px var(--dawn)}}
+.chart{margin-top:22px}
+.row{display:grid;grid-template-columns:130px 1fr 70px;gap:14px;align-items:center;margin:14px 0}
+.row .lab{font-size:14px;color:var(--muted)}
+.track{height:26px;background:rgba(37,99,235,.1);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--mint));transition:width 1.8s cubic-bezier(.2,.8,.2,1) .3s}
+.fill.warm{background:linear-gradient(90deg,#ffd93b,var(--dawn))}
+.in .fill{width:var(--w)}
+.row .val{font-weight:900;font-size:20px}
+
+/* timeline */
+.sky{height:10px;border-radius:99px;background:linear-gradient(90deg,#1d4ed8,#60a5fa 55%,#fde68a 85%,var(--dawn));margin-bottom:28px;position:relative}
+.sky .orb{position:absolute;top:-9px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#bfdbfe);box-shadow:0 0 22px #60a5fa;border:2px solid #fff;left:0;transition:left 3s ease,background 3s,box-shadow 3s}
+.in .sky .orb{left:calc(100% - 28px);background:radial-gradient(circle at 35% 35%,#fff,var(--dawn));box-shadow:0 0 28px var(--dawn)}
+.lane-t{display:grid;grid-template-columns:110px repeat(3,1fr);gap:16px;align-items:stretch}
+.lane-t .h{font-weight:900;color:var(--blue);text-align:center;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+.lane-t .l{display:flex;align-items:center;font-weight:700;color:var(--blue)}
+.lane-t .card{padding:20px;font-size:15px;color:var(--muted)}
+@media(max-width:800px){.lane-t{grid-template-columns:1fr}.lane-t .h.empty{display:none}.lane-t .l{margin-top:16px}}
+
+/* table */
+.tbl{width:100%;overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--blue);font-size:14px;letter-spacing:.1em;background:rgba(37,99,235,.07)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .3s}
+tbody tr:hover{background:rgba(37,99,235,.05)}
+tr.me{background:linear-gradient(90deg,rgba(245,183,0,.28),rgba(37,99,235,.06))}
+tr.me td:first-child{font-weight:900;color:var(--blue)}
+td:first-child{font-weight:700;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* swot */
+.swot{grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){.swot{grid-template-columns:1fr}}
+.sw{position:relative;overflow:hidden}
+.sw .ltr{position:absolute;right:16px;top:-14px;font-size:120px;font-weight:900;opacity:.08;line-height:1}
+.sw h3{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sw.S{border-top:3px solid var(--blue)}.sw.W{border-top:3px solid var(--mint)}.sw.O{border-top:3px solid #1d4ed8}.sw.T{border-top:3px solid var(--dawn)}
+.sw.S h3{color:var(--blue)}.sw.W h3{color:var(--mint)}.sw.O h3{color:#1d4ed8}.sw.T h3{color:var(--rose)}
+
+/* product */
+.prod{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+@media(max-width:900px){.prod{grid-template-columns:1fr}}
+.prod svg{width:100%;height:auto}
+.legend{list-style:none}
+.legend li{display:flex;gap:14px;margin:0 0 18px;align-items:flex-start}
+.legend .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--dawn);color:var(--text);font-weight:900;display:grid;place-items:center;font-size:14px}
+.legend b{display:block}
+.legend span{color:var(--muted);font-size:15px}
+.flowline{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr auto 1fr auto 1.1fr;gap:12px;align-items:center}
+@media(max-width:900px){.arch{grid-template-columns:1fr}.arch .arr{transform:rotate(90deg);justify-self:center}}
+.arch .col{display:grid;gap:14px}
+.node{background:#fff;box-shadow:0 4px 14px rgba(37,99,235,.07);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:center}
+.node b{display:block}
+.node span{font-size:13px;color:var(--muted)}
+.node.hot{border-color:var(--dawn);box-shadow:0 0 30px rgba(245,183,0,.35)}
+.arr{width:46px;height:20px;position:relative}
+.arr svg{width:100%;height:100%}
+.arr path{stroke:var(--blue);stroke-width:2.4;fill:none;stroke-dasharray:6 6;animation:dash 1s linear infinite}
+
+/* feedback */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding-top:42px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:24px;top:-18px;width:40px;height:40px;border-radius:50%;background:var(--dawn);display:grid;place-items:center;font-weight:900;color:var(--text)}
+.stop-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stop-list span{display:flex;align-items:center;gap:8px;border:1px solid var(--rose);color:var(--rose);border-radius:99px;padding:6px 16px;font-size:15px}
+.stop-list .icon{width:18px;height:18px}
+
+/* evidence */
+.big2{font-size:clamp(54px,8vw,96px);font-weight:900;line-height:1;color:var(--blue)}
+.big2 small{font-size:.32em;color:var(--muted);margin-left:8px}
+.range{position:absolute;top:0;height:100%;background:var(--dawn);opacity:.9;border-radius:6px;left:77.1%;width:12.8%}
+.track.rel{position:relative}
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.chain span.b{background:rgba(37,99,235,.1);border:1px solid var(--blue);padding:6px 14px;border-radius:99px;font-size:14px}
+.chain i{color:var(--rose);font-style:normal}
+
+/* team + refs */
+.refs{font-size:13px;color:var(--muted);columns:2;column-gap:40px}
+@media(max-width:800px){.refs{columns:1}}
+.refs li{list-style:none;margin-bottom:12px;break-inside:avoid;word-break:break-word}
+.refs a{color:var(--blue)}
+footer{padding:60px 0;text-align:center;color:var(--muted);font-size:13px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.fill{width:var(--w)}.ring .fg{stroke-dashoffset:calc(377 - 377 * var(--p) / 100)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3.5l2.5-7 4 14 3-10 2 3H22"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+</svg>
+
+<div id="bar"></div>
+<nav>
+  <div class="wrap">
+    <b>NHSS</b>
+    <a href="#problem">社會問題</a>
+    <a href="#goals">計畫目標</a>
+    <a href="#flow">使用流程</a>
+    <a href="#compare">產品比較</a>
+    <a href="#product">產品外觀</a>
+    <a href="#arch">系統架構</a>
+    <a href="#feedback">睡眠回饋</a>
+    <a href="#evidence">科學依據</a>
+    <a href="#swot">SWOT</a>
+    <a href="#eval">評估</a>
+    <a href="#team">分工</a>
+    <a href="#refs">資料來源</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="eeg"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">人文新注目－社會設計</div>
+      <h1>NHSS<small>神經熱插拔睡眠系統</small></h1>
+      <p class="meta">指導老師：<b>林忠勳 老師</b>　｜　第六組</p>
+      <div class="members">
+        <span><i>D1249373</i>洪紹禎</span>
+        <span><i>D1249271</i>黃宇珩</span>
+        <span><i>D1249875</i>高鐿軒</span>
+        <span><i>D1156932</i>宋程文</span>
+        <span><i>D1342228</i>陳彥誠</span>
+      </div>
+    </div>
+    <svg class="band-svg" viewBox="0 0 440 320" role="img" aria-label="NHSS 頭戴裝置示意圖">
+      <defs><linearGradient id="bandg" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+      <path d="M40 200 Q220 60 400 200" fill="none" stroke="url(#bandg)" stroke-width="42" stroke-linecap="round"/>
+      <path d="M40 200 Q220 60 400 200" fill="none" stroke="#dbeafe" stroke-opacity=".8" stroke-width="40" stroke-linecap="round" stroke-dasharray="2 5"/>
+      <rect x="168" y="96" width="104" height="44" rx="14" fill="#fff" stroke="#2563eb" stroke-width="3" transform="rotate(-1 220 118)"/>
+      <circle cx="195" cy="118" r="5" fill="#2563eb"/><circle cx="245" cy="118" r="5" fill="#2563eb"/>
+      <circle cx="220" cy="118" r="7" fill="#f5b700"/>
+      <circle class="pulse" cx="220" cy="118" r="10" fill="#f5b700"/>
+      <g fill="#fff"><circle cx="84" cy="190" r="6"/><circle cx="356" cy="190" r="6"/></g>
+      <path id="hp" class="flowline" d="M220 150 Q220 230 330 270" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      <circle r="6" fill="#f5b700"><animateMotion dur="2.4s" repeatCount="indefinite" path="M220 150 Q220 230 330 270"/></circle>
+      <circle r="6" fill="#f5b700"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M220 150 Q220 230 330 270"/></circle>
+      <rect x="320" y="240" width="90" height="56" rx="12" fill="#1d4ed8"/>
+      <path class="ecg" d="M335 268h14l6-12 8 24 6-16 5 4h22" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-family="Noto Sans TC,sans-serif" font-weight="900" fill="#2563eb">
+        <text class="z" x="300" y="110" font-size="26">Z</text>
+        <text class="z" x="300" y="110" font-size="20" style="animation-delay:1.3s">z</text>
+        <text class="z" x="300" y="110" font-size="16" style="animation-delay:2.6s">z</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 01 問題 -->
+<section id="problem">
+  <div class="wrap">
+    <h2><span class="no">01</span>社會問題與設計動機</h2>
+    <div class="grid g3">
+      <div class="card stat reveal">
+        <div class="dots57" id="dots57" aria-hidden="true"></div>
+        <div class="big"><span data-count="57">0</span><em>人</em></div>
+        <h3>思考交接<sup>[8]</sup></h3>
+      </div>
+      <div class="card stat reveal" style="--d:.15s">
+        <svg class="ring" viewBox="0 0 140 140"><circle class="tr" cx="70" cy="70" r="60"/><circle class="fg" cx="70" cy="70" r="60" style="--p:18.1"/></svg>
+        <div class="big"><span data-count="18.1" data-dec="1">0</span><em>%</em></div>
+        <h3>維持睡眠困難<sup>[1]</sup></h3>
+      </div>
+      <div class="card stat reveal" style="--d:.3s">
+        <svg class="ring" viewBox="0 0 140 140"><circle class="tr" cx="70" cy="70" r="60"/><circle class="fg" cx="70" cy="70" r="60" style="--p:15.4"/></svg>
+        <div class="big"><span data-count="15.4" data-dec="1">0</span><em>%</em></div>
+        <h3>入睡困難<sup>[1]</sup></h3>
+      </div>
+    </div>
+    <div class="card reveal chart" style="margin-top:22px">
+      <h3>單晚實驗：平均入睡時間（分鐘）<sup>[8]</sup></h3>
+      <div class="row"><span class="lab">寫待辦事項</span><div class="track"><div class="fill" style="--w:63%"></div></div><span class="val"><span data-count="15.8" data-dec="1">0</span></span></div>
+      <div class="row"><span class="lab">寫已完成事項</span><div class="track"><div class="fill warm" style="--w:100%"></div></div><span class="val"><span data-count="25.1" data-dec="1">0</span></span></div>
+    </div>
+    <p class="note">18.1% 為美國成人經常難以維持睡眠，15.4% 為經常難以入睡。</p>
+  </div>
+</section>
+
+<!-- 02 目標 -->
+<section id="goals">
+  <div class="wrap">
+    <h2><span class="no">02</span>計畫目標</h2>
+    <div class="grid g3">
+      <div class="card reveal">
+        <svg class="icon" style="width:44px;height:44px;color:var(--blue)"><use href="#i-note"/></svg>
+        <h3 style="margin-top:14px">思考交接</h3>
+        <ul class="dots"><li>建立睡前輸入流程，記錄問題、已有想法與判斷條件</li><li>由外部主機接續比較方案，交回候選方向、取捨與理由</li></ul>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <svg class="icon" style="width:44px;height:44px;color:var(--blue)"><use href="#i-wave"/></svg>
+        <h3 style="margin-top:14px">神經活動監測</h3>
+        <ul class="dots"><li>記錄睡眠期間的腦波，整理夜間變化並標記值得回顧的時段</li><li>醒後可對照睡眠紀錄與自身感受，並查看訊號品質</li></ul>
+      </div>
+      <div class="card reveal" style="--d:.3s">
+        <svg class="icon" style="width:44px;height:44px;color:var(--mint)"><use href="#i-moon"/></svg>
+        <h3 style="margin-top:14px">睡眠回饋</h3>
+        <ul class="dots"><li>探索依睡眠狀態提供使用者事前同意的有限回饋</li><li>睡眠支持與夢境引導各自設定，兩種模式皆可獨立停止</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 流程 -->
+<section id="flow">
+  <div class="wrap">
+    <h2><span class="no">03</span>使用流程</h2>
+    <div class="reveal">
+      <div class="sky"><div class="orb"></div></div>
+      <div class="lane-t">
+        <div class="h empty"></div>
+        <div class="h"><svg class="icon"><use href="#i-note"/></svg>睡前設定</div>
+        <div class="h"><svg class="icon"><use href="#i-moon"/></svg>睡中並行</div>
+        <div class="h"><svg class="icon"><use href="#i-sun"/></svg>醒後回顧</div>
+
+        <div class="l">思考協助</div>
+        <div class="card">交出還沒想完的問題，輸入問題、現有方案與判斷條件</div>
+        <div class="card">主機沿著交接條件比較與推演，保留理由及資訊缺口</div>
+        <div class="card">查閱推演摘要，選擇採用、修正或延伸，自己決定下一步</div>
+
+        <div class="l">睡眠互動</div>
+        <div class="card">選擇是否監測，另選睡眠支持或夢境引導</div>
+        <div class="card">頭戴裝置記錄腦波，主機依設定管理回饋</div>
+        <div class="card">查看夜間變化、標記時段及回饋紀錄，回顧夢境感受</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 比較 -->
+<section id="compare">
+  <div class="wrap">
+    <h2><span class="no">04</span>市售睡眠設備與 NHSS 比較</h2>
+    <div class="tbl reveal">
+      <table>
+        <thead><tr><th>產品</th><th>形式</th><th>主要功能</th></tr></thead>
+        <tbody>
+          <tr><td>Withings Sleep Analyzer</td><td>床墊下感測器</td><td>放在床墊下，使用時無須配戴。記錄睡眠週期、心率與鼾聲，醒後查閱</td></tr>
+          <tr><td>Muse S Athena</td><td>腦波頭戴裝置</td><td>以腦波追蹤睡眠階段，並提供依腦波變化調整的聲音回饋</td></tr>
+          <tr><td>Hatch Restore 3</td><td>床邊聲光設備</td><td>可設定睡前放鬆聲光、睡眠音效及日出鬧鐘，協助建立作息</td></tr>
+          <tr class="me"><td>NHSS</td><td>頭戴裝置＋外部主機</td><td>主機夜間接續使用者交代的問題，頭戴裝置同時記錄腦波。醒後分開查看兩份結果</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">市售產品資料來源：Withings、Muse、Hatch 官網。</p>
+  </div>
+</section>
+
+<!-- 05 產品 -->
+<section id="product">
+  <div class="wrap">
+    <h2><span class="no">05</span>產品外觀設計</h2>
+    <div class="prod reveal">
+      <svg viewBox="0 0 640 380" role="img" aria-label="NHSS 頭戴裝置與外部主機示意圖">
+        <defs>
+          <linearGradient id="b2" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+          <linearGradient id="h2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+        </defs>
+        <!-- headband -->
+        <path d="M30 220 Q170 90 310 220" fill="none" stroke="url(#b2)" stroke-width="40" stroke-linecap="round"/>
+        <path d="M30 220 Q170 90 310 220" fill="none" stroke="#dbeafe" stroke-opacity=".7" stroke-width="38" stroke-linecap="round" stroke-dasharray="2 5"/>
+        <rect x="122" y="118" width="96" height="40" rx="12" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+        <circle cx="146" cy="138" r="5" fill="#2563eb"/><circle cx="170" cy="138" r="5" fill="#2563eb"/><circle cx="194" cy="138" r="5" fill="#2563eb"/>
+        <circle cx="62" cy="207" r="6" fill="#fff"/><circle cx="278" cy="207" r="6" fill="#fff"/>
+        <!-- signal -->
+        <path class="flowline" d="M310 220 C380 220 380 190 440 190" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+        <circle r="6" fill="#f5b700"><animateMotion dur="2s" repeatCount="indefinite" path="M310 220 C380 220 380 190 440 190"/></circle>
+        <circle r="6" fill="#f5b700"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M310 220 C380 220 380 190 440 190"/></circle>
+        <!-- host -->
+        <rect x="440" y="120" width="170" height="150" rx="22" fill="url(#h2)" stroke="#93c5fd" stroke-width="2"/>
+        <rect x="462" y="144" width="60" height="44" rx="8" fill="none" stroke="#fff" stroke-width="2.4"/>
+        <path class="ecg" d="M476 176l6-12 8 20 6-14 4 6h10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#dbeafe" stroke-width="2" stroke-linecap="round"><path d="M548 156h40M548 172h40M548 188h28"/></g>
+        <circle cx="486" cy="236" r="9" fill="#f5b700"/><circle cx="486" cy="236" r="9" fill="none" stroke="#f5b700" class="pulse"/>
+        <rect x="514" y="228" width="76" height="16" rx="8" fill="rgba(255,255,255,.12)"/>
+        <!-- badges -->
+        <g font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="15" text-anchor="middle">
+          <circle cx="60" cy="150" r="15" fill="#f5b700"/><text x="60" y="156" fill="#1e3a8a">1</text>
+          <circle cx="170" cy="86" r="15" fill="#f5b700"/><text x="170" y="92" fill="#1e3a8a">2</text>
+          <circle cx="525" cy="100" r="15" fill="#f5b700"/><text x="525" y="106" fill="#1e3a8a">3</text>
+          <circle cx="486" cy="296" r="15" fill="#f5b700"/><text x="486" y="302" fill="#1e3a8a">4</text>
+        </g>
+        <path d="M60 165v28M170 101v17M525 115v28" stroke="#f5b700" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path d="M486 281v-36" stroke="#f5b700" stroke-width="1.5" stroke-dasharray="3 3"/>
+      </svg>
+      <ol class="legend" style="list-style:none">
+        <li><div class="n">1</div><div><b>頭戴裝置</b><span>柔性織帶與乾式感測接觸面</span></div></li>
+        <li><div class="n">2</div><div><b>感測模組</b><span>腦波感測模組與動作感測，傳送訊號供主機判讀</span></div></li>
+        <li><div class="n">3</div><div><b>外部主機</b><span>邊緣運算模組，處理睡眠資料與 AI 推演</span></div></li>
+        <li><div class="n">4</div><div><b>回饋輸出模組</b><span>前瞻配置，由主機管理授權與暫停</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 06 架構 -->
+<section id="arch">
+  <div class="wrap">
+    <h2><span class="no">06</span>系統架構與實作方法</h2>
+    <div class="arch reveal">
+      <div class="col">
+        <div class="node"><svg class="icon" style="color:var(--blue)"><use href="#i-wave"/></svg><b>頭戴裝置</b><span>腦波感測、動作感測</span></div>
+        <div class="node"><b>ADC</b><span>類比數位轉換</span></div>
+      </div>
+      <div class="arr"><svg viewBox="0 0 46 20"><path d="M2 10h38M32 3l8 7-8 7"/></svg></div>
+      <div class="col">
+        <div class="node hot"><svg class="icon" style="color:var(--blue)"><use href="#i-chip"/></svg><b>外部主機</b><span>邊緣運算模組</span></div>
+        <div class="node"><b>睡眠分期推估</b><span>以 PSG 專家判讀作對照</span></div>
+        <div class="node"><b>AI 推演</b><span>依交接條件比較方案</span></div>
+      </div>
+      <div class="arr"><svg viewBox="0 0 46 20"><path d="M2 10h38M32 3l8 7-8 7"/></svg></div>
+      <div class="col">
+        <div class="node"><svg class="icon" style="color:var(--mint)"><use href="#i-sun"/></svg><b>醒後回顧</b><span>夜間變化與標記時段</span></div>
+        <div class="node"><b>推演摘要</b><span>候選方案、理由、資訊缺口</span></div>
+        <div class="node"><b>回饋輸出</b><span>授權與暫停由主機管理</span></div>
+      </div>
+    </div>
+    <p class="note">PSG：多項睡眠檢查。</p>
+  </div>
+</section>
+
+<!-- 07 回饋 -->
+<section id="feedback">
+  <div class="wrap">
+    <h2><span class="no">07</span>前瞻功能：睡眠回饋</h2>
+    <div class="grid g2" style="margin-bottom:44px">
+      <div class="card reveal">
+        <svg class="icon" style="width:40px;height:40px;color:var(--mint)"><use href="#i-moon"/></svg>
+        <h3 style="margin-top:12px">睡眠支持</h3>
+        <ul class="dots"><li>以放鬆與睡眠穩定為研究目標</li><li>閉環聲音研究顯示可改變部分睡眠腦波活動<sup>[10]</sup></li></ul>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <svg class="icon" style="width:40px;height:40px;color:var(--blue)"><use href="#i-book"/></svg>
+        <h3 style="margin-top:12px">夢境引導</h3>
+        <ul class="dots"><li>使用者預先選主題</li><li>Dormio 提供入睡階段以聲音線索探索夢境主題的例子<sup>[7]</sup></li></ul>
+      </div>
+    </div>
+    <h3 style="margin-bottom:34px">回饋控制</h3>
+    <div class="steps reveal">
+      <div class="card step"><h3>量測睡眠狀態</h3></div>
+      <div class="card step"><h3>檢查授權與訊號</h3></div>
+      <div class="card step"><h3>依設定回饋或暫停</h3></div>
+    </div>
+    <div class="stop-list reveal">
+      <span><svg class="icon"><use href="#i-wave"/></svg>訊號不足</span>
+      <span><svg class="icon"><use href="#i-sun"/></svg>出現覺醒跡象</span>
+      <span><svg class="icon"><use href="#i-ban"/></svg>使用者停止</span>
+    </div>
+  </div>
+</section>
+
+<!-- 08 科學依據 -->
+<section id="evidence">
+  <div class="wrap">
+    <h2><span class="no">08</span>科學依據</h2>
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3>穿戴式腦波與睡眠分期<sup>[9]</sup></h3>
+        <div class="big2" style="margin-top:14px"><span data-count="83.5" data-dec="1">0</span>%<small>± 6.4%</small></div>
+        <div class="row" style="grid-template-columns:1fr;margin-top:18px">
+          <div class="track rel"><div class="fill" style="--w:83.5%"></div><div class="range"></div></div>
+        </div>
+        <p class="note" style="margin-top:6px">25 人同時配戴研究頭環與多項睡眠檢查設備，頭環自動睡眠分期準確率。</p>
+        <div class="chain">
+          <span class="b">乾式電極感測</span><i>→</i><span class="b">標記訊號品質</span><i>→</i><span class="b">估計睡眠階段</span><i>→</i><span class="b">與專家判讀比對</span>
+        </div>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <h3>AI 如何接續思考<sup>[11]</sup></h3>
+        <div class="grid" style="margin-top:20px">
+          <div class="node" style="text-align:left"><b>01 保存交接資料</b><span>記下問題、原始草稿和本人設定的條件</span></div>
+          <div class="node" style="text-align:left"><b>02 檢索相關筆記</b><span>從有授權的資料找出相關片段，連同限制交給模型</span></div>
+          <div class="node" style="text-align:left"><b>03 交回可查閱的摘要</b><span>列出候選方案、理由及仍缺的資訊，供使用者檢視</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card reveal">
+        <h3>Dormio<sup>[7]</sup></h3>
+        <ul class="dots"><li>探索在入睡階段以提示引導特定夢境主題</li></ul>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <h3>REM 睡眠對話<sup>[6]</sup></h3>
+        <div class="big2" style="font-size:56px;margin-top:6px"><span data-count="36">0</span><small>人研究</small></div>
+        <ul class="dots"><li>部分 REM 試次可接收簡單問題並回應</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 SWOT -->
+<section id="swot">
+  <div class="wrap">
+    <h2><span class="no">09</span>SWOT 分析</h2>
+    <div class="grid swot">
+      <div class="card sw S reveal"><div class="ltr">S</div><h3>優勢</h3>
+        <ul class="dots"><li>兩軌可獨立使用，也可同時啟用</li><li>醒後取得推演與睡眠兩份紀錄</li></ul></div>
+      <div class="card sw W reveal" style="--d:.12s"><div class="ltr">W</div><h3>弱點</h3>
+        <ul class="dots"><li>交接不完整，AI 可能偏離原意</li><li>配戴鬆動或雜訊可能影響腦波判讀</li></ul></div>
+      <div class="card sw O reveal" style="--d:.24s"><div class="ltr">O</div><h3>機會</h3>
+        <ul class="dots"><li>從學習、創作等日常思考任務切入</li><li>結合睡眠研究與互動設計擴展功能</li></ul></div>
+      <div class="card sw T reveal" style="--d:.36s"><div class="ltr">T</div><h3>威脅</h3>
+        <ul class="dots"><li>草稿、腦波與夢境偏好涉及隱私</li><li>過度依賴建議或提示干擾休息</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 優缺點 -->
+<section id="tradeoff">
+  <div class="wrap">
+    <h2><span class="no">10</span>系統設計的優缺點</h2>
+    <div class="tbl reveal">
+      <table>
+        <thead><tr><th></th><th style="color:var(--blue)">優點</th><th style="color:var(--rose)">限制</th></tr></thead>
+        <tbody>
+          <tr><td>外部思考</td>
+            <td><b>交回可追溯的結果</b><ul class="dots"><li>清楚區分原始想法和系統建議</li><li>睡眠變化可與醒後感受對照</li></ul></td>
+            <td><b>判讀可能出錯</b><ul class="dots"><li>AI 可能誤解問題或使用者條件</li><li>配戴或雜訊可能使訊號不完整</li></ul></td></tr>
+          <tr><td>使用控制</td>
+            <td><b>可依需求選擇</b><ul class="dots"><li>外部思考與睡眠監測各自開關</li><li>回饋需事先選擇，也可分開停止</li></ul></td>
+            <td><b>資料與休息干擾</b><ul class="dots"><li>草稿與睡眠資料須分開授權</li><li>回饋可能干擾休息，需評估停止條件</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 評估 -->
+<section id="eval">
+  <div class="wrap">
+    <h2><span class="no">11</span>成效評估指標</h2>
+    <div class="grid g4">
+      <div class="card reveal"><svg class="icon" style="width:38px;height:38px;color:var(--blue)"><use href="#i-clock"/></svg>
+        <h3 style="margin-top:12px">接續效率</h3><ul class="dots"><li>比較只留筆記與使用思考交接時，醒後花多久才能開始下一步</li></ul></div>
+      <div class="card reveal" style="--d:.1s"><svg class="icon" style="width:38px;height:38px;color:var(--mint)"><use href="#i-check"/></svg>
+        <h3 style="margin-top:12px">推演品質</h3><ul class="dots"><li>比較只留筆記與 AI 推演，檢查是否遵守原先條件、附上依據及標出資訊缺口</li></ul></div>
+      <div class="card reveal" style="--d:.2s"><svg class="icon" style="width:38px;height:38px;color:var(--blue)"><use href="#i-wave"/></svg>
+        <h3 style="margin-top:12px">訊號與分期</h3><ul class="dots"><li>以專家判讀的 PSG 為參考，比較分期一致性和可用訊號比例</li></ul></div>
+      <div class="card reveal" style="--d:.3s"><svg class="icon" style="width:38px;height:38px;color:var(--rose)"><use href="#i-ban"/></svg>
+        <h3 style="margin-top:12px">可控與干擾</h3><ul class="dots"><li>模擬訊號不足、覺醒與手動停止，後續比較有無回饋時的中斷情形與醒後感受</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 效益 -->
+<section id="benefit">
+  <div class="wrap">
+    <h2><span class="no">12</span>預估社會效益</h2>
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3 style="color:var(--blue)">量化</h3>
+        <div class="grid" style="margin-top:16px">
+          <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-clock"/></svg><b>思考接續效率</b><span>醒後至開始下一步的時間；重新整理、補充或重做的次數</span></div>
+          <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-chart"/></svg><b>紀錄可用性與負擔</b><span>有效睡眠訊號占比、可回顧的夜數；設定所需時間、回饋停止次數</span></div>
+        </div>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <h3 style="color:#1d4ed8">質化</h3>
+        <div class="grid" style="margin-top:16px">
+          <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-moon"/></svg><b>放下未完成事項</b><span>是否比較願意先去睡；醒後能否理解理由並保有判斷權</span></div>
+          <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-sliders"/></svg><b>理解並掌控睡眠資訊</b><span>能否把夜間紀錄與自身感受對照；是否清楚掌握監測及回饋開關</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 附件 -->
+<section id="team">
+  <div class="wrap">
+    <h2><span class="no">附件一</span>組員分工</h2>
+    <div class="tbl reveal">
+      <table>
+        <thead><tr><th>系級</th><th>學號</th><th>姓名</th><th>分工</th></tr></thead>
+        <tbody>
+          <tr><td>資訊四丙</td><td>D1249373</td><td>洪紹禎</td><td>簡報製作、口頭報告</td></tr>
+          <tr><td>資訊四丙</td><td>D1249875</td><td>高鐿軒</td><td>整理資料、簡報製作</td></tr>
+          <tr><td>資訊四丙</td><td>D1249271</td><td>黃宇珩</td><td>整理資料、簡報製作</td></tr>
+          <tr><td>外文四甲</td><td>D1156932</td><td>宋程文</td><td>口頭報告</td></tr>
+          <tr><td>統計三乙</td><td>D1342228</td><td>陳彥誠</td><td>口頭報告</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="refs">
+  <div class="wrap">
+    <h2><span class="no">資料來源</span></h2>
+    <ul class="refs reveal">
+      <li>[1] Ng et al. (2026). Short Sleep Duration and Sleep Difficulties Among Adults: United States, 2024. NCHS Data Brief 559. <a href="https://www.cdc.gov/nchs/products/databriefs/db559.htm" target="_blank" rel="noopener">https://www.cdc.gov/nchs/products/databriefs/db559.htm</a></li>
+      <li>[2] Van Dongen et al. (2003). The cumulative cost of additional wakefulness. Sleep 26(2), 117–126. <a href="https://doi.org/10.1093/sleep/26.2.117" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/26.2.117</a></li>
+      <li>[3] Vyazovskiy et al. (2011). Local sleep in awake rats. Nature 472, 443–447. <a href="https://doi.org/10.1038/nature10009" target="_blank" rel="noopener">https://doi.org/10.1038/nature10009</a></li>
+      <li>[4] Willett et al. (2023). A high-performance speech neuroprosthesis. Nature 620, 1031–1036. <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-023-06377-x</a></li>
+      <li>[5] Rasch et al. (2007). Odor cues during slow-wave sleep prompt declarative memory consolidation. Science 315, 1426–1429. <a href="https://doi.org/10.1126/science.1138581" target="_blank" rel="noopener">https://doi.org/10.1126/science.1138581</a></li>
+      <li>[6] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">https://doi.org/10.1016/j.cub.2021.01.026</a></li>
+      <li>[7] Haar Horowitz et al. (2020). Dormio: A targeted dream incubation device. Consciousness and Cognition, 83, 102938. <a href="https://doi.org/10.1016/j.concog.2020.102938" target="_blank" rel="noopener">https://doi.org/10.1016/j.concog.2020.102938</a></li>
+      <li>[8] Scullin et al. (2018). The effects of bedtime writing on difficulty falling asleep. J Exp Psychol Gen, 147(1), 139–146. <a href="https://doi.org/10.1037/xge0000374" target="_blank" rel="noopener">https://doi.org/10.1037/xge0000374</a></li>
+      <li>[9] Arnal et al. (2020). The Dreem Headband compared to polysomnography. Sleep, 43(11), zsaa097. <a href="https://doi.org/10.1093/sleep/zsaa097" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/zsaa097</a></li>
+      <li>[10] Ngo et al. (2013). Auditory closed-loop stimulation of the sleep slow oscillation enhances memory. Neuron. <a href="https://doi.org/10.1016/j.neuron.2013.03.006" target="_blank" rel="noopener">https://doi.org/10.1016/j.neuron.2013.03.006</a></li>
+      <li>[11] Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>人文新注目－社會設計　第六組</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var d57 = document.getElementById('dots57');
+  for(var k = 0; k < 57; k++){ var d = document.createElement('i'); d.style.setProperty('--k', k); d57.appendChild(d); }
+  document.querySelectorAll('.arch .node').forEach(function(n,i){ n.style.setProperty('--i', i); });
+  document.querySelectorAll('.steps .step').forEach(function(n,i){ n.style.setProperty('--i', i); });
+  document.querySelectorAll('.stop-list span').forEach(function(n,i){ n.style.setProperty('--i', i); });
+  /* reveal + count-up */
+  function countUp(el){
+    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || 0, 10);
+    if(reduce){ el.textContent = target.toFixed(dec); return; }
+    var t0 = null, dur = 1800;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(dec);
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, {threshold: .18});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* nav highlight + progress + dawn glow */
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var bar = document.getElementById('bar');
+  function onScroll(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    bar.style.width = (p * 100) + '%';
+    document.body.style.setProperty('--glow', Math.min(1, p * 1.2).toFixed(3));
+    var y = h.scrollTop + 120, cur = -1;
+    secs.forEach(function(s, i){ if(s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  /* hero EEG canvas */
+  var cv = document.getElementById('eeg'), ctx = cv.getContext('2d'), W, H, dpr;
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size(); window.addEventListener('resize', size);
+  var waves = [
+    {a: 26, f: .010, s: .8, y: .30, c: '37,99,235', w: 2},
+    {a: 18, f: .017, s: 1.3, y: .50, c: '96,165,250', w: 2},
+    {a: 34, f: .006, s: .5, y: .70, c: '147,197,253', w: 2},
+    {a: 12, f: .031, s: 1.9, y: .85, c: '37,99,235', w: 1.4}
+  ];
+  function draw(t){
+    ctx.clearRect(0, 0, W, H);
+    waves.forEach(function(w){
+      ctx.beginPath();
+      for(var x = 0; x <= W; x += 4){
+        var burst = Math.sin(x * .004 + t * .0004 * w.s) * .5 + .5;
+        var y = H * w.y + Math.sin(x * w.f + t * .001 * w.s) * w.a * (.4 + burst)
+              + Math.sin(x * w.f * 3.1 + t * .0017 * w.s) * w.a * .25;
+        if(x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(' + w.c + ',.55)';
+      ctx.lineWidth = w.w; ctx.stroke();
+    });
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
