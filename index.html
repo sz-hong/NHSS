@@ -144,6 +144,31 @@ img.zoom{cursor:zoom-in}
 .ar::after{content:"";position:absolute;right:3px;top:50%;margin-top:-5px;border-left:7px solid var(--c);border-top:5px solid transparent;border-bottom:5px solid transparent}
 .pl::before{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:var(--c);font-size:20px}
 @keyframes dashx{to{border-top-color:transparent}}
+
+.archgrid{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start}
+.archimg{position:relative;margin:0;aspect-ratio:2/3;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(37,99,235,.08);background:#fff}
+.archimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.archimg .sta{position:absolute;left:14px;transform:translateY(-50%);width:32px;height:32px;border-radius:9px;color:#fff;font-weight:900;display:grid;place-items:center;background:var(--blue);box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.archimg .sta.b{background:var(--mint)}.archimg .sta.c{background:#1d4ed8}
+.archimg.in .sta{animation:stap 3.6s ease-in-out infinite}
+.archimg.in .sta.b{animation-delay:1.2s}.archimg.in .sta.c{animation-delay:2.4s}
+.archimg .pulse{position:absolute;left:50%;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid var(--dawn);opacity:0}
+.archimg.in .pulse{animation:pr 2.4s ease-out infinite}
+@keyframes pr{0%{transform:scale(.3);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+@keyframes stap{0%,26%,100%{box-shadow:0 6px 16px rgba(37,99,235,.3);transform:translateY(-50%) scale(1)}10%{box-shadow:0 0 0 4px var(--dawn);transform:translateY(-50%) scale(1.14)}}
+@media(max-width:900px){.archgrid{grid-template-columns:1fr}.archimg{max-width:340px;margin:0 auto}}
+.impl{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.istep{position:relative;padding:14px 14px 20px;text-align:left}
+.istep img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:14px}
+.istep .isn{position:absolute;top:24px;left:24px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 14px rgba(37,99,235,.35)}
+.istep h3{font-size:18px;margin:0 0 6px}.istep p{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.istep:not(:last-child)::after{content:"";position:absolute;right:-20px;top:30%;border-left:12px solid var(--blue);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.impl.in .istep{animation:istepglow 12s ease-in-out infinite;animation-delay:calc(var(--i) * 3s)}
+.impl.in .istep .isn{animation:isnglow 12s ease-in-out infinite;animation-delay:calc(var(--i) * 3s)}
+@keyframes istepglow{0%,24%{box-shadow:0 0 0 3px var(--dawn),0 18px 38px rgba(245,183,0,.28);transform:translateY(-6px)}30%,100%{transform:none}}
+@keyframes isnglow{0%,24%{background:var(--dawn);color:#1f3b6e}30%,100%{background:var(--blue);color:#fff}}
+@media(max-width:1000px){.impl{grid-template-columns:repeat(2,1fr)}.istep:not(:last-child)::after{display:none}}
+@media(max-width:620px){.impl{grid-template-columns:1fr}}
 .order{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(245,183,0,.16);border-left:5px solid var(--dawn);border-radius:12px;padding:12px 18px;font-size:15px}
 .order b{margin-right:6px}.order i{font-style:normal;color:var(--blue);font-weight:900}
 @media(max-width:900px){.acells{grid-template-columns:1fr}.ar,.pl{height:22px}.ar::before{left:50%;right:auto;top:2px;bottom:10px;border-top:0;border-left:2px dashed var(--c)}.ar::after{right:auto;left:50%;top:auto;bottom:2px;margin:0 0 0 -5px;border:5px solid transparent;border-top:7px solid var(--c);border-bottom:0}}
@@ -303,6 +328,7 @@ body.present.idle{cursor:none}
     <a href="#compare">產品比較</a>
     <a href="#product">產品外觀</a>
     <a href="#arch">系統架構</a>
+    <a href="#impl">實作方法</a>
     <a href="#feedback">睡眠回饋</a>
     <a href="#evidence">科學依據</a>
     <a href="#swot">SWOT</a>
@@ -463,21 +489,41 @@ body.present.idle{cursor:none}
 <!-- 06 架構 -->
 <section id="arch">
   <div class="wrap">
-    <h2><span class="no">06</span>系統架構與實作方法</h2>
-    <div class="arch reveal">
+    <h2><span class="no">06</span>系統架構</h2>
+    <div class="archgrid">
+      <figure class="archimg reveal">
+        <img class="zoom" src="assets/arch-overview.jpg" alt="頭戴裝置、床邊主機與平板的系統示意圖">
+        <i class="pulse" style="top:30%"></i><i class="pulse" style="top:56%;animation-delay:1.1s"></i>
+        <span class="sta a" style="top:12%">A</span><span class="sta b" style="top:44%">B</span><span class="sta c" style="top:78%">C</span>
+      </figure>
+      <div>
+<div class="arch reveal">
       <div class="arow ra"><div class="ahead"><i>A</i><b>頭戴裝置與資料傳輸</b><em>腦波量測構想 <sup>[3]</sup></em></div><div class="acells"><div class="node cell"><b>乾式電極＋動作感測</b><span>電極量測頭皮電位差；三軸加速度標記翻身</span></div><span class="ar"></span><div class="node cell"><b>類比前端＋ADC</b><span>差動放大與濾波；將微弱電位轉為數位資料</span></div><span class="ar"></span><div class="node cell"><b>封包與時間戳</b><span>同步腦波和動作資料；以低功耗無線送至主機</span></div><span class="ar"></span><div class="node cell"><b>床邊主機接收</b><span>整理訊號順序並標記缺漏；交給下方睡眠互動流程</span></div></div></div>
       <div class="arow rb"><div class="ahead"><i>B</i><b>主機｜睡眠互動</b><em>訊號品質、分期推估及回饋控制 <sup>[3][4][5]</sup></em></div><div class="acells"><div class="node cell"><b>訊號品質檢查</b><span>標記晃動、接觸不良與缺訊；低品質片段列為不確定</span></div><span class="ar"></span><div class="node cell"><b>睡眠特徵與分期</b><span>參考 N2 的紡錘波、N3 的慢波等特徵，估計階段</span></div><span class="ar"></span><div class="node cell"><b>醒後睡眠紀錄</b><span>提供睡眠階段、訊號品質與值得回顧的時段</span></div><span class="pl"></span><div class="node cell"><b>可選聲音回饋</b><span>分期後另判斷授權與狀態；訊號不足或手動停止即暫停</span></div></div></div>
       <div class="arow rc"><div class="ahead"><i>C</i><b>主機｜外部思考</b><em>與睡眠訊號分開處理 <sup>[6]</sup></em></div><div class="acells"><div class="node cell"><b>睡前交接</b><span>輸入問題、草稿與限制</span></div><span class="ar"></span><div class="node cell"><b>檢索相關資料</b><span>擷取已授權筆記片段</span></div><span class="ar"></span><div class="node cell"><b>AI 整理方案</b><span>產出選項、理由及資訊缺口</span></div><span class="ar"></span><div class="node cell"><b>醒後推演摘要</b><span>查看來源並自行決定下一步</span></div></div></div>
-      <div class="order"><b>實作順序</b><span>資料重播</span><i>→</i><span>頭戴裝置訊號量測</span><i>→</i><span>雙軌整合</span><i>→</i><span>回饋停止情境模擬</span></div>
+        <p class="note">ADC 為類比數位轉換。睡眠分期推估將以多項睡眠檢查（PSG）的專家判讀作對照。</p>
+      </div>
     </div>
-    <p class="note">ADC 為類比數位轉換。睡眠分期推估將以多項睡眠檢查（PSG）的專家判讀作對照。</p>
+  </div>
+</section>
+
+<!-- 07 實作方法 -->
+<section id="impl">
+  <div class="wrap">
+    <h2><span class="no">07</span>實作方法</h2>
+    <div class="impl reveal">
+      <div class="istep card" style="--i:0"><img class="zoom" src="assets/impl-1.jpg" alt="資料重播"><i class="isn">1</i><h3>資料重播</h3><p>先以既有睡眠資料重播，驗證訊號品質檢查與睡眠分期流程</p></div>
+      <div class="istep card" style="--i:1"><img class="zoom" src="assets/impl-2.jpg" alt="頭戴裝置訊號量測"><i class="isn">2</i><h3>頭戴裝置訊號量測</h3><p>實測腦波與動作訊號，確認封包傳輸與時間戳同步</p></div>
+      <div class="istep card" style="--i:2"><img class="zoom" src="assets/impl-3.jpg" alt="雙軌整合"><i class="isn">3</i><h3>雙軌整合</h3><p>睡眠互動與外部思考分開處理，再於床邊主機整合</p></div>
+      <div class="istep card" style="--i:3"><img class="zoom" src="assets/impl-4.jpg" alt="回饋停止情境模擬"><i class="isn">4</i><h3>回饋停止情境模擬</h3><p>模擬訊號不足或手動停止，確認回饋立即暫停</p></div>
+    </div>
   </div>
 </section>
 
 <!-- 07 回饋 -->
 <section id="feedback">
   <div class="wrap">
-    <h2><span class="no">07</span>前瞻功能：睡眠回饋</h2>
+    <h2><span class="no">08</span>前瞻功能：睡眠回饋</h2>
     <div class="grid g2" style="margin-bottom:44px">
       <div class="card reveal">
         <svg class="icon" style="width:40px;height:40px;color:var(--mint)"><use href="#i-moon"/></svg>
@@ -507,7 +553,7 @@ body.present.idle{cursor:none}
 <!-- 08 科學依據 -->
 <section id="evidence">
   <div class="wrap">
-    <h2><span class="no">08</span>科學依據</h2>
+    <h2><span class="no">09</span>科學依據</h2>
     <div class="grid g2">
       <div class="card reveal">
         <h3>穿戴式腦波與睡眠分期<sup>[3]</sup></h3>
@@ -546,7 +592,7 @@ body.present.idle{cursor:none}
 <!-- 09 SWOT -->
 <section id="swot">
   <div class="wrap">
-    <h2><span class="no">09</span>SWOT 分析</h2>
+    <h2><span class="no">10</span>SWOT 分析</h2>
     <div class="grid swot">
       <div class="card sw S reveal"><div class="ltr">S</div><h3>優勢</h3>
         <ul class="dots"><li>兩軌可獨立使用，也可同時啟用</li><li>醒後取得推演與睡眠兩份紀錄</li></ul></div>
@@ -563,7 +609,7 @@ body.present.idle{cursor:none}
 <!-- 10 優缺點 -->
 <section id="tradeoff">
   <div class="wrap">
-    <h2><span class="no">10</span>系統設計的優缺點</h2>
+    <h2><span class="no">11</span>系統設計的優缺點</h2>
     <div class="tbl reveal">
       <table>
         <thead><tr><th></th><th style="color:var(--blue)">優點</th><th style="color:var(--rose)">限制</th></tr></thead>
@@ -583,7 +629,7 @@ body.present.idle{cursor:none}
 <!-- 11 評估 -->
 <section id="eval">
   <div class="wrap">
-    <h2><span class="no">11</span>成效評估指標</h2>
+    <h2><span class="no">12</span>成效評估指標</h2>
     <div class="grid g4">
       <div class="card reveal"><svg class="icon" style="width:38px;height:38px;color:var(--blue)"><use href="#i-clock"/></svg>
         <h3 style="margin-top:12px">接續效率</h3><ul class="dots"><li>比較只留筆記與使用思考交接時，醒後花多久才能開始下一步</li></ul></div>
@@ -600,7 +646,7 @@ body.present.idle{cursor:none}
 <!-- 12 效益 -->
 <section id="benefit">
   <div class="wrap">
-    <h2><span class="no">12</span>預估社會效益</h2>
+    <h2><span class="no">13</span>預估社會效益</h2>
     <div class="grid g2">
       <div class="card reveal">
         <h3 style="color:var(--blue)">量化</h3>
