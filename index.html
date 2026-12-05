@@ -386,10 +386,8 @@ body.present.idle{cursor:none}
 .braingrid.in .hs{animation:hsp 14.4s ease-in-out infinite;animation-delay:calc(var(--i) * 2.4s)}
 @keyframes hsp{
 0%,16.5%{background:var(--dawn);color:var(--text);border-color:#fff;border-style:solid;box-shadow:0 0 0 6px rgba(245,183,0,.45),0 4px 12px rgba(245,183,0,.5);transform:scale(1.22)}
-18%,24%,30%,36%,100%{background:var(--hb);color:var(--hc);box-shadow:0 4px 12px rgba(37,99,235,.4);transform:none}
-21%,27%,33%{background:var(--dawn);color:var(--text);box-shadow:0 0 0 5px rgba(245,183,0,.4);transform:scale(1.12)}}
-.braingrid.in .btab tbody tr{animation:hsrow 14.4s ease-in-out infinite;animation-delay:calc(var(--i) * 2.4s)}
-@keyframes hsrow{0%,16.5%{background:rgba(245,183,0,.26)}18%,24%,30%,100%{background:transparent}21%,27%,33%{background:rgba(245,183,0,.2)}}
+20%,100%{background:var(--hb);color:var(--hc);box-shadow:0 4px 12px rgba(37,99,235,.4);transform:none}}
+@keyframes hsrow{0%,16.5%{background:rgba(245,183,0,.26)}20%,100%{background:transparent}}
 .bleg{display:flex;gap:18px;padding:8px 4px 0;font-size:12.5px;color:var(--muted)}
 .bleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-2px;background:var(--blue)}
 .bleg i.d{background:#fff;border:2px dashed var(--blue)}
