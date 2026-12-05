@@ -189,8 +189,9 @@ footer{padding:60px 0;text-align:center;color:var(--muted);font-size:13px}
 #ctrl{display:none}
 body.present{overflow:hidden;background:#fff}
 body.present nav,body.present #bar,body.present footer{display:none}
-body.present section{display:none;padding:0}
-body.present section.cur{display:flex;position:fixed;inset:0;z-index:40;align-items:center;justify-content:center;background:#fff;overflow:hidden;animation:slidein .55s ease both}
+body.present section{padding:0}
+body.present section:not(.cur){display:none!important}
+body.present section.cur{display:flex!important;position:fixed;inset:0;z-index:40;align-items:center;justify-content:center;background:#fff;overflow:hidden;animation:slidein .55s ease both}
 body.present section.cur .wrap{width:100%;max-width:1120px;transform-origin:center center}
 body.present #hero.cur{min-height:0}
 body.present section.cur h2{margin-bottom:30px}
