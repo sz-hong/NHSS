@@ -414,6 +414,37 @@ body.present.idle{cursor:none}
 #flow .lane-t .card{padding:13px 18px}
 .refs{font-size:12px}
 .refs li{margin-bottom:7px}
+/* biz */
+.mkgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.mkrow{display:grid;grid-template-columns:200px 1fr 118px;gap:12px;align-items:center;margin:11px 0;font-size:14px}
+.mkrow .lab{color:var(--muted);line-height:1.4}
+.mkrow .track{height:16px}
+.mkrow b{font-weight:900;font-size:18px;color:var(--blue);text-align:right;white-space:nowrap}
+.costbar{display:flex;height:32px;border-radius:99px;overflow:hidden;margin:12px 0 10px;background:rgba(37,99,235,.08)}
+.costbar i{display:block;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.in .costbar i{width:var(--w)}
+.costbar i:nth-child(1){background:var(--blue)}.costbar i:nth-child(2){background:#60a5fa}.costbar i:nth-child(3){background:var(--dawn)}
+.costleg{display:grid;gap:5px;font-size:14px}
+.costleg div{display:flex;justify-content:space-between;gap:10px}
+.costleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:20px}
+.rs{position:relative;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 8px 24px rgba(37,99,235,.06)}
+.rs:not(:last-child)::after{content:"";position:absolute;right:-14px;top:30px;border:7px solid transparent;border-left:8px solid var(--blue)}
+.rs .n{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:8px}
+.rs h3{font-size:16px;margin-bottom:6px}
+.rs p{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0}
+.rs p b{color:var(--text)}
+.road.in .rs{animation:seq 5.6s ease-in-out infinite;animation-delay:calc(var(--i) * 1.4s)}
+.bn{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bn:last-child{border-bottom:0}
+.bn .d{font-size:13.5px;color:var(--muted);line-height:1.5}
+.bn .big3{font-size:38px;white-space:nowrap}
+.bn .big3 small{font-size:.38em}
+.cmp td:nth-child(2){color:var(--muted)}
+.cmp td:nth-child(3){font-weight:700;color:var(--blue)}
+.cmp td:last-child{white-space:nowrap;color:var(--muted)}
+@media(max-width:900px){.mkgrid,.road{grid-template-columns:1fr}.rs:not(:last-child)::after{display:none}.bn{grid-template-columns:1fr}}
+@media(max-width:620px){.mkrow{grid-template-columns:1fr auto}.mkrow .track{grid-column:1/-1;order:3}}
 /* neural interface */
 .arow.rd{--c:#3b82f6}
 .rw3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
@@ -461,6 +492,7 @@ body.present.idle{cursor:none}
     <a href="#tech">技術原理</a>
     <a href="#feedback">神經調控</a>
     <a href="#swot">SWOT</a>
+    <a href="#market">商業可行性</a>
     <a href="#eval">評估</a>
     <a href="#team">分工</a>
     <a href="#refs">資料來源</a>
@@ -919,13 +951,13 @@ body.present.idle{cursor:none}
     <h2><span class="no">15</span>SWOT 分析</h2>
     <div class="grid swot">
       <div class="card sw S reveal"><div class="ltr">S</div><h3>優勢</h3>
-        <ul class="dots"><li>一次植入，睡中同時代理思考、調控夢境與身體</li><li>醒後結果直接輸入腦中，並可在儀表板查看</li></ul></div>
+        <ul class="dots"><li>睡中同時代理思考、調控夢境與身體，醒後結果直接輸入腦中</li><li>讀取與寫入皆有人體研究：每分鐘 62 字<sup>[18]</sup>、96 通道光幻視<sup>[14]</sup></li><li>外部模組可更換，軟體與外部硬體升級不需再開刀<span class="tg as" style="margin-left:6px">設計假設</span></li></ul></div>
       <div class="card sw W reveal" style="--d:.12s"><div class="ltr">W</div><h3>弱點</h3>
-        <ul class="dots"><li>交接不完整，AI 可能偏離原意</li><li>植入需手術，長期安全與醫療器材審查門檻高</li></ul></div>
+        <ul class="dots"><li>參照 DBS 的總手術成本約 US$40,943，需自費負擔<sup>[25]</sup></li><li>語意層級的寫入尚無人體證據</li><li>交接不完整時，AI 可能偏離原意</li></ul></div>
       <div class="card sw O reveal" style="--d:.24s"><div class="ltr">O</div><h3>機會</h3>
-        <ul class="dots"><li>從學習、創作等日常思考任務切入</li><li>結合睡眠研究與互動設計擴展功能</li></ul></div>
+        <ul class="dots"><li>台灣 20 歲以上慢性失眠盛行率 10.7%，約 210 萬人<sup>[26][27]</sup></li><li>已有植入適應症者可優先切入，只增加感測與軟體<span class="tg as" style="margin-left:6px">設計假設</span></li><li>閉環神經調控已有隨機交叉試驗<sup>[19]</sup></li></ul></div>
       <div class="card sw T reveal" style="--d:.36s"><div class="ltr">T</div><h3>威脅</h3>
-        <ul class="dots"><li>神經資料、夢境與刺激紀錄涉及隱私與自主性</li><li>刺激可能干擾睡眠，使用者可能過度依賴推演結果</li></ul></div>
+        <ul class="dots"><li>屬第三等級醫療器材，須查驗登記與臨床試驗<sup>[28]</sup></li><li>神經資料、夢境與刺激紀錄涉及隱私與自主性</li><li>刺激可能干擾睡眠，使用者可能過度依賴推演結果</li></ul></div>
     </div>
   </div>
 </section>
@@ -939,54 +971,106 @@ body.present.idle{cursor:none}
         <thead><tr><th></th><th style="color:var(--blue)">優點</th><th style="color:var(--rose)">限制</th></tr></thead>
         <tbody>
           <tr><td>外部思考</td>
-            <td><b>交回可追溯的結果</b><ul class="dots"><li>清楚區分原始想法和系統建議</li><li>睡眠變化可與醒後感受對照</li></ul></td>
-            <td><b>判讀可能出錯</b><ul class="dots"><li>AI 可能誤解問題或使用者條件</li><li>配戴或雜訊可能使訊號不完整</li></ul></td></tr>
-          <tr><td>使用控制</td>
-            <td><b>可依需求選擇</b><ul class="dots"><li>外部思考與睡眠監測各自開關</li><li>刺激需事先選擇，也可分開停止</li></ul></td>
-            <td><b>資料與休息干擾</b><ul class="dots"><li>草稿與睡眠資料須分開授權</li><li>刺激可能干擾休息，需設強度上限與停止條件</li></ul></td></tr>
+            <td><b>交回可追溯的結果</b><ul class="dots"><li>清楚區分原始想法和系統建議</li><li>結果同步存在儀表板，可回頭檢查</li></ul></td>
+            <td><b>判讀可能出錯</b><ul class="dots"><li>AI 可能誤解問題或使用者條件</li><li>輸入腦中的結果可能難與自己的想法區分</li></ul></td></tr>
+          <tr><td>神經調控</td>
+            <td><b>讀寫與閉環皆有人體研究</b><ul class="dots"><li>依腦活動調整刺激位置、強度與時機</li><li>使用者可隨時停止，各功能分開開關</li></ul></td>
+            <td><b>證據與干擾</b><ul class="dots"><li>語意層級的寫入尚無人體證據</li><li>刺激可能干擾休息，需設強度上限與停止條件</li></ul></td></tr>
+          <tr><td>植入與成本</td>
+            <td><b>一次植入、外部可更換</b><ul class="dots"><li>頭戴裝置與主機可隨時取下或升級</li><li>植入端常駐，不需每晚穿戴電極</li></ul></td>
+            <td><b>門檻高</b><ul class="dots"><li>單價參照 DBS 約 US$40,943，須自費<sup>[25]</sup></li><li>第三等級醫材審查與手術風險</li></ul></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
+<!-- 17 商業可行性 -->
+<section id="market">
+  <div class="wrap">
+    <h2><span class="no">17</span>商業可行性：市場與成本</h2>
+    <div class="mkgrid">
+      <div class="card reveal">
+        <h3>台灣目標族群</h3>
+        <div class="mkrow"><span class="lab">20 歲以上人口<sup>[27]</sup></span><div class="track"><div class="fill" style="--w:100%"></div></div><b><span data-count="19643077" data-sep="1">0</span></b></div>
+        <div class="mkrow"><span class="lab">慢性失眠，盛行率 10.7%<sup>[26]</sup></span><div class="track"><div class="fill" style="--w:62%"></div></div><b><span data-count="2101809" data-sep="1">0</span></b></div>
+        <div class="mkrow"><span class="lab">願意接受植入，假設 1%</span><div class="track"><div class="fill warm" style="--w:30%"></div></div><b><span data-count="21018" data-sep="1">0</span></b></div>
+        <div class="mkrow"><span class="lab">首階段可行性試驗</span><div class="track"><div class="fill warm" style="--w:8%"></div></div><b>4–10</b></div>
+        <p class="note">條寬為示意。後兩列為設計假設，首階段人數對照既有閉環腦刺激試驗的 4 人<sup>[19]</sup>。</p>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <h3>單位成本：以 DBS 為參照<sup>[25]</sup></h3>
+        <div class="big3" style="margin-top:6px">US$<span data-count="40943" data-sep="1">0</span></div>
+        <div class="costbar"><i style="--w:52.5%"></i><i style="--w:35.9%"></i><i style="--w:11.6%"></i></div>
+        <div class="costleg">
+          <div><span><i style="background:var(--blue)"></i>裝置</span><b>US$21,496　52.5%</b></div>
+          <div><span><i style="background:#60a5fa"></i>手術</span><b>US$14,685　35.9%</b></div>
+          <div><span><i style="background:var(--dawn)"></i>其他，為差額</span><b>US$4,762　11.6%</b></div>
+        </div>
+        <p class="note">總手術成本平均值，標準差 ± US$17,987；不含外部模組。</p>
+      </div>
+    </div>
+    <p class="note reveal" style="margin-top:18px"><span class="tg as" style="margin:0 8px 0 0">設計假設</span>市場上限 = 21,018 人 × US$40,943 ≈ US$8.6 億。輕度失眠者不值得為此動手術，首批對象應是藥物與認知行為治療無效者，以及已有植入適應症者。</p>
+  </div>
+</section>
+
+<!-- 18 驗證路線 -->
+<section id="roadmap">
+  <div class="wrap">
+    <h2><span class="no">18</span>驗證路線與法規</h2>
+    <div class="road reveal">
+      <div class="rs" style="--i:0"><div class="n">1</div><h3>模擬與資料重播</h3><p>既有 PSG 資料集與頭環訊號<br><b>分期準確率 ≥ 83.5%</b>，即文獻頭環值<sup>[3]</sup></p></div>
+      <div class="rs" style="--i:1"><div class="n">2</div><h3>動物實驗</h3><p>植入安全、刺激閾值與組織反應<br><b>無嚴重不良事件，阻抗穩定</b></p></div>
+      <div class="rs" style="--i:2"><div class="n">3</div><h3>早期可行性臨床</h3><p>4–10 位已有植入適應症者<br><b>刺激可隨時停止，讀寫訊號可用</b></p></div>
+      <div class="rs" style="--i:3"><div class="n">4</div><h3>關鍵性臨床與審查</h3><p>慢性失眠患者<br><b>主要療效終點達標後，申請上市許可</b></p></div>
+    </div>
+    <div class="tbl reveal"><table>
+      <thead><tr><th>地區</th><th>要求</th></tr></thead>
+      <tbody>
+        <tr><td>美國 FDA</td><td>腦深部刺激器屬第三等級；試驗用植入器材通常需 IDE。2021 年最終指引針對癱瘓或截肢者的植入式 BCI，睡眠使用者需另行諮詢<sup>[29]</sup></td></tr>
+        <tr><td>台灣 TFDA</td><td>第三等級醫材須查驗登記，新醫材要附安全與臨床試驗報告，部分須在國內試驗<sup>[28]</sup>；試驗須符合赫爾辛基宣言<sup>[30]</sup></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
 <!-- 11 評估 -->
 <section id="eval">
   <div class="wrap">
-    <h2><span class="no">17</span>成效評估指標</h2>
-    <div class="grid g4">
-      <div class="card reveal"><svg class="icon" style="width:38px;height:38px;color:var(--blue)"><use href="#i-clock"/></svg>
-        <h3 style="margin-top:12px">接續效率</h3><ul class="dots"><li>比較只留筆記與使用思考交接時，醒後花多久才能開始下一步</li></ul></div>
-      <div class="card reveal" style="--d:.1s"><svg class="icon" style="width:38px;height:38px;color:var(--mint)"><use href="#i-check"/></svg>
-        <h3 style="margin-top:12px">推演品質</h3><ul class="dots"><li>比較只留筆記與 AI 推演，檢查是否遵守原先條件、附上依據及標出資訊缺口</li></ul></div>
-      <div class="card reveal" style="--d:.2s"><svg class="icon" style="width:38px;height:38px;color:var(--blue)"><use href="#i-wave"/></svg>
-        <h3 style="margin-top:12px">訊號與分期</h3><ul class="dots"><li>以專家判讀的 PSG 為參考，比較分期一致性和可用訊號比例</li></ul></div>
-      <div class="card reveal" style="--d:.3s"><svg class="icon" style="width:38px;height:38px;color:var(--rose)"><use href="#i-ban"/></svg>
-        <h3 style="margin-top:12px">可控與干擾</h3><ul class="dots"><li>模擬訊號不足、覺醒與手動停止，後續比較有無刺激時的中斷情形與醒後感受</li></ul></div>
-    </div>
+    <h2><span class="no">19</span>成效評估指標</h2>
+    <div class="tbl reveal"><table class="cmp">
+      <thead><tr><th>指標</th><th>現況基準</th><th>目標，設計假設</th><th>驗證階段</th></tr></thead>
+      <tbody>
+        <tr><td><b>入睡時間</b></td><td>25.1 分鐘，寫已完成事項組<sup>[1]</sup></td><td>≤ 15.8 分鐘，縮短 ≥ 9.3 分</td><td>階段 3–4</td></tr>
+        <tr><td><b>睡眠分期一致性</b></td><td>83.5%，專家間 86.4%<sup>[3]</sup></td><td>與專家差距 ≤ 2.9 個百分點</td><td>階段 1</td></tr>
+        <tr><td><b>慢波增強</b></td><td>居家 90 人，刺激後 4 秒 δ 功率 +43.9%<sup>[24]</sup></td><td>不低於 +43.9%</td><td>階段 3</td></tr>
+        <tr><td><b>推演遵守條件</b></td><td>對照組：只留筆記</td><td>≥ 90% 的推演遵守睡前條件並附依據</td><td>階段 3–4</td></tr>
+        <tr><td><b>安全與可控</b></td><td>—</td><td>嚴重不良事件 0 例；停止指令 ≤ 1 秒生效</td><td>階段 2–3</td></tr>
+      </tbody>
+    </table></div>
   </div>
 </section>
 
 <!-- 12 效益 -->
 <section id="benefit">
   <div class="wrap">
-    <h2><span class="no">18</span>預估社會效益</h2>
+    <h2><span class="no">20</span>預估社會效益</h2>
     <div class="grid g2">
       <div class="card reveal">
         <h3 style="color:var(--blue)">量化</h3>
-        <div class="grid" style="margin-top:16px">
-          <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-clock"/></svg><b>思考接續效率</b><span>醒後至開始下一步的時間；重新整理、補充或重做的次數</span></div>
-          <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-chart"/></svg><b>紀錄可用性與負擔</b><span>有效睡眠訊號占比、可回顧的夜數；設定所需時間、刺激停止次數</span></div>
-        </div>
+        <div class="bn"><div class="big3"><span data-count="210">0</span><small>萬人</small></div><span class="d">台灣 20 歲以上慢性失眠人口<sup>[26][27]</sup></span></div>
+        <div class="bn"><div class="big3"><span data-count="56.6" data-dec="1">0</span><small>小時／人／年</small></div><span class="d">入睡時間縮短 9.3 分 × 365 夜 ÷ 60<span class="tg as" style="margin-left:6px">設計假設</span></span></div>
+        <div class="bn"><div class="big3"><span data-count="119">0</span><small>萬小時／年</small></div><span class="d">21,018 位使用者合計<span class="tg as" style="margin-left:6px">設計假設</span></span></div>
       </div>
       <div class="card reveal" style="--d:.15s">
         <h3 style="color:#1d4ed8">質化</h3>
         <div class="grid" style="margin-top:16px">
           <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-moon"/></svg><b>放下未完成事項</b><span>是否比較願意先去睡；醒後能否理解理由並保有判斷權</span></div>
-          <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-sliders"/></svg><b>理解並掌控睡眠資訊</b><span>能否把夜間紀錄與自身感受對照；是否清楚掌握監測及刺激開關</span></div>
+          <div class="node" style="text-align:left"><svg class="icon" style="color:var(--blue)"><use href="#i-sliders"/></svg><b>理解並掌控神經調控</b><span>能否對照夜間紀錄與自身感受；是否清楚掌握監測及刺激開關</span></div>
         </div>
       </div>
     </div>
+    <p class="note reveal" style="margin-top:18px"><span class="tg as" style="margin:0 8px 0 0">結論</span>入睡時間縮短不足以支撐手術單價，效益要靠首批對象成立：藥物與認知行為治療無效者，以及已有植入適應症者。</p>
   </div>
 </section>
 
@@ -1008,33 +1092,36 @@ body.present.idle{cursor:none}
   <div class="wrap">
     <h2><span class="no">資料來源</span></h2>
     <ul class="refs reveal">
-      <li>[1] Scullin et al. (2018). The effects of bedtime writing on difficulty falling asleep. J Exp Psychol Gen, 147(1), 139–146. <a href="https://doi.org/10.1037/xge0000374" target="_blank" rel="noopener">https://doi.org/10.1037/xge0000374</a></li>
+      <li>[1] Scullin et al. (2018). The effects of bedtime writing on difficulty falling asleep. J Exp Psychol Gen, 147(1), 139–146. <a href="https://doi.org/10.1037/xge0000374" target="_blank" rel="noopener">doi:10.1037/xge0000374</a></li>
       <li>[2] Ng et al. (2026). Short Sleep Duration and Sleep Difficulties Among Adults: United States, 2024. NCHS Data Brief 559. <a href="https://www.cdc.gov/nchs/products/databriefs/db559.htm" target="_blank" rel="noopener">https://www.cdc.gov/nchs/products/databriefs/db559.htm</a></li>
-      <li>[3] Arnal et al. (2020). The Dreem Headband compared to polysomnography. Sleep, 43(11), zsaa097. <a href="https://doi.org/10.1093/sleep/zsaa097" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/zsaa097</a></li>
-      <li>[4] Haar Horowitz et al. (2020). Dormio: A targeted dream incubation device. Consciousness and Cognition, 83, 102938. <a href="https://doi.org/10.1016/j.concog.2020.102938" target="_blank" rel="noopener">https://doi.org/10.1016/j.concog.2020.102938</a></li>
-      <li>[5] Ngo et al. (2013). Auditory closed-loop stimulation of the sleep slow oscillation enhances memory. Neuron. <a href="https://doi.org/10.1016/j.neuron.2013.03.006" target="_blank" rel="noopener">https://doi.org/10.1016/j.neuron.2013.03.006</a></li>
+      <li>[3] Arnal et al. (2020). The Dreem Headband compared to polysomnography. Sleep, 43(11), zsaa097. <a href="https://doi.org/10.1093/sleep/zsaa097" target="_blank" rel="noopener">doi:10.1093/sleep/zsaa097</a></li>
+      <li>[4] Haar Horowitz et al. (2020). Dormio: A targeted dream incubation device. Consciousness and Cognition, 83, 102938. <a href="https://doi.org/10.1016/j.concog.2020.102938" target="_blank" rel="noopener">doi:10.1016/j.concog.2020.102938</a></li>
+      <li>[5] Ngo et al. (2013). Auditory closed-loop stimulation of the sleep slow oscillation enhances memory. Neuron. <a href="https://doi.org/10.1016/j.neuron.2013.03.006" target="_blank" rel="noopener">doi:10.1016/j.neuron.2013.03.006</a></li>
       <li>[6] Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li>
-      <li>[7] Murphy et al. (2009). Source modeling sleep slow waves. PNAS, 106(5), 1608–1613. <a href="https://doi.org/10.1073/pnas.0807933106" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.0807933106</a></li>
-      <li>[8] Voss et al. (2014). Induction of self awareness in dreams through frontal low current stimulation of gamma activity. Nature Neuroscience, 17, 810–812. <a href="https://doi.org/10.1038/nn.3719" target="_blank" rel="noopener">https://doi.org/10.1038/nn.3719</a></li>
-      <li>[9] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">https://doi.org/10.1016/j.cub.2021.01.026</a></li>
-      <li>[10] Ezzyat et al. (2018). Closed-loop stimulation of temporal cortex rescues functional networks and improves memory. Nat Commun, 9, 365. <a href="https://doi.org/10.1038/s41467-017-02753-0" target="_blank" rel="noopener">https://doi.org/10.1038/s41467-017-02753-0</a></li>
-      <li>[11] Rudoy et al. (2009). Strengthening individual memories by reactivating them during sleep. Science, 326(5956), 1079. <a href="https://doi.org/10.1126/science.1179013" target="_blank" rel="noopener">https://doi.org/10.1126/science.1179013</a></li>
-      <li>[12] Violante et al. (2023). Non-invasive temporal interference electrical stimulation of the human hippocampus. Nature Neuroscience, 26, 1994–2004. <a href="https://doi.org/10.1038/s41593-023-01456-8" target="_blank" rel="noopener">https://doi.org/10.1038/s41593-023-01456-8</a></li>
-      <li>[13] Siclari et al. (2017). The neural correlates of dreaming. Nature Neuroscience, 20(6), 872–878. <a href="https://doi.org/10.1038/nn.4545" target="_blank" rel="noopener">https://doi.org/10.1038/nn.4545</a></li>
-      <li>[14] Fernández et al. (2021). Visual percepts evoked with an intracortical 96-channel microelectrode array inserted in human occipital cortex. J Clin Invest, 131(23), e151331. <a href="https://doi.org/10.1172/JCI151331" target="_blank" rel="noopener">https://doi.org/10.1172/JCI151331</a></li>
-      <li>[15] Grimaldi et al. (2019). Strengthening sleep–autonomic interaction via acoustic enhancement of slow oscillations. Sleep, 42(5), zsz036. <a href="https://doi.org/10.1093/sleep/zsz036" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/zsz036</a></li>
-      <li>[16] Raymann et al. (2008). Skin deep: enhanced sleep depth by cutaneous temperature manipulation. Brain, 131, 500–513. <a href="https://doi.org/10.1093/brain/awm315" target="_blank" rel="noopener">https://doi.org/10.1093/brain/awm315</a></li>
-      <li>[17] (2022). Persistent autonomic engagement and cardiac control after four or more years of autonomic regulation therapy using vagus nerve stimulation. Front Physiol, 13:853617. <a href="https://doi.org/10.3389/fphys.2022.853617" target="_blank" rel="noopener">https://doi.org/10.3389/fphys.2022.853617</a></li>
-      <li>[18] Willett et al. (2023). A high-performance speech neuroprosthesis. Nature 620, 1031–1036. <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-023-06377-x</a></li>
-      <li>[19] Oehrn et al. (2024). Chronic adaptive deep brain stimulation versus conventional stimulation in Parkinson's disease: a blinded randomized feasibility trial. Nat Med, 30(11), 3345–3356. <a href="https://doi.org/10.1038/s41591-024-03196-z" target="_blank" rel="noopener">https://doi.org/10.1038/s41591-024-03196-z</a></li>
+      <li>[7] Murphy et al. (2009). Source modeling sleep slow waves. PNAS, 106(5), 1608–1613. <a href="https://doi.org/10.1073/pnas.0807933106" target="_blank" rel="noopener">doi:10.1073/pnas.0807933106</a></li>
+      <li>[8] Voss et al. (2014). Induction of self awareness in dreams through frontal low current stimulation of gamma activity. Nature Neuroscience, 17, 810–812. <a href="https://doi.org/10.1038/nn.3719" target="_blank" rel="noopener">doi:10.1038/nn.3719</a></li>
+      <li>[9] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">doi:10.1016/j.cub.2021.01.026</a></li>
+      <li>[10] Ezzyat et al. (2018). Closed-loop stimulation of temporal cortex rescues functional networks and improves memory. Nat Commun, 9, 365. <a href="https://doi.org/10.1038/s41467-017-02753-0" target="_blank" rel="noopener">doi:10.1038/s41467-017-02753-0</a></li>
+      <li>[11] Rudoy et al. (2009). Strengthening individual memories by reactivating them during sleep. Science, 326(5956), 1079. <a href="https://doi.org/10.1126/science.1179013" target="_blank" rel="noopener">doi:10.1126/science.1179013</a></li>
+      <li>[12] Violante et al. (2023). Non-invasive temporal interference electrical stimulation of the human hippocampus. Nature Neuroscience, 26, 1994–2004. <a href="https://doi.org/10.1038/s41593-023-01456-8" target="_blank" rel="noopener">doi:10.1038/s41593-023-01456-8</a></li>
+      <li>[13] Siclari et al. (2017). The neural correlates of dreaming. Nature Neuroscience, 20(6), 872–878. <a href="https://doi.org/10.1038/nn.4545" target="_blank" rel="noopener">doi:10.1038/nn.4545</a></li>
+      <li>[14] Fernández et al. (2021). Visual percepts evoked with an intracortical 96-channel microelectrode array inserted in human occipital cortex. J Clin Invest, 131(23), e151331. <a href="https://doi.org/10.1172/JCI151331" target="_blank" rel="noopener">doi:10.1172/JCI151331</a></li>
+      <li>[15] Grimaldi et al. (2019). Strengthening sleep–autonomic interaction via acoustic enhancement of slow oscillations. Sleep, 42(5), zsz036. <a href="https://doi.org/10.1093/sleep/zsz036" target="_blank" rel="noopener">doi:10.1093/sleep/zsz036</a></li>
+      <li>[16] Raymann et al. (2008). Skin deep: enhanced sleep depth by cutaneous temperature manipulation. Brain, 131, 500–513. <a href="https://doi.org/10.1093/brain/awm315" target="_blank" rel="noopener">doi:10.1093/brain/awm315</a></li>
+      <li>[17] (2022). Persistent autonomic engagement and cardiac control after four or more years of autonomic regulation therapy using vagus nerve stimulation. Front Physiol, 13:853617. <a href="https://doi.org/10.3389/fphys.2022.853617" target="_blank" rel="noopener">doi:10.3389/fphys.2022.853617</a></li>
+      <li>[18] Willett et al. (2023). A high-performance speech neuroprosthesis. Nature 620, 1031–1036. <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">doi:10.1038/s41586-023-06377-x</a></li>
+      <li>[19] Oehrn et al. (2024). Chronic adaptive deep brain stimulation versus conventional stimulation in Parkinson's disease: a blinded randomized feasibility trial. Nat Med, 30(11), 3345–3356. <a href="https://doi.org/10.1038/s41591-024-03196-z" target="_blank" rel="noopener">doi:10.1038/s41591-024-03196-z</a></li>
       <li>[20] Texas Instruments (2017). ADS1299-x Low-Noise, 4-, 6-, 8-Channel, 24-Bit ADC for EEG and Biopotential Measurements (SBAS499C). <a href="https://www.ti.com/product/ADS1299" target="_blank" rel="noopener">https://www.ti.com/product/ADS1299</a></li>
       <li>[21] Texas Instruments (2023). Application report SWRA793A: Bluetooth LE PHYs and application data rates (CC2340R5), Table 4-1. <a href="https://www.ti.com/document-viewer/lit/html/SWRA793A/GUID-EEDB5A72-AFF9-45B5-9EBB-03D94195D1F7" target="_blank" rel="noopener">https://www.ti.com/document-viewer/lit/html/SWRA793A</a></li>
       <li>[22] American Academy of Sleep Medicine (2018). The AASM Manual for the Scoring of Sleep and Associated Events, Version 2.5. <a href="https://aasm.org/clinical-resources/scoring-manual/" target="_blank" rel="noopener">https://aasm.org/clinical-resources/scoring-manual/</a></li>
-      <li>[23] Supratak et al. (2017). DeepSleepNet: a model for automatic sleep stage scoring based on raw single-channel EEG. IEEE Trans Neural Syst Rehabil Eng, 25(11). <a href="https://doi.org/10.1109/TNSRE.2017.2721116" target="_blank" rel="noopener">https://doi.org/10.1109/TNSRE.2017.2721116</a></li>
-      <li>[24] Debellemaniere et al. (2018). Performance of an ambulatory dry-EEG device for auditory closed-loop stimulation of sleep slow oscillations in the home environment. Front Hum Neurosci, 12:88. <a href="https://doi.org/10.3389/fnhum.2018.00088" target="_blank" rel="noopener">https://doi.org/10.3389/fnhum.2018.00088</a></li>
-      <li>[25] Van Dongen et al. (2003). The cumulative cost of additional wakefulness. Sleep 26(2), 117–126. <a href="https://doi.org/10.1093/sleep/26.2.117" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/26.2.117</a></li>
-      <li>[26] Vyazovskiy et al. (2011). Local sleep in awake rats. Nature 472, 443–447. <a href="https://doi.org/10.1038/nature10009" target="_blank" rel="noopener">https://doi.org/10.1038/nature10009</a></li>
-      <li>[27] Rasch et al. (2007). Odor cues during slow-wave sleep prompt declarative memory consolidation. Science 315, 1426–1429. <a href="https://doi.org/10.1126/science.1138581" target="_blank" rel="noopener">https://doi.org/10.1126/science.1138581</a></li>
+      <li>[23] Supratak et al. (2017). DeepSleepNet: a model for automatic sleep stage scoring based on raw single-channel EEG. IEEE Trans Neural Syst Rehabil Eng, 25(11). <a href="https://doi.org/10.1109/TNSRE.2017.2721116" target="_blank" rel="noopener">doi:10.1109/TNSRE.2017.2721116</a></li>
+      <li>[24] Debellemaniere et al. (2018). Performance of an ambulatory dry-EEG device for auditory closed-loop stimulation of sleep slow oscillations in the home environment. Front Hum Neurosci, 12:88. <a href="https://doi.org/10.3389/fnhum.2018.00088" target="_blank" rel="noopener">doi:10.3389/fnhum.2018.00088</a></li>
+      <li>[25] Bishay et al. (2024). Global economic evaluation of the reported costs of deep brain stimulation. Stereotact Funct Neurosurg, 102(4), 257–274. <a href="https://doi.org/10.1159/000537865" target="_blank" rel="noopener">doi:10.1159/000537865</a></li>
+      <li>[26] 衛生福利部食品藥物管理署（引用台灣睡眠醫學學會 2019 年調查：慢性失眠症盛行率 10.7%）。<a href="https://www.mohw.gov.tw/fp-16-55275-1.html" target="_blank" rel="noopener">https://www.mohw.gov.tw/fp-16-55275-1.html</a></li>
+      <li>[27] 內政部戶政司（2025）。113 年 12 月戶口統計：20 歲以上人口 19,643,077 人。<a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858" target="_blank" rel="noopener">https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858</a></li>
+      <li>[28] 衛生福利部食品藥物管理署。醫療器材查驗登記應檢附資料。<a href="https://www.fda.gov.tw/tc/lawContent.aspx?cid=55&amp;id=696&amp;pn=3" target="_blank" rel="noopener">https://www.fda.gov.tw/tc/lawContent.aspx?cid=55&amp;id=696&amp;pn=3</a></li>
+      <li>[29] U.S. Food and Drug Administration. Regulatory Overview for Neurological Devices（含 2021 年植入式 BCI 最終指引）。<a href="https://www.fda.gov/medical-devices/neurological-devices/regulatory-overview-neurological-devices" target="_blank" rel="noopener">https://www.fda.gov/medical-devices/neurological-devices/regulatory-overview-neurological-devices</a></li>
+      <li>[30] 醫療器材優良臨床試驗管理辦法（民國 110 年 4 月 9 日）。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030114" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030114</a></li>
     </ul>
   </div>
 </section>
@@ -1059,13 +1146,14 @@ body.present.idle{cursor:none}
   document.querySelectorAll('.stop-list span').forEach(function(n,i){ n.style.setProperty('--i', i); });
   /* reveal + count-up */
   function countUp(el){
-    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || 0, 10);
-    if(reduce){ el.textContent = target.toFixed(dec); return; }
+    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || 0, 10), sep = el.dataset.sep;
+    function fmt(v){ var t = v.toFixed(dec); return sep ? t.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : t; }
+    if(reduce){ el.textContent = fmt(target); return; }
     var t0 = null, dur = 1800;
     function step(ts){
       if(!t0) t0 = ts;
       var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * e).toFixed(dec);
+      el.textContent = fmt(target * e);
       if(p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
