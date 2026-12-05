@@ -103,9 +103,6 @@ h1 small{display:block;font-size:.5em;font-weight:900;margin-top:6px}
 .fig.wide{margin-bottom:34px;padding:0;overflow:hidden}
 .fig.wide img{max-height:420px;object-fit:cover;border-radius:0}
 .fig.wide figcaption{padding:10px 0 14px;margin:0}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:34px;align-items:stretch}
-.duo .fig img{height:380px;object-fit:cover}
-@media(max-width:900px){.duo{grid-template-columns:1fr}.duo .fig img{height:auto}}
 img.zoom{cursor:zoom-in}
 .ph{width:150px;padding:10px 14px!important}
 .ph img{display:block;width:130px;height:88px;object-fit:cover;border-radius:10px;background:#fff}
@@ -392,10 +389,7 @@ body.present.idle{cursor:none}
 <section id="flow">
   <div class="wrap">
     <h2><span class="no">03</span>使用流程</h2>
-    <div class="duo reveal">
-      <figure class="fig"><img class="zoom" src="assets/scenario.jpg" alt="NHSS 概念使用情境"><figcaption>概念使用情境</figcaption></figure>
-      <figure class="fig"><img class="zoom" src="assets/render-scene.jpg" alt="臥室使用情境示意圖"><figcaption>臥室情境示意</figcaption></figure>
-    </div>
+    <figure class="fig wide reveal"><img class="zoom" src="assets/scenario.jpg" alt="NHSS 概念使用情境"><figcaption>概念使用情境</figcaption></figure>
     <div class="reveal">
       <div class="sky"><div class="orb"></div></div>
       <div class="lane-t">
