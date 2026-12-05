@@ -146,6 +146,17 @@ img.zoom{cursor:zoom-in}
 #lb{position:fixed;inset:0;z-index:200;background:rgba(30,58,138,.88);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
 #lb.on{display:flex;animation:slidein .3s ease both}
 #lb img{max-width:96vw;max-height:92vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.pgrid{display:grid;grid-template-columns:.85fr 1.15fr 1.15fr;gap:22px;align-items:stretch}
+.pgrid .stat{display:flex;align-items:center;gap:18px;text-align:left;padding:22px}
+.pgrid .stat .ring,.pgrid .dots57{flex:none;width:92px;height:92px;margin:0}
+.pgrid .dots57{gap:3px}
+.pgrid .stat .big{font-size:clamp(40px,4.6vw,60px)}
+.pgrid .stat h3{margin-top:6px;font-size:17px}
+.pgrid .fig{display:flex;flex-direction:column;justify-content:center;margin:0}
+.pgrid .pbar{display:flex;flex-direction:column;justify-content:center;margin:0}
+.row.st{grid-template-columns:1fr auto;row-gap:8px;margin:22px 0}
+.row.st .track{grid-column:1/-1}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.pgrid>:nth-child(1){order:1}.pgrid>:nth-child(4){order:2}.pgrid>:nth-child(2){order:3}.pgrid>:nth-child(5){order:4}.pgrid>:nth-child(3){order:5}.pgrid>:nth-child(6){order:6}}
 .chart{margin-top:22px}
 .row{display:grid;grid-template-columns:130px 1fr 70px;gap:14px;align-items:center;margin:14px 0}
 .row .lab{font-size:14px;color:var(--muted)}
@@ -325,33 +336,28 @@ body.present.idle{cursor:none}
 <section id="problem">
   <div class="wrap">
     <h2><span class="no">01</span>社會問題與設計動機</h2>
-    <div class="grid g3">
+    <div class="pgrid">
       <div class="card stat reveal">
         <div class="dots57" id="dots57" aria-hidden="true"></div>
-        <div class="big"><span data-count="57">0</span><em>人</em></div>
-        <h3>思考交接<sup>[1]</sup></h3>
+        <div><div class="big"><span data-count="57">0</span><em>人</em></div><h3>思考交接<sup>[1]</sup></h3></div>
       </div>
-      <div class="card stat reveal" style="--d:.15s">
+      <div class="card stat reveal" style="--d:.12s">
         <svg class="ring" viewBox="0 0 140 140"><circle class="tr" cx="70" cy="70" r="60"/><circle class="fg" cx="70" cy="70" r="60" style="--p:18.1"/></svg>
-        <div class="big"><span data-count="18.1" data-dec="1">0</span><em>%</em></div>
-        <h3>維持睡眠困難<sup>[2]</sup></h3>
+        <div><div class="big"><span data-count="18.1" data-dec="1">0</span><em>%</em></div><h3>維持睡眠困難<sup>[2]</sup></h3></div>
       </div>
-      <div class="card stat reveal" style="--d:.3s">
+      <div class="card stat reveal" style="--d:.24s">
         <svg class="ring" viewBox="0 0 140 140"><circle class="tr" cx="70" cy="70" r="60"/><circle class="fg" cx="70" cy="70" r="60" style="--p:15.4"/></svg>
-        <div class="big"><span data-count="15.4" data-dec="1">0</span><em>%</em></div>
-        <h3>入睡困難<sup>[2]</sup></h3>
+        <div><div class="big"><span data-count="15.4" data-dec="1">0</span><em>%</em></div><h3>入睡困難<sup>[2]</sup></h3></div>
       </div>
+
+      <div class="card reveal chart pbar">
+        <h3>單晚實驗：平均入睡時間（分鐘）<sup>[1]</sup></h3>
+        <div class="row st"><span class="lab">寫待辦事項</span><span class="val"><span data-count="15.8" data-dec="1">0</span></span><div class="track"><div class="fill" style="--w:63%"></div></div></div>
+        <div class="row st"><span class="lab">寫已完成事項</span><span class="val"><span data-count="25.1" data-dec="1">0</span></span><div class="track"><div class="fill warm" style="--w:100%"></div></div></div>
+      </div>
+      <figure class="fig reveal" style="--d:.12s"><img class="zoom" src="assets/official-fig4.png" alt="美國成人維持睡眠困難比例（官方圖 4）"><figcaption>維持睡眠困難（官方圖 4）<sup>[2]</sup></figcaption></figure>
+      <figure class="fig reveal" style="--d:.24s"><img class="zoom" src="assets/official-fig3.png" alt="美國成人入睡困難比例（官方圖 3）"><figcaption>入睡困難（官方圖 3）<sup>[2]</sup></figcaption></figure>
     </div>
-    <div class="grid g2 reveal" style="margin-top:22px">
-      <figure class="fig"><img class="zoom" src="assets/official-fig3.png" alt="美國成人入睡困難比例（官方圖 3）"><figcaption>入睡困難（官方圖 3）<sup>[2]</sup></figcaption></figure>
-      <figure class="fig"><img class="zoom" src="assets/official-fig4.png" alt="美國成人維持睡眠困難比例（官方圖 4）"><figcaption>維持睡眠困難（官方圖 4）<sup>[2]</sup></figcaption></figure>
-    </div>
-    <div class="card reveal chart" style="margin-top:22px">
-      <h3>單晚實驗：平均入睡時間（分鐘）<sup>[1]</sup></h3>
-      <div class="row"><span class="lab">寫待辦事項</span><div class="track"><div class="fill" style="--w:63%"></div></div><span class="val"><span data-count="15.8" data-dec="1">0</span></span></div>
-      <div class="row"><span class="lab">寫已完成事項</span><div class="track"><div class="fill warm" style="--w:100%"></div></div><span class="val"><span data-count="25.1" data-dec="1">0</span></span></div>
-    </div>
-    <p class="note">18.1% 為美國成人經常難以維持睡眠，15.4% 為經常難以入睡。</p>
   </div>
 </section>
 
