@@ -364,6 +364,37 @@ body.present.idle{cursor:none}
 #knn .q text{font-size:12px;font-weight:900;fill:var(--blue);text-anchor:middle}
 .ragwrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media(max-width:900px){.ragwrap{grid-template-columns:1fr}}
+
+/* brain map */
+.braingrid{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start}
+.brainfig{position:relative;margin:0;aspect-ratio:1100/862;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(37,99,235,.08);background:#fff}
+.brainfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:900;font-size:15px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(37,99,235,.4);border:2px solid #fff}
+.hs.deep{background:#fff;color:var(--blue);border:2px dashed var(--blue)}
+.braingrid.in .hs{animation:hsp 14.4s ease-in-out infinite;animation-delay:calc(var(--i) * 2.4s)}
+@keyframes hsp{0%,14%{box-shadow:0 0 0 5px var(--dawn);transform:scale(1.18)}18%,100%{transform:none}}
+.braingrid.in .btab tbody tr{animation:hsrow 14.4s ease-in-out infinite;animation-delay:calc(var(--i) * 2.4s)}
+@keyframes hsrow{0%,14%{background:rgba(245,183,0,.26)}18%,100%{background:transparent}}
+.bleg{display:flex;gap:18px;padding:8px 4px 0;font-size:12.5px;color:var(--muted)}
+.bleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-2px;background:var(--blue)}
+.bleg i.d{background:#fff;border:2px dashed var(--blue)}
+.goals3{display:grid;gap:10px;margin-top:14px}
+.goal3{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px}
+.goal3 b{flex:none;min-width:64px}
+.goal3 span{color:var(--muted);line-height:1.5}
+.goal3 u{text-decoration:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:12px;margin-right:4px}
+.btab{min-width:0;font-size:14px}
+.btab th,.btab td{padding:9px 12px}
+.btab td:first-child{width:34px;text-align:center;color:var(--blue);font-weight:900;font-size:16px}
+.btab td:nth-child(2){white-space:normal;font-weight:400;min-width:200px}
+.btab td:nth-child(2) b{display:block;font-weight:900;color:var(--text)}
+.btab td:nth-child(2) span{color:var(--muted);font-size:13px;line-height:1.5}
+.btab td:nth-child(3){line-height:1.55}
+.btab td:last-child{white-space:nowrap}
+.btab .tg{margin:0}
+@media(max-width:1000px){.braingrid{grid-template-columns:1fr}.brainfig{max-width:440px;margin:0 auto}}
+.braingrid>div{min-width:0}
+@media(max-width:700px){.btab,.btab tbody,.btab tr,.btab td{display:block;width:auto!important;min-width:0!important}.btab thead{display:none}.btab tr{padding:12px 14px;border-bottom:1px solid var(--line)}.btab tr:last-child{border-bottom:0}.btab td{padding:3px 0!important;text-align:left!important;border:0}.btab td:first-child{display:inline-block;margin-right:8px}.btab td:last-child{white-space:normal}}
 @media(prefers-reduced-motion:reduce){#so .dt,#so .ck{opacity:1}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.fill{width:var(--w)}.ring .fg{stroke-dashoffset:calc(377 - 377 * var(--p) / 100)}}
 </style>
 </head>
@@ -397,6 +428,7 @@ body.present.idle{cursor:none}
     <a href="#product">產品外觀</a>
     <a href="#arch">系統架構</a>
     <a href="#impl">實作方法</a>
+    <a href="#brain">腦科學基礎</a>
     <a href="#tech">技術原理</a>
     <a href="#feedback">睡眠回饋</a>
     <a href="#evidence">科學依據</a>
@@ -590,23 +622,64 @@ body.present.idle{cursor:none}
 </section>
 
 
-<!-- 08 技術原理：訊號 -->
+
+<!-- 08 腦科學基礎 -->
+<section id="brain">
+  <div class="wrap">
+    <h2><span class="no">08</span>腦科學基礎：可影響的腦區</h2>
+    <div class="braingrid reveal">
+      <div>
+        <figure class="brainfig">
+          <img class="zoom" src="assets/brain.jpg" alt="人腦側視圖，標示六個與睡眠、記憶與夢境相關的腦區">
+          <i class="hs" style="left:20%;top:25.5%;--i:0">1</i>
+          <i class="hs" style="left:62%;top:46%;--i:1">2</i>
+          <i class="hs deep" style="left:43%;top:60%;--i:2">3</i>
+          <i class="hs" style="left:78%;top:37%;--i:3">4</i>
+          <i class="hs deep" style="left:46%;top:48.5%;--i:4">5</i>
+          <i class="hs" style="left:58%;top:78.5%;--i:5">6</i>
+        </figure>
+        <div class="bleg"><span><i></i>表層</span><span><i class="d"></i>深部（示意位置）</span></div>
+        <div class="goals3">
+          <div class="goal3"><b>睡中思考</b><span><u>1</u><u>3</u>慢波與記憶重播支援整合，由外部 AI 代理推演</span></div>
+          <div class="goal3"><b>夢境引導</b><span><u>2</u><u>4</u>以聲音線索影響夢的主題</span></div>
+          <div class="goal3"><b>身體調節</b><span><u>5</u><u>6</u>調節睡眠深度與自律神經，並監測</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="tbl"><table class="btab">
+          <thead><tr><th></th><th>腦區與功能</th><th>本系統作法</th><th>證據</th></tr></thead>
+          <tbody>
+            <tr style="--i:0"><td>1</td><td><b>前額葉</b><span>計畫與判斷；慢波電流集中處<sup>[7]</sup></span></td><td>額頭電極監測；慢波相位鎖定聲音<sup>[5]</sup></td><td><span class="tg">人體實驗</span></td></tr>
+            <tr style="--i:1"><td>2</td><td><b>聽覺皮質</b><span>聲音進入大腦的入口</span></td><td>睡中唯一的輸入通道；REM 期可傳入簡單問題<sup>[8]</sup></td><td><span class="tg">人體實驗</span></td></tr>
+            <tr style="--i:2"><td>3</td><td><b>海馬迴</b><span>把新經驗整合成長期記憶</span></td><td>睡前主題配對提示音，睡中重播以強化該記憶<sup>[9]</sup></td><td><span class="tg">人體實驗</span></td></tr>
+            <tr style="--i:3"><td>4</td><td><b>後部皮質</b><span>夢境經驗的核心相關區<sup>[10]</sup></span></td><td>入睡期與 REM 期送出主題線索<sup>[4]</sup>；額頭電極看不到此區，需加後部導程</td><td><span class="tg">相關研究</span></td></tr>
+            <tr style="--i:4"><td>5</td><td><b>下視丘</b><span>睡醒節律、體溫與自律神經</span></td><td>聲音增強慢波，副交感活動最多 +25%<sup>[11]</sup>；皮膚升溫 0.4 °C 使老年人慢波睡眠比例近乎倍增<sup>[12]</sup></td><td><span class="tg">人體實驗</span></td></tr>
+            <tr style="--i:5"><td>6</td><td><b>腦幹</b><span>心跳、呼吸與 REM 的產生</span></td><td>不介入；監測心率與呼吸，平均值 60.6 對 61.3 次／分、14.8 對 14.9 次／分（頭環對 PSG）<sup>[3]</sup></td><td><span class="tg">僅監測</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note"><span class="tg as" style="margin:0 8px 0 0">概念願景</span>醒後資訊直接進入腦中：非侵入式裝置目前做不到，現階段以聽覺或畫面送達，並同步顯示於儀表板。「影響」指以感官線索引導，不是直接控制神經。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 技術原理：訊號 -->
 <section id="tech">
   <div class="wrap">
-    <h2><span class="no">08</span>技術原理：腦波量測與傳輸</h2>
+    <h2><span class="no">09</span>技術原理：腦波量測與傳輸</h2>
     <div class="sig reveal">
       <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="raw"></svg><b>額頭乾式電極</b><span class="v">微伏特級電位差</span></div>
-      <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="amp"></svg><b>類比前端</b><span class="v">輸入雜訊 1 µVpp<sup>[7]</sup></span></div>
-      <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="dig"></svg><b>24 位元 ADC</b><span class="v">250 SPS 起<sup>[7]</sup></span></div>
+      <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="amp"></svg><b>類比前端</b><span class="v">輸入雜訊 1 µVpp<sup>[13]</sup></span></div>
+      <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="dig"></svg><b>24 位元 ADC</b><span class="v">250 SPS 起<sup>[13]</sup></span></div>
       <div class="node" style="--i:3"><svg viewBox="0 0 120 46" data-i="pkt"></svg><b>封包與時間戳</b><span class="v">腦波＋三軸動作</span></div>
-      <div class="node" style="--i:4"><svg viewBox="0 0 120 46" data-i="rf"></svg><b>低功耗藍牙</b><span class="v">LE 1M PHY<sup>[9]</sup></span></div>
+      <div class="node" style="--i:4"><svg viewBox="0 0 120 46" data-i="rf"></svg><b>低功耗藍牙</b><span class="v">LE 1M PHY<sup>[14]</sup></span></div>
       <div class="node" style="--i:5"><svg viewBox="0 0 120 46" data-i="stage"></svg><b>床邊主機</b><span class="v">每 30 秒一段</span></div>
     </div>
     <div class="tech3">
       <div class="card tcard reveal">
         <h3>雜訊底線對照<span class="tg">文獻</span></h3>
-        <div class="vs"><span>慢波門檻</span><div class="track"><div class="fill warm" style="--w:100%"></div></div><b>75 µV<sup>[8]</sup></b></div>
-        <div class="vs"><span>前端雜訊</span><div class="track"><div class="fill" style="--w:1.33%"></div></div><b>1 µVpp<sup>[7]</sup></b></div>
+        <div class="vs"><span>慢波門檻</span><div class="track"><div class="fill warm" style="--w:100%"></div></div><b>75 µV<sup>[15]</sup></b></div>
+        <div class="vs"><span>前端雜訊</span><div class="track"><div class="fill" style="--w:1.33%"></div></div><b>1 µVpp<sup>[13]</sup></b></div>
         <div class="big3" style="margin-top:14px"><span data-count="75">0</span> : 1<small>≈ 37.5 dB</small></div>
         <p class="note">僅比較放大器雜訊與判讀門檻，乾式電極接觸雜訊另計。</p>
       </div>
@@ -619,12 +692,12 @@ body.present.idle{cursor:none}
           <tr><td>整晚 8 小時</td><td>≈ 47.5 MB</td></tr>
         </tbody></table>
         <div class="vs"><span>BLE 用量</span><div class="track"><div class="fill warm" style="--w:1.8%"></div></div><b><span data-count="1.8" data-dec="1">0</span>%</b></div>
-        <p class="note">對照 LE 1M PHY 應用層約 750 kbps<sup>[9]</sup>。</p>
+        <p class="note">對照 LE 1M PHY 應用層約 750 kbps<sup>[14]</sup>。</p>
       </div>
       <div class="card tcard reveal" style="--d:.24s">
         <h3>訊號品質閘控<span class="tg as">設計假設</span></h3>
         <ul class="dots" style="margin-top:0">
-          <li>電極接觸：前端內建導程脫落偵測<sup>[7]</sup></li>
+          <li>電極接觸：前端內建導程脫落偵測<sup>[13]</sup></li>
           <li>晃動：以加速度標記</li>
           <li>振幅異常：超出合理範圍即剔除</li>
         </ul>
@@ -638,10 +711,10 @@ body.present.idle{cursor:none}
 <!-- 09 技術原理：分期 -->
 <section id="stage">
   <div class="wrap">
-    <h2><span class="no">09</span>技術原理：睡眠分期</h2>
+    <h2><span class="no">10</span>技術原理：睡眠分期</h2>
     <div class="stagegrid">
       <div class="card tcard reveal">
-        <h3>AASM 判讀特徵<span class="tg">文獻</span><sup>[8]</sup></h3>
+        <h3>AASM 判讀特徵<span class="tg">文獻</span><sup>[15]</sup></h3>
         <div class="eegrow"><div class="lab"><b>清醒 α</b><span>8–13 Hz</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="wake"><path/></svg></div></div>
         <div class="eegrow"><div class="lab"><b>N2 紡錘波</b><span>11–16 Hz，≥ 0.5 秒</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n2"><path/></svg></div></div>
         <div class="eegrow"><div class="lab"><b>N3 慢波</b><span>0.5–2 Hz，&gt; 75 µV，佔一段 ≥ 20%</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n3"><path/></svg></div></div>
@@ -655,7 +728,7 @@ body.present.idle{cursor:none}
           <p class="note">25 人整夜同步 PSG，分期準確率。</p>
         </div>
         <div class="card tcard reveal" style="--d:.24s">
-          <h3>單通道深度學習<sup>[11]</sup></h3>
+          <h3>單通道深度學習<sup>[16]</sup></h3>
           <div class="big3"><span data-count="86.2" data-dec="1">0</span>%<small>MASS</small></div>
           <div class="big3"><span data-count="82.0" data-dec="1">0</span>%<small>Sleep-EDF</small></div>
           <p class="note">公開 PSG 資料集，僅用單一通道原始 EEG。</p>
@@ -665,7 +738,7 @@ body.present.idle{cursor:none}
     <div class="tbl reveal"><table>
       <thead><tr><th>限制</th><th>對策</th></tr></thead>
       <tbody>
-        <tr><td>額頭沒有中央區與枕區導程；AASM 以枕區 α 判讀清醒、中央區判讀紡錘波<sup>[8]</sup></td><td>以額區最明顯的慢波為主要特徵，其餘階段標示信賴度，並輔以動作訊號</td></tr>
+        <tr><td>額頭沒有中央區與枕區導程；AASM 以枕區 α 判讀清醒、中央區判讀紡錘波<sup>[15]</sup></td><td>以額區最明顯的慢波為主要特徵，其餘階段標示信賴度，並輔以動作訊號</td></tr>
         <tr><td>乾式電極接觸與晃動造成雜訊</td><td>接觸檢測與加速度閘控，低品質片段不參與分期</td></tr>
         <tr><td>公開資料集不等於本裝置資料</td><td>先以既有資料重播驗證，再與同步 PSG 比對</td></tr>
       </tbody>
@@ -676,7 +749,7 @@ body.present.idle{cursor:none}
 <!-- 10 技術原理：閉環 -->
 <section id="loop">
   <div class="wrap">
-    <h2><span class="no">10</span>技術原理：閉環聲音回饋</h2>
+    <h2><span class="no">11</span>技術原理：閉環聲音回饋</h2>
     <div class="stagegrid">
       <div class="card tcard reveal">
         <h3>慢波相位鎖定<span class="tg">文獻</span><sup>[5]</sup></h3>
@@ -697,13 +770,13 @@ body.present.idle{cursor:none}
       </div>
       <div class="stack">
         <div class="card tcard reveal" style="--d:.12s">
-          <h3>N3 即時偵測<sup>[10]</sup></h3>
+          <h3>N3 即時偵測<sup>[17]</sup></h3>
           <div class="vs"><span>敏感度</span><div class="track"><div class="fill warm" style="--w:70%"></div></div><b>0.70</b></div>
           <div class="vs"><span>特異度</span><div class="track"><div class="fill" style="--w:90%"></div></div><b>0.90</b></div>
           <p class="note">20 人，乾式 EEG 對照迷你 PSG。</p>
         </div>
         <div class="card tcard reveal" style="--d:.24s">
-          <h3>居家 90 人觀察<sup>[10]</sup></h3>
+          <h3>居家 90 人觀察<sup>[17]</sup></h3>
           <div class="big3">+<span data-count="43.9" data-dec="1">0</span>%<small>δ 功率</small></div>
           <p class="note">首次刺激後 4 秒內；相位誤差 45 ± 52°。</p>
         </div>
@@ -722,7 +795,7 @@ body.present.idle{cursor:none}
 <!-- 11 技術原理：外部思考 -->
 <section id="rag">
   <div class="wrap">
-    <h2><span class="no">11</span>技術原理：外部思考<sup style="font-size:.4em">[6]</sup></h2>
+    <h2><span class="no">12</span>技術原理：外部思考<sup style="font-size:.4em">[6]</sup></h2>
     <div class="sig reveal">
       <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="doc"></svg><b>授權筆記</b><span class="v">使用者選定範圍</span></div>
       <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="cut"></svg><b>切片</b><span class="v">≈ 300 字／段</span></div>
@@ -756,7 +829,7 @@ body.present.idle{cursor:none}
 <!-- 12 回饋 -->
 <section id="feedback">
   <div class="wrap">
-    <h2><span class="no">12</span>前瞻功能：睡眠回饋</h2>
+    <h2><span class="no">13</span>前瞻功能：睡眠回饋</h2>
     <div class="grid g2" style="margin-bottom:44px">
       <div class="card reveal">
         <svg class="icon" style="width:40px;height:40px;color:var(--mint)"><use href="#i-moon"/></svg>
@@ -786,7 +859,7 @@ body.present.idle{cursor:none}
 <!-- 08 科學依據 -->
 <section id="evidence">
   <div class="wrap">
-    <h2><span class="no">13</span>科學依據</h2>
+    <h2><span class="no">14</span>科學依據</h2>
     <div class="grid g2">
       <div class="card reveal">
         <h3>穿戴式腦波與睡眠分期<sup>[3]</sup></h3>
@@ -814,7 +887,7 @@ body.present.idle{cursor:none}
         <ul class="dots"><li>探索在入睡階段以提示引導特定夢境主題</li></ul>
       </div>
       <div class="card reveal" style="--d:.15s">
-        <h3>REM 睡眠對話<sup>[12]</sup></h3>
+        <h3>REM 睡眠對話<sup>[8]</sup></h3>
         <div class="big2" style="font-size:56px;margin-top:6px"><span data-count="36">0</span><small>人研究</small></div>
         <ul class="dots"><li>部分 REM 試次可接收簡單問題並回應</li></ul>
       </div>
@@ -825,7 +898,7 @@ body.present.idle{cursor:none}
 <!-- 09 SWOT -->
 <section id="swot">
   <div class="wrap">
-    <h2><span class="no">14</span>SWOT 分析</h2>
+    <h2><span class="no">15</span>SWOT 分析</h2>
     <div class="grid swot">
       <div class="card sw S reveal"><div class="ltr">S</div><h3>優勢</h3>
         <ul class="dots"><li>兩軌可獨立使用，也可同時啟用</li><li>醒後取得推演與睡眠兩份紀錄</li></ul></div>
@@ -842,7 +915,7 @@ body.present.idle{cursor:none}
 <!-- 10 優缺點 -->
 <section id="tradeoff">
   <div class="wrap">
-    <h2><span class="no">15</span>系統設計的優缺點</h2>
+    <h2><span class="no">16</span>系統設計的優缺點</h2>
     <div class="tbl reveal">
       <table>
         <thead><tr><th></th><th style="color:var(--blue)">優點</th><th style="color:var(--rose)">限制</th></tr></thead>
@@ -862,7 +935,7 @@ body.present.idle{cursor:none}
 <!-- 11 評估 -->
 <section id="eval">
   <div class="wrap">
-    <h2><span class="no">16</span>成效評估指標</h2>
+    <h2><span class="no">17</span>成效評估指標</h2>
     <div class="grid g4">
       <div class="card reveal"><svg class="icon" style="width:38px;height:38px;color:var(--blue)"><use href="#i-clock"/></svg>
         <h3 style="margin-top:12px">接續效率</h3><ul class="dots"><li>比較只留筆記與使用思考交接時，醒後花多久才能開始下一步</li></ul></div>
@@ -879,7 +952,7 @@ body.present.idle{cursor:none}
 <!-- 12 效益 -->
 <section id="benefit">
   <div class="wrap">
-    <h2><span class="no">17</span>預估社會效益</h2>
+    <h2><span class="no">18</span>預估社會效益</h2>
     <div class="grid g2">
       <div class="card reveal">
         <h3 style="color:var(--blue)">量化</h3>
@@ -923,16 +996,21 @@ body.present.idle{cursor:none}
       <li>[4] Haar Horowitz et al. (2020). Dormio: A targeted dream incubation device. Consciousness and Cognition, 83, 102938. <a href="https://doi.org/10.1016/j.concog.2020.102938" target="_blank" rel="noopener">https://doi.org/10.1016/j.concog.2020.102938</a></li>
       <li>[5] Ngo et al. (2013). Auditory closed-loop stimulation of the sleep slow oscillation enhances memory. Neuron. <a href="https://doi.org/10.1016/j.neuron.2013.03.006" target="_blank" rel="noopener">https://doi.org/10.1016/j.neuron.2013.03.006</a></li>
       <li>[6] Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li>
-      <li>[7] Texas Instruments (2017). ADS1299-x Low-Noise, 4-, 6-, 8-Channel, 24-Bit ADC for EEG and Biopotential Measurements (SBAS499C). <a href="https://www.ti.com/product/ADS1299" target="_blank" rel="noopener">https://www.ti.com/product/ADS1299</a></li>
-      <li>[8] American Academy of Sleep Medicine (2018). The AASM Manual for the Scoring of Sleep and Associated Events, Version 2.5. <a href="https://aasm.org/clinical-resources/scoring-manual/" target="_blank" rel="noopener">https://aasm.org/clinical-resources/scoring-manual/</a></li>
-      <li>[9] Texas Instruments (2023). Application report SWRA793A: Bluetooth LE PHYs and application data rates (CC2340R5), Table 4-1. <a href="https://www.ti.com/document-viewer/lit/html/SWRA793A/GUID-EEDB5A72-AFF9-45B5-9EBB-03D94195D1F7" target="_blank" rel="noopener">https://www.ti.com/document-viewer/lit/html/SWRA793A</a></li>
-      <li>[10] Debellemaniere et al. (2018). Performance of an ambulatory dry-EEG device for auditory closed-loop stimulation of sleep slow oscillations in the home environment. Front Hum Neurosci, 12:88. <a href="https://doi.org/10.3389/fnhum.2018.00088" target="_blank" rel="noopener">https://doi.org/10.3389/fnhum.2018.00088</a></li>
-      <li>[11] Supratak et al. (2017). DeepSleepNet: a model for automatic sleep stage scoring based on raw single-channel EEG. IEEE Trans Neural Syst Rehabil Eng, 25(11). <a href="https://doi.org/10.1109/TNSRE.2017.2721116" target="_blank" rel="noopener">https://doi.org/10.1109/TNSRE.2017.2721116</a></li>
-      <li>[12] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">https://doi.org/10.1016/j.cub.2021.01.026</a></li>
-      <li>[13] Van Dongen et al. (2003). The cumulative cost of additional wakefulness. Sleep 26(2), 117–126. <a href="https://doi.org/10.1093/sleep/26.2.117" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/26.2.117</a></li>
-      <li>[14] Vyazovskiy et al. (2011). Local sleep in awake rats. Nature 472, 443–447. <a href="https://doi.org/10.1038/nature10009" target="_blank" rel="noopener">https://doi.org/10.1038/nature10009</a></li>
-      <li>[15] Willett et al. (2023). A high-performance speech neuroprosthesis. Nature 620, 1031–1036. <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-023-06377-x</a></li>
-      <li>[16] Rasch et al. (2007). Odor cues during slow-wave sleep prompt declarative memory consolidation. Science 315, 1426–1429. <a href="https://doi.org/10.1126/science.1138581" target="_blank" rel="noopener">https://doi.org/10.1126/science.1138581</a></li>
+      <li>[7] Murphy et al. (2009). Source modeling sleep slow waves. PNAS, 106(5), 1608–1613. <a href="https://doi.org/10.1073/pnas.0807933106" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.0807933106</a></li>
+      <li>[8] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">https://doi.org/10.1016/j.cub.2021.01.026</a></li>
+      <li>[9] Rudoy et al. (2009). Strengthening individual memories by reactivating them during sleep. Science, 326(5956), 1079. <a href="https://doi.org/10.1126/science.1179013" target="_blank" rel="noopener">https://doi.org/10.1126/science.1179013</a></li>
+      <li>[10] Siclari et al. (2017). The neural correlates of dreaming. Nature Neuroscience, 20(6), 872–878. <a href="https://doi.org/10.1038/nn.4545" target="_blank" rel="noopener">https://doi.org/10.1038/nn.4545</a></li>
+      <li>[11] Grimaldi et al. (2019). Strengthening sleep–autonomic interaction via acoustic enhancement of slow oscillations. Sleep, 42(5), zsz036. <a href="https://doi.org/10.1093/sleep/zsz036" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/zsz036</a></li>
+      <li>[12] Raymann et al. (2008). Skin deep: enhanced sleep depth by cutaneous temperature manipulation. Brain, 131, 500–513. <a href="https://doi.org/10.1093/brain/awm315" target="_blank" rel="noopener">https://doi.org/10.1093/brain/awm315</a></li>
+      <li>[13] Texas Instruments (2017). ADS1299-x Low-Noise, 4-, 6-, 8-Channel, 24-Bit ADC for EEG and Biopotential Measurements (SBAS499C). <a href="https://www.ti.com/product/ADS1299" target="_blank" rel="noopener">https://www.ti.com/product/ADS1299</a></li>
+      <li>[14] Texas Instruments (2023). Application report SWRA793A: Bluetooth LE PHYs and application data rates (CC2340R5), Table 4-1. <a href="https://www.ti.com/document-viewer/lit/html/SWRA793A/GUID-EEDB5A72-AFF9-45B5-9EBB-03D94195D1F7" target="_blank" rel="noopener">https://www.ti.com/document-viewer/lit/html/SWRA793A</a></li>
+      <li>[15] American Academy of Sleep Medicine (2018). The AASM Manual for the Scoring of Sleep and Associated Events, Version 2.5. <a href="https://aasm.org/clinical-resources/scoring-manual/" target="_blank" rel="noopener">https://aasm.org/clinical-resources/scoring-manual/</a></li>
+      <li>[16] Supratak et al. (2017). DeepSleepNet: a model for automatic sleep stage scoring based on raw single-channel EEG. IEEE Trans Neural Syst Rehabil Eng, 25(11). <a href="https://doi.org/10.1109/TNSRE.2017.2721116" target="_blank" rel="noopener">https://doi.org/10.1109/TNSRE.2017.2721116</a></li>
+      <li>[17] Debellemaniere et al. (2018). Performance of an ambulatory dry-EEG device for auditory closed-loop stimulation of sleep slow oscillations in the home environment. Front Hum Neurosci, 12:88. <a href="https://doi.org/10.3389/fnhum.2018.00088" target="_blank" rel="noopener">https://doi.org/10.3389/fnhum.2018.00088</a></li>
+      <li>[18] Van Dongen et al. (2003). The cumulative cost of additional wakefulness. Sleep 26(2), 117–126. <a href="https://doi.org/10.1093/sleep/26.2.117" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/26.2.117</a></li>
+      <li>[19] Vyazovskiy et al. (2011). Local sleep in awake rats. Nature 472, 443–447. <a href="https://doi.org/10.1038/nature10009" target="_blank" rel="noopener">https://doi.org/10.1038/nature10009</a></li>
+      <li>[20] Willett et al. (2023). A high-performance speech neuroprosthesis. Nature 620, 1031–1036. <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-023-06377-x</a></li>
+      <li>[21] Rasch et al. (2007). Odor cues during slow-wave sleep prompt declarative memory consolidation. Science 315, 1426–1429. <a href="https://doi.org/10.1126/science.1138581" target="_blank" rel="noopener">https://doi.org/10.1126/science.1138581</a></li>
     </ul>
   </div>
 </section>
