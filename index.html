@@ -296,7 +296,75 @@ body.present.idle{cursor:none}
 #ctrl button:hover{background:rgba(37,99,235,.1)}
 #count{min-width:64px;text-align:center;font-weight:700;font-size:14px;color:var(--text)}
 #pbar{position:absolute;left:0;bottom:0;height:3px;background:var(--dawn);width:0;transition:width .4s}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.fill{width:var(--w)}.ring .fg{stroke-dashoffset:calc(377 - 377 * var(--p) / 100)}}
+
+/* technical principles */
+.tg{display:inline-block;font-size:12px;font-weight:700;line-height:1.55;padding:0 9px;border-radius:99px;border:1px solid var(--blue);color:var(--blue);background:#fff;white-space:nowrap;vertical-align:middle;margin-left:8px}
+.tg.as{background:rgba(245,183,0,.24);border-color:var(--dawn);color:var(--text)}
+.sig{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-bottom:28px}
+.sig .node{position:relative;padding:12px 8px 14px;text-align:center}
+.sig .node:not(:last-child)::after{content:"";position:absolute;right:-18px;top:30px;border-left:10px solid var(--blue);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sig svg{display:block;width:100%;height:46px;margin-bottom:8px}
+.sig svg *{fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sig svg .d{fill:var(--blue);stroke:none}
+.sig svg .y{stroke:var(--dawn);fill:var(--dawn)}
+.sig b{font-size:14.5px;line-height:1.35}
+.sig .node span.v{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--blue);font-weight:700}
+.sig.in .node{animation:seq 7.2s ease-in-out infinite;animation-delay:calc(var(--i) * 1.2s)}
+@media(max-width:1000px){.sig{grid-template-columns:repeat(3,1fr)}.sig .node:nth-child(3)::after{display:none}}
+@media(max-width:620px){.sig{grid-template-columns:repeat(2,1fr)}.sig .node:nth-child(3)::after{display:block}.sig .node:nth-child(2n)::after{display:none}}
+.tcard{padding:22px}
+.tcard h3{font-size:17px;margin-bottom:12px}
+.tcard .note{margin-top:10px}
+.vs{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.vs>span{color:var(--muted)}
+.vs .track{height:18px}
+.vs b{font-weight:900;font-size:17px;color:var(--blue);white-space:nowrap}
+.big3{font-size:44px;font-weight:900;color:var(--blue);line-height:1.1}
+.big3 small{font-size:.36em;color:var(--muted);margin-left:8px;font-weight:700}
+.tcard .big3+.big3{margin-top:6px}
+.mini{width:100%;min-width:0;border-collapse:collapse;font-size:14px}
+.mini td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.mini td:first-child{font-weight:400}
+.mini td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.mini tr:last-child td{border-bottom:0}
+.tech3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stagegrid{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;margin-bottom:22px}
+.stack{display:grid;gap:22px;align-content:start}
+@media(max-width:900px){.tech3,.stagegrid{grid-template-columns:1fr}}
+.eegrow{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.eegrow:last-of-type{border-bottom:0}
+.eegrow .lab b{display:block;font-size:15px}
+.eegrow .lab span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.eegview{position:relative;height:70px;overflow:hidden;border-radius:10px;background:rgba(37,99,235,.05)}
+.eegview svg{position:absolute;left:0;top:0;height:70px;width:200%;animation:eegscroll 9s linear infinite}
+.eegview path{fill:none;stroke:var(--blue);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.eegview .sc{position:absolute;left:8px;top:50%;height:30px;width:4px;margin-top:-15px;border-radius:2px;background:var(--dawn);z-index:2}
+@keyframes eegscroll{to{transform:translateX(-50%)}}
+#so{width:100%;height:auto;display:block}
+#so .ax{stroke:var(--line);stroke-width:1.2}
+#so .wv{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round}
+#so .cur{stroke:var(--blue);stroke-width:1.5;opacity:.4;animation:socur 6s linear infinite}
+#so .dt,#so .ck,#so .rg{opacity:0;transform-box:fill-box;transform-origin:center;animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:linear}
+#so .dt{fill:var(--blue);animation-name:soflash}
+#so .ck{fill:var(--dawn);animation-name:soflash}
+#so .rg{fill:none;stroke:var(--dawn);stroke-width:2.5;animation-name:sorg}
+#so text{font-size:13px;font-weight:700;fill:var(--muted)}
+@keyframes socur{from{transform:translateX(0)}to{transform:translateX(600px)}}
+@keyframes soflash{0%{opacity:0;transform:scale(.4)}2%{opacity:1;transform:scale(1.35)}8%{opacity:1;transform:scale(1)}100%{opacity:.4;transform:scale(1)}}
+@keyframes sorg{0%{opacity:.95;transform:scale(.5)}14%{opacity:0;transform:scale(2.8)}100%{opacity:0}}
+.legend2{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--muted);margin-top:8px}
+.legend2 i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+#knn{width:100%;height:auto;display:block;border-radius:12px;background:rgba(37,99,235,.05)}
+#knn .pt{fill:var(--blue);opacity:.35;transition:fill .4s,opacity .4s,r .4s}
+#knn .pt.sel{fill:var(--dawn);opacity:1;r:6;stroke:var(--blue);stroke-width:1.4}
+#knn .ln{stroke:var(--dawn);stroke-width:1.6;stroke-dasharray:4 4;opacity:0;transition:opacity .4s}
+#knn .ln.on{opacity:1}
+#knn .q{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+#knn .q circle{fill:#fff;stroke:var(--blue);stroke-width:2.4}
+#knn .q text{font-size:12px;font-weight:900;fill:var(--blue);text-anchor:middle}
+.ragwrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.ragwrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#so .dt,#so .ck{opacity:1}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.fill{width:var(--w)}.ring .fg{stroke-dashoffset:calc(377 - 377 * var(--p) / 100)}}
 </style>
 </head>
 <body>
@@ -329,6 +397,7 @@ body.present.idle{cursor:none}
     <a href="#product">產品外觀</a>
     <a href="#arch">系統架構</a>
     <a href="#impl">實作方法</a>
+    <a href="#tech">技術原理</a>
     <a href="#feedback">睡眠回饋</a>
     <a href="#evidence">科學依據</a>
     <a href="#swot">SWOT</a>
@@ -520,10 +589,174 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<!-- 07 回饋 -->
+
+<!-- 08 技術原理：訊號 -->
+<section id="tech">
+  <div class="wrap">
+    <h2><span class="no">08</span>技術原理：腦波量測與傳輸</h2>
+    <div class="sig reveal">
+      <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="raw"></svg><b>額頭乾式電極</b><span class="v">微伏特級電位差</span></div>
+      <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="amp"></svg><b>類比前端</b><span class="v">輸入雜訊 1 µVpp<sup>[7]</sup></span></div>
+      <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="dig"></svg><b>24 位元 ADC</b><span class="v">250 SPS 起<sup>[7]</sup></span></div>
+      <div class="node" style="--i:3"><svg viewBox="0 0 120 46" data-i="pkt"></svg><b>封包與時間戳</b><span class="v">腦波＋三軸動作</span></div>
+      <div class="node" style="--i:4"><svg viewBox="0 0 120 46" data-i="rf"></svg><b>低功耗藍牙</b><span class="v">LE 1M PHY<sup>[9]</sup></span></div>
+      <div class="node" style="--i:5"><svg viewBox="0 0 120 46" data-i="stage"></svg><b>床邊主機</b><span class="v">每 30 秒一段</span></div>
+    </div>
+    <div class="tech3">
+      <div class="card tcard reveal">
+        <h3>雜訊底線對照<span class="tg">文獻</span></h3>
+        <div class="vs"><span>慢波門檻</span><div class="track"><div class="fill warm" style="--w:100%"></div></div><b>75 µV<sup>[8]</sup></b></div>
+        <div class="vs"><span>前端雜訊</span><div class="track"><div class="fill" style="--w:1.33%"></div></div><b>1 µVpp<sup>[7]</sup></b></div>
+        <div class="big3" style="margin-top:14px"><span data-count="75">0</span> : 1<small>≈ 37.5 dB</small></div>
+        <p class="note">僅比較放大器雜訊與判讀門檻，乾式電極接觸雜訊另計。</p>
+      </div>
+      <div class="card tcard reveal" style="--d:.12s">
+        <h3>資料量估算<span class="tg as">設計假設</span></h3>
+        <table class="mini"><tbody>
+          <tr><td>腦波 2 通道 × 250 SPS × 24 bit</td><td>12 kbps</td></tr>
+          <tr><td>三軸加速度 25 Hz × 16 bit</td><td>1.2 kbps</td></tr>
+          <tr><td>合計（不含封包標頭）</td><td>≈ 13.2 kbps</td></tr>
+          <tr><td>整晚 8 小時</td><td>≈ 47.5 MB</td></tr>
+        </tbody></table>
+        <div class="vs"><span>BLE 用量</span><div class="track"><div class="fill warm" style="--w:1.8%"></div></div><b><span data-count="1.8" data-dec="1">0</span>%</b></div>
+        <p class="note">對照 LE 1M PHY 應用層約 750 kbps<sup>[9]</sup>。</p>
+      </div>
+      <div class="card tcard reveal" style="--d:.24s">
+        <h3>訊號品質閘控<span class="tg as">設計假設</span></h3>
+        <ul class="dots" style="margin-top:0">
+          <li>電極接觸：前端內建導程脫落偵測<sup>[7]</sup></li>
+          <li>晃動：以加速度標記</li>
+          <li>振幅異常：超出合理範圍即剔除</li>
+        </ul>
+        <div class="order" style="margin-top:14px"><b>不達標</b><i>→</i>標為「不確定」，不觸發回饋</div>
+        <p class="note">實測參考：乾式電極頭環與 PSG 比對，α 頻帶誤差 15 ± 3.5%、θ 10 ± 1.4%<sup>[3]</sup>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 技術原理：分期 -->
+<section id="stage">
+  <div class="wrap">
+    <h2><span class="no">09</span>技術原理：睡眠分期</h2>
+    <div class="stagegrid">
+      <div class="card tcard reveal">
+        <h3>AASM 判讀特徵<span class="tg">文獻</span><sup>[8]</sup></h3>
+        <div class="eegrow"><div class="lab"><b>清醒 α</b><span>8–13 Hz</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="wake"><path/></svg></div></div>
+        <div class="eegrow"><div class="lab"><b>N2 紡錘波</b><span>11–16 Hz，≥ 0.5 秒</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n2"><path/></svg></div></div>
+        <div class="eegrow"><div class="lab"><b>N3 慢波</b><span>0.5–2 Hz，&gt; 75 µV，佔一段 ≥ 20%</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n3"><path/></svg></div></div>
+        <p class="note">示意波形，非實測資料；黃條為 75 µV 刻度。30 秒為一段，250 SPS 下每通道 7,500 點。</p>
+      </div>
+      <div class="stack">
+        <div class="card tcard reveal" style="--d:.12s">
+          <h3>與專家判讀的差距<sup>[3]</sup></h3>
+          <div class="vs"><span>5 位專家</span><div class="track"><div class="fill" style="--w:86.4%"></div></div><b>86.4%</b></div>
+          <div class="vs"><span>乾式頭環</span><div class="track"><div class="fill warm" style="--w:83.5%"></div></div><b>83.5%</b></div>
+          <p class="note">25 人整夜同步 PSG，分期準確率。</p>
+        </div>
+        <div class="card tcard reveal" style="--d:.24s">
+          <h3>單通道深度學習<sup>[11]</sup></h3>
+          <div class="big3"><span data-count="86.2" data-dec="1">0</span>%<small>MASS</small></div>
+          <div class="big3"><span data-count="82.0" data-dec="1">0</span>%<small>Sleep-EDF</small></div>
+          <p class="note">公開 PSG 資料集，僅用單一通道原始 EEG。</p>
+        </div>
+      </div>
+    </div>
+    <div class="tbl reveal"><table>
+      <thead><tr><th>限制</th><th>對策</th></tr></thead>
+      <tbody>
+        <tr><td>額頭沒有中央區與枕區導程；AASM 以枕區 α 判讀清醒、中央區判讀紡錘波<sup>[8]</sup></td><td>以額區最明顯的慢波為主要特徵，其餘階段標示信賴度，並輔以動作訊號</td></tr>
+        <tr><td>乾式電極接觸與晃動造成雜訊</td><td>接觸檢測與加速度閘控，低品質片段不參與分期</td></tr>
+        <tr><td>公開資料集不等於本裝置資料</td><td>先以既有資料重播驗證，再與同步 PSG 比對</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 10 技術原理：閉環 -->
+<section id="loop">
+  <div class="wrap">
+    <h2><span class="no">10</span>技術原理：閉環聲音回饋</h2>
+    <div class="stagegrid">
+      <div class="card tcard reveal">
+        <h3>慢波相位鎖定<span class="tg">文獻</span><sup>[5]</sup></h3>
+        <svg id="so" viewBox="0 0 600 170" role="img" aria-label="慢波與聲音刺激時序示意圖">
+          <line class="ax" x1="0" y1="85" x2="600" y2="85"/>
+          <path id="sop" class="wv"/>
+          <circle class="dt" cx="240" cy="130" r="6" style="animation-delay:2.4s"/>
+          <circle class="dt" cx="480" cy="130" r="6" style="animation-delay:4.8s"/>
+          <circle class="ck" cx="330" cy="53" r="7" style="animation-delay:3.3s"/>
+          <circle class="ck" cx="570" cy="53" r="7" style="animation-delay:5.7s"/>
+          <circle class="rg" cx="330" cy="53" r="16" style="animation-delay:3.3s"/>
+          <circle class="rg" cx="570" cy="53" r="16" style="animation-delay:5.7s"/>
+          <line class="cur" x1="0" y1="6" x2="0" y2="164"/>
+          <text x="6" y="22">＋</text><text x="6" y="160">－</text>
+        </svg>
+        <div class="legend2"><span><i style="background:var(--blue)"></i>偵測負向波峰</span><span><i style="background:var(--dawn)"></i>上升相位送出短聲（2 聲，各 50 ms 粉紅噪音）</span></div>
+        <p class="note">示意波形，非實測資料。</p>
+      </div>
+      <div class="stack">
+        <div class="card tcard reveal" style="--d:.12s">
+          <h3>N3 即時偵測<sup>[10]</sup></h3>
+          <div class="vs"><span>敏感度</span><div class="track"><div class="fill warm" style="--w:70%"></div></div><b>0.70</b></div>
+          <div class="vs"><span>特異度</span><div class="track"><div class="fill" style="--w:90%"></div></div><b>0.90</b></div>
+          <p class="note">20 人，乾式 EEG 對照迷你 PSG。</p>
+        </div>
+        <div class="card tcard reveal" style="--d:.24s">
+          <h3>居家 90 人觀察<sup>[10]</sup></h3>
+          <div class="big3">+<span data-count="43.9" data-dec="1">0</span>%<small>δ 功率</small></div>
+          <p class="note">首次刺激後 4 秒內；相位誤差 45 ± 52°。</p>
+        </div>
+      </div>
+    </div>
+    <div class="tbl reveal"><table>
+      <thead><tr><th>限制</th><th>對策</th></tr></thead>
+      <tbody>
+        <tr><td>相位誤差大，聲音可能落在非最佳時點</td><td>僅在 N3 且訊號品質達標時送聲；出現覺醒跡象立即停止</td></tr>
+        <tr><td>證據多為小樣本研究（Ngo 2013 為 11 人）<sup>[5]</sup></td><td>本專案僅提出概念，不宣稱療效；實際效果需另行臨床驗證</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 11 技術原理：外部思考 -->
+<section id="rag">
+  <div class="wrap">
+    <h2><span class="no">11</span>技術原理：外部思考<sup style="font-size:.4em">[6]</sup></h2>
+    <div class="sig reveal">
+      <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="doc"></svg><b>授權筆記</b><span class="v">使用者選定範圍</span></div>
+      <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="cut"></svg><b>切片</b><span class="v">≈ 300 字／段</span></div>
+      <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="vec"></svg><b>向量嵌入</b><span class="v">384 維</span></div>
+      <div class="node" style="--i:3"><svg viewBox="0 0 120 46" data-i="db"></svg><b>本地索引</b><span class="v">≈ 7.7 MB</span></div>
+      <div class="node" style="--i:4"><svg viewBox="0 0 120 46" data-i="search"></svg><b>檢索</b><span class="v">最近 5 段</span></div>
+      <div class="node" style="--i:5"><svg viewBox="0 0 120 46" data-i="model"></svg><b>小型語言模型</b><span class="v">附來源摘要</span></div>
+    </div>
+    <div class="ragwrap">
+      <div class="card tcard reveal">
+        <h3>檢索示意<span class="tg as">示意</span></h3>
+        <svg id="knn" viewBox="0 0 360 220" role="img" aria-label="向量檢索示意圖"></svg>
+        <p class="note">每點為一段筆記；查詢向量找出距離最近的 5 段。</p>
+      </div>
+      <div class="card tcard reveal" style="--d:.12s">
+        <h3>規模估算<span class="tg as">設計假設</span></h3>
+        <div class="big3"><span data-count="7.7" data-dec="1">0</span> MB<small>整份索引</small></div>
+        <table class="mini" style="margin-top:12px"><tbody>
+          <tr><td>筆記 1,000 則 × 5 段</td><td>5,000 段</td></tr>
+          <tr><td>5,000 段 × 384 維 × 4 B</td><td>≈ 7.7 MB</td></tr>
+          <tr><td>單次查詢（5,000 × 384）</td><td>≈ 1.9 百萬次乘加</td></tr>
+          <tr><td>送入模型：5 段 × 300 字</td><td>≈ 1,500 字</td></tr>
+        </tbody></table>
+        <div class="order" style="margin-top:14px"><b>本地處理</b><i>→</i>筆記不上傳，且與腦波資料分開</div>
+        <p class="note">維度與模型大小為假設，實際依選用模型調整。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 回饋 -->
 <section id="feedback">
   <div class="wrap">
-    <h2><span class="no">08</span>前瞻功能：睡眠回饋</h2>
+    <h2><span class="no">12</span>前瞻功能：睡眠回饋</h2>
     <div class="grid g2" style="margin-bottom:44px">
       <div class="card reveal">
         <svg class="icon" style="width:40px;height:40px;color:var(--mint)"><use href="#i-moon"/></svg>
@@ -553,7 +786,7 @@ body.present.idle{cursor:none}
 <!-- 08 科學依據 -->
 <section id="evidence">
   <div class="wrap">
-    <h2><span class="no">09</span>科學依據</h2>
+    <h2><span class="no">13</span>科學依據</h2>
     <div class="grid g2">
       <div class="card reveal">
         <h3>穿戴式腦波與睡眠分期<sup>[3]</sup></h3>
@@ -581,7 +814,7 @@ body.present.idle{cursor:none}
         <ul class="dots"><li>探索在入睡階段以提示引導特定夢境主題</li></ul>
       </div>
       <div class="card reveal" style="--d:.15s">
-        <h3>REM 睡眠對話<sup>[7]</sup></h3>
+        <h3>REM 睡眠對話<sup>[12]</sup></h3>
         <div class="big2" style="font-size:56px;margin-top:6px"><span data-count="36">0</span><small>人研究</small></div>
         <ul class="dots"><li>部分 REM 試次可接收簡單問題並回應</li></ul>
       </div>
@@ -592,7 +825,7 @@ body.present.idle{cursor:none}
 <!-- 09 SWOT -->
 <section id="swot">
   <div class="wrap">
-    <h2><span class="no">10</span>SWOT 分析</h2>
+    <h2><span class="no">14</span>SWOT 分析</h2>
     <div class="grid swot">
       <div class="card sw S reveal"><div class="ltr">S</div><h3>優勢</h3>
         <ul class="dots"><li>兩軌可獨立使用，也可同時啟用</li><li>醒後取得推演與睡眠兩份紀錄</li></ul></div>
@@ -609,7 +842,7 @@ body.present.idle{cursor:none}
 <!-- 10 優缺點 -->
 <section id="tradeoff">
   <div class="wrap">
-    <h2><span class="no">11</span>系統設計的優缺點</h2>
+    <h2><span class="no">15</span>系統設計的優缺點</h2>
     <div class="tbl reveal">
       <table>
         <thead><tr><th></th><th style="color:var(--blue)">優點</th><th style="color:var(--rose)">限制</th></tr></thead>
@@ -629,7 +862,7 @@ body.present.idle{cursor:none}
 <!-- 11 評估 -->
 <section id="eval">
   <div class="wrap">
-    <h2><span class="no">12</span>成效評估指標</h2>
+    <h2><span class="no">16</span>成效評估指標</h2>
     <div class="grid g4">
       <div class="card reveal"><svg class="icon" style="width:38px;height:38px;color:var(--blue)"><use href="#i-clock"/></svg>
         <h3 style="margin-top:12px">接續效率</h3><ul class="dots"><li>比較只留筆記與使用思考交接時，醒後花多久才能開始下一步</li></ul></div>
@@ -646,7 +879,7 @@ body.present.idle{cursor:none}
 <!-- 12 效益 -->
 <section id="benefit">
   <div class="wrap">
-    <h2><span class="no">13</span>預估社會效益</h2>
+    <h2><span class="no">17</span>預估社會效益</h2>
     <div class="grid g2">
       <div class="card reveal">
         <h3 style="color:var(--blue)">量化</h3>
@@ -690,11 +923,16 @@ body.present.idle{cursor:none}
       <li>[4] Haar Horowitz et al. (2020). Dormio: A targeted dream incubation device. Consciousness and Cognition, 83, 102938. <a href="https://doi.org/10.1016/j.concog.2020.102938" target="_blank" rel="noopener">https://doi.org/10.1016/j.concog.2020.102938</a></li>
       <li>[5] Ngo et al. (2013). Auditory closed-loop stimulation of the sleep slow oscillation enhances memory. Neuron. <a href="https://doi.org/10.1016/j.neuron.2013.03.006" target="_blank" rel="noopener">https://doi.org/10.1016/j.neuron.2013.03.006</a></li>
       <li>[6] Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li>
-      <li>[7] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">https://doi.org/10.1016/j.cub.2021.01.026</a></li>
-      <li>[8] Van Dongen et al. (2003). The cumulative cost of additional wakefulness. Sleep 26(2), 117–126. <a href="https://doi.org/10.1093/sleep/26.2.117" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/26.2.117</a></li>
-      <li>[9] Vyazovskiy et al. (2011). Local sleep in awake rats. Nature 472, 443–447. <a href="https://doi.org/10.1038/nature10009" target="_blank" rel="noopener">https://doi.org/10.1038/nature10009</a></li>
-      <li>[10] Willett et al. (2023). A high-performance speech neuroprosthesis. Nature 620, 1031–1036. <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-023-06377-x</a></li>
-      <li>[11] Rasch et al. (2007). Odor cues during slow-wave sleep prompt declarative memory consolidation. Science 315, 1426–1429. <a href="https://doi.org/10.1126/science.1138581" target="_blank" rel="noopener">https://doi.org/10.1126/science.1138581</a></li>
+      <li>[7] Texas Instruments (2017). ADS1299-x Low-Noise, 4-, 6-, 8-Channel, 24-Bit ADC for EEG and Biopotential Measurements (SBAS499C). <a href="https://www.ti.com/product/ADS1299" target="_blank" rel="noopener">https://www.ti.com/product/ADS1299</a></li>
+      <li>[8] American Academy of Sleep Medicine (2018). The AASM Manual for the Scoring of Sleep and Associated Events, Version 2.5. <a href="https://aasm.org/clinical-resources/scoring-manual/" target="_blank" rel="noopener">https://aasm.org/clinical-resources/scoring-manual/</a></li>
+      <li>[9] Texas Instruments (2023). Application report SWRA793A: Bluetooth LE PHYs and application data rates (CC2340R5), Table 4-1. <a href="https://www.ti.com/document-viewer/lit/html/SWRA793A/GUID-EEDB5A72-AFF9-45B5-9EBB-03D94195D1F7" target="_blank" rel="noopener">https://www.ti.com/document-viewer/lit/html/SWRA793A</a></li>
+      <li>[10] Debellemaniere et al. (2018). Performance of an ambulatory dry-EEG device for auditory closed-loop stimulation of sleep slow oscillations in the home environment. Front Hum Neurosci, 12:88. <a href="https://doi.org/10.3389/fnhum.2018.00088" target="_blank" rel="noopener">https://doi.org/10.3389/fnhum.2018.00088</a></li>
+      <li>[11] Supratak et al. (2017). DeepSleepNet: a model for automatic sleep stage scoring based on raw single-channel EEG. IEEE Trans Neural Syst Rehabil Eng, 25(11). <a href="https://doi.org/10.1109/TNSRE.2017.2721116" target="_blank" rel="noopener">https://doi.org/10.1109/TNSRE.2017.2721116</a></li>
+      <li>[12] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">https://doi.org/10.1016/j.cub.2021.01.026</a></li>
+      <li>[13] Van Dongen et al. (2003). The cumulative cost of additional wakefulness. Sleep 26(2), 117–126. <a href="https://doi.org/10.1093/sleep/26.2.117" target="_blank" rel="noopener">https://doi.org/10.1093/sleep/26.2.117</a></li>
+      <li>[14] Vyazovskiy et al. (2011). Local sleep in awake rats. Nature 472, 443–447. <a href="https://doi.org/10.1038/nature10009" target="_blank" rel="noopener">https://doi.org/10.1038/nature10009</a></li>
+      <li>[15] Willett et al. (2023). A high-performance speech neuroprosthesis. Nature 620, 1031–1036. <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-023-06377-x</a></li>
+      <li>[16] Rasch et al. (2007). Odor cues during slow-wave sleep prompt declarative memory consolidation. Science 315, 1426–1429. <a href="https://doi.org/10.1126/science.1138581" target="_blank" rel="noopener">https://doi.org/10.1126/science.1138581</a></li>
     </ul>
   </div>
 </section>
@@ -787,6 +1025,93 @@ body.present.idle{cursor:none}
     if(!reduce) requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
+
+
+  /* technical figures */
+  var NS = 'http://www.w3.org/2000/svg', TAU = Math.PI * 2;
+  function mk(tag, attrs, parent){
+    var e = document.createElementNS(NS, tag);
+    for(var k in attrs) e.setAttribute(k, attrs[k]);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+  function pathOf(fn, n, w){
+    var d = '';
+    for(var i = 0; i <= n; i++){ d += (i ? 'L' : 'M') + (i / n * w).toFixed(1) + ' ' + fn(i / n).toFixed(1); }
+    return d;
+  }
+  var amp = function(u){ return 23 - (13 * Math.sin(TAU * 2.5 * u) + 4 * Math.sin(TAU * 9 * u)); };
+  var icons = {
+    raw: '<path d="' + pathOf(function(u){ return 23 - (2.2 * Math.sin(TAU * 9 * u) + 1.6 * Math.sin(TAU * 23 * u + 1) + 1.2 * Math.sin(TAU * 41 * u + 2)); }, 120, 120) + '"/>',
+    amp: '<path d="' + pathOf(amp, 120, 120) + '"/>',
+    dig: (function(){
+      var d = '', n = 30, prev = null;
+      for(var i = 0; i <= n; i++){
+        var x = i / n * 120, y = Math.round(amp(i / n) / 4) * 4;
+        d += i ? ('H' + x.toFixed(1) + 'V' + y) : ('M0 ' + y);
+      }
+      return '<path d="' + d + '"/>';
+    })(),
+    pkt: '<rect x="8" y="14" width="22" height="18" rx="3"/><rect x="40" y="14" width="22" height="18" rx="3"/><rect x="72" y="14" width="22" height="18" rx="3"/><path d="M99 23h12"/><path class="y" d="M8 14v18" style="stroke-width:5"/>',
+    rf: '<circle class="d" cx="30" cy="23" r="3"/><path d="M42 15a10 10 0 0 1 0 16"/><path d="M50 10a17 17 0 0 1 0 26"/><path d="M58 5a24 24 0 0 1 0 36"/>',
+    stage: '<path d="M6 10H22V20H36V30H58V38H80V26H94V14H114"/>',
+    doc: '<rect x="44" y="4" width="32" height="38" rx="4"/><path d="M50 14h20M50 22h20M50 30h12"/>',
+    cut: '<rect x="34" y="5" width="52" height="10" rx="2"/><rect x="34" y="18" width="52" height="10" rx="2"/><rect x="34" y="31" width="52" height="10" rx="2"/>',
+    vec: '<path d="M26 32L50 14L74 34L96 16"/><circle class="d" cx="26" cy="32" r="3.4"/><circle class="d" cx="50" cy="14" r="3.4"/><circle class="d" cx="74" cy="34" r="3.4"/><circle class="d" cx="96" cy="16" r="3.4"/>',
+    db: '<ellipse cx="60" cy="10" rx="22" ry="6"/><path d="M38 10v24c0 3.3 9.8 6 22 6s22-2.7 22-6V10M38 22c0 3.3 9.8 6 22 6s22-2.7 22-6"/>',
+    search: '<circle cx="54" cy="21" r="13"/><path d="M64 31l14 12"/><circle class="d y" cx="54" cy="21" r="4"/>',
+    model: '<rect x="40" y="9" width="40" height="28" rx="4"/><path d="M52 3v6M68 3v6M52 37v6M68 37v6M34 18h6M34 28h6M80 18h6M80 28h6"/><path d="M52 23h16" class="y"/>'
+  };
+  document.querySelectorAll('svg[data-i]').forEach(function(sv){ sv.innerHTML = icons[sv.getAttribute('data-i')] || ''; });
+
+  var eeg = {
+    wake: function(u){ return 35 - (5 * Math.sin(TAU * 30 * u) * (.75 + .25 * Math.sin(TAU * 2 * u)) + 1.3 * Math.sin(TAU * 47 * u + 1)); },
+    n2: function(u){ var v = u % 1, env = Math.exp(-Math.pow((v - .5) / .08, 2)); return 35 - (3.5 * Math.sin(TAU * 15 * u) + 2 * Math.sin(TAU * 23 * u + 2) + 10 * env * Math.sin(TAU * 39 * u)); },
+    n3: function(u){ return 35 - (-20 * Math.cos(TAU * 3 * u) + 2.5 * Math.sin(TAU * 24 * u) + 1.5 * Math.sin(TAU * 41 * u + 1)); }
+  };
+  document.querySelectorAll('svg[data-e]').forEach(function(sv){
+    var f = eeg[sv.getAttribute('data-e')];
+    sv.querySelector('path').setAttribute('d', pathOf(function(u){ return f(u * 2); }, 800, 1200));
+  });
+
+  var sop = document.getElementById('sop');
+  if(sop){ sop.setAttribute('d', pathOf(function(u){ return 85 - 45 * (-Math.cos(TAU * (u * 600) / 240)); }, 300, 600)); }
+
+  var kn = document.getElementById('knn');
+  if(kn){
+    var seed = 11, rnd = function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var cs = [[85, 72], [250, 62], [195, 160]], pts = [], els = [], i;
+    for(i = 0; i < 48; i++){
+      var c = cs[i % 3];
+      pts.push([Math.max(12, Math.min(348, c[0] + (rnd() - .5) * 130)), Math.max(12, Math.min(208, c[1] + (rnd() - .5) * 96))]);
+    }
+    var lines = [];
+    for(i = 0; i < 5; i++){ lines.push(mk('line', {'class': 'ln'}, kn)); }
+    pts.forEach(function(p){ els.push(mk('circle', {'class': 'pt', cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 4}, kn)); });
+    var q = mk('g', {'class': 'q'}, kn);
+    mk('circle', {r: 11}, q);
+    var qt = mk('text', {y: 4}, q); qt.textContent = 'Q';
+    var Q = [[88, 78], [246, 58], [192, 164]], qi = 0, tm = null;
+    function tick(){
+      var qp = Q[qi % Q.length]; qi++;
+      lines.forEach(function(l){ l.setAttribute('class', 'ln'); });
+      els.forEach(function(e){ e.setAttribute('class', 'pt'); });
+      q.style.transform = 'translate(' + qp[0] + 'px,' + qp[1] + 'px)';
+      var order = pts.map(function(p, k){ return [Math.hypot(p[0] - qp[0], p[1] - qp[1]), k]; }).sort(function(a, b){ return a[0] - b[0]; }).slice(0, 5);
+      clearTimeout(tm);
+      tm = setTimeout(function(){
+        order.forEach(function(o, k){
+          var p = pts[o[1]];
+          els[o[1]].setAttribute('class', 'pt sel');
+          lines[k].setAttribute('x1', qp[0]); lines[k].setAttribute('y1', qp[1]);
+          lines[k].setAttribute('x2', p[0].toFixed(1)); lines[k].setAttribute('y2', p[1].toFixed(1));
+          lines[k].setAttribute('class', 'ln on');
+        });
+      }, reduce ? 0 : 900);
+    }
+    tick();
+    if(!reduce){ setInterval(tick, 3600); }
+  }
 
   /* lightbox */
   var lb = document.createElement('div'); lb.id = 'lb'; lb.innerHTML = '<img alt="">'; document.body.appendChild(lb);
