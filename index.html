@@ -187,6 +187,19 @@ img.zoom{cursor:zoom-in}
 .fig2 figure{margin:0;text-align:center}
 .fig2 img{display:block;width:100%;height:auto;border-radius:10px}
 .fig2 figcaption{margin-top:8px;font-weight:700;font-size:14px}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tocg{padding:22px 26px}
+.tocg h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tocg h3::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--dawn)}
+.tocit{display:flex;align-items:center;gap:14px;padding:10px 6px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:18px;border-radius:8px;transition:background .2s,transform .2s;opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s,background .2s;transition-delay:calc(var(--k,0) * 70ms + .3s),calc(var(--k,0) * 70ms + .3s),0s}
+.in .tocit{opacity:1;transform:none}
+.tocit:hover{background:rgba(250,204,21,.16)}
+.tocit i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;font-size:15px;display:grid;place-items:center}
+.tocap{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:15px}
+.tocap b{color:#fff;background:var(--blue);border-radius:999px;padding:3px 14px}
+.tocap a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:2px solid var(--dawn)}
+.tocap em{font-style:normal;color:var(--text);opacity:.7;margin-left:auto}
+@media(max-width:900px){.toc{grid-template-columns:1fr}}
 .pgrid{display:grid;grid-template-columns:.95fr 1.3fr .95fr;gap:22px;align-items:stretch}
 .pgrid .stat{display:flex;align-items:center;gap:18px;text-align:left;padding:22px}
 .pgrid .stat .ring,.pgrid .dots57{flex:none;width:92px;height:92px;margin:0}
@@ -527,6 +540,7 @@ body.present.idle{cursor:none}
   <div class="wrap">
     <b>NHSS</b>
     <button id="presentBtn" type="button" title="簡報模式（P）。簡報中按 A 切換主線／全部"><svg class="icon" style="width:16px;height:16px"><use href="#i-play"/></svg>簡報模式</button>
+    <a href="#toc">目錄</a>
     <a href="#problem">社會問題</a>
     <a href="#flow">目標與流程</a>
     <a href="#compare">比較與外觀</a>
@@ -566,6 +580,41 @@ body.present.idle{cursor:none}
       <i class="sdot"></i>
       <span class="zz" style="--k:0">Z</span><span class="zz" style="--k:1">z</span><span class="zz" style="--k:2">z</span>
     </div>
+  </div>
+</section>
+
+<section data-main id="toc">
+  <div class="wrap">
+    <h2>目錄</h2>
+    <div class="toc">
+        <div class="card tocg reveal">
+          <h3>動機與概念</h3>
+          <a class="tocit" href="#problem" data-go="problem"><i>01</i><span>社會問題與設計動機</span></a>
+          <a class="tocit" href="#flow" data-go="flow"><i>02</i><span>計畫目標與使用流程</span></a>
+          <a class="tocit" href="#compare" data-go="compare"><i>03</i><span>市售設備比較與產品外觀</span></a>
+        </div>
+        <div class="card tocg reveal" style="--d:0.12s">
+          <h3>系統與科學</h3>
+          <a class="tocit" href="#arch" data-go="arch"><i>04</i><span>系統架構</span></a>
+          <a class="tocit" href="#brain" data-go="brain"><i>05</i><span>腦科學基礎：可非侵入介入的腦區</span></a>
+          <a class="tocit" href="#neural" data-go="neural"><i>06</i><span>非侵入式神經介面：讀取與寫入</span></a>
+        </div>
+        <div class="card tocg reveal" style="--d:0.24s">
+          <h3>技術原理</h3>
+          <a class="tocit" href="#rag" data-go="rag"><i>07</i><span>外部思考</span></a>
+          <a class="tocit" href="#tech" data-go="tech"><i>08</i><span>腦波量測與傳輸</span></a>
+          <a class="tocit" href="#stage" data-go="stage"><i>09</i><span>睡眠分期</span></a>
+          <a class="tocit" href="#loop" data-go="loop"><i>10</i><span>閉環聲音回饋</span></a>
+        </div>
+        <div class="card tocg reveal" style="--d:0.36s">
+          <h3>驗證與價值</h3>
+          <a class="tocit" href="#feedback" data-go="feedback"><i>11</i><span>安全停止與驗證路線</span></a>
+          <a class="tocit" href="#eval" data-go="eval"><i>12</i><span>成效評估指標</span></a>
+          <a class="tocit" href="#market" data-go="market"><i>13</i><span>商業可行性與社會效益</span></a>
+          <a class="tocit" href="#swot" data-go="swot"><i>14</i><span>SWOT 與結論</span></a>
+        </div>
+    </div>
+    <p class="tocap reveal" style="--d:.5s"><b>附錄</b><a href="#impl" data-go="impl">A 實作方法</a><a href="#tradeoff" data-go="tradeoff">B 系統設計的優缺點</a><a href="#team" data-go="team">C 組員分工</a><a href="#refs" data-go="refs">資料來源</a><em>簡報中按 A 鍵切換全部頁面</em></p>
   </div>
 </section>
 
@@ -1346,6 +1395,16 @@ body.present.idle{cursor:none}
     if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen().catch(function(){}); }
     target.scrollIntoView();
   }
+  document.querySelectorAll('.tocg').forEach(function(g){ g.querySelectorAll('.tocit').forEach(function(a,k){ a.style.setProperty('--k', k); }); });
+  document.querySelectorAll('[data-go]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if(!document.body.classList.contains('present')) return;
+      e.preventDefault();
+      var t = document.getElementById(a.dataset.go), j = slides.indexOf(t);
+      if(j < 0){ mainOnly = false; slides = deck(); j = slides.indexOf(t); }
+      show(j); wake();
+    });
+  });
   document.getElementById('presentBtn').addEventListener('click', enter);
   document.getElementById('exitBtn').addEventListener('click', exit);
   function setMode(main){
