@@ -157,18 +157,6 @@ img.zoom{cursor:zoom-in}
 @keyframes pr{0%{transform:scale(.3);opacity:.95}100%{transform:scale(2.4);opacity:0}}
 @keyframes stap{0%,26%,100%{box-shadow:0 6px 16px rgba(37,99,235,.3);transform:translateY(-50%) scale(1)}10%{box-shadow:0 0 0 4px var(--dawn);transform:translateY(-50%) scale(1.14)}}
 @media(max-width:900px){.archgrid{grid-template-columns:1fr}.archimg{max-width:340px;margin:0 auto}}
-.impl{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.istep{position:relative;padding:14px 14px 20px;text-align:left}
-.istep img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:14px}
-.istep .isn{position:absolute;top:24px;left:24px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 14px rgba(37,99,235,.35)}
-.istep h3{font-size:18px;margin:0 0 6px}.istep p{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
-.istep:not(:last-child)::after{content:"";position:absolute;right:-20px;top:30%;border-left:12px solid var(--blue);border-top:8px solid transparent;border-bottom:8px solid transparent}
-.impl.in .istep{animation:istepglow 12s ease-in-out infinite;animation-delay:calc(var(--i) * 3s)}
-.impl.in .istep .isn{animation:isnglow 12s ease-in-out infinite;animation-delay:calc(var(--i) * 3s)}
-@keyframes istepglow{0%,24%{box-shadow:0 0 0 3px var(--dawn),0 18px 38px rgba(245,183,0,.28);transform:translateY(-6px)}30%,100%{transform:none}}
-@keyframes isnglow{0%,24%{background:var(--dawn);color:#1f3b6e}30%,100%{background:var(--blue);color:#fff}}
-@media(max-width:1000px){.impl{grid-template-columns:repeat(2,1fr)}.istep:not(:last-child)::after{display:none}}
-@media(max-width:620px){.impl{grid-template-columns:1fr}}
 .order{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(245,183,0,.16);border-left:5px solid var(--dawn);border-radius:12px;padding:12px 18px;font-size:15px}
 .order b{margin-right:6px}.order i{font-style:normal;color:var(--blue);font-weight:900}
 @media(max-width:900px){.acells{grid-template-columns:1fr}.ar,.pl{height:22px}.ar::before{left:50%;right:auto;top:2px;bottom:10px;border-top:0;border-left:2px dashed var(--c)}.ar::after{right:auto;left:50%;top:auto;bottom:2px;margin:0 0 0 -5px;border:5px solid transparent;border-top:7px solid var(--c);border-bottom:0}}
@@ -593,7 +581,7 @@ body.present.idle{cursor:none}
     <a href="#eval">成效評估</a>
     <a href="#market">商業與效益</a>
     <a href="#swot">SWOT</a>
-    <a href="#impl">附錄</a>
+    <a href="#tradeoff">附錄</a>
     <a href="#refs">資料來源</a>
   </div>
 </nav>
@@ -652,7 +640,7 @@ body.present.idle{cursor:none}
           <a class="tocit" href="#swot" data-go="swot"><i>14</i><span>SWOT 與結論</span></a>
         </div>
     </div>
-    <p class="tocap reveal" style="--d:.5s"><b>附錄</b><a href="#impl" data-go="impl">A 實作方法</a><a href="#tradeoff" data-go="tradeoff">B 系統設計的優缺點</a><a href="#team" data-go="team">C 組員分工</a><a href="#refs" data-go="refs">資料來源</a><em>簡報中按 A 鍵切換全部頁面</em></p>
+    <p class="tocap reveal" style="--d:.5s"><b>附錄</b><a href="#tradeoff" data-go="tradeoff">A 系統設計的優缺點</a><a href="#team" data-go="team">B 組員分工</a><a href="#refs" data-go="refs">資料來源</a><em>簡報中按 A 鍵切換全部頁面</em></p>
   </div>
 </section>
 
@@ -1128,21 +1116,9 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section id="impl">
-  <div class="wrap">
-    <h2><span class="no">附錄 A</span>實作方法</h2>
-    <div class="impl reveal">
-      <div class="istep card" style="--i:0"><img class="zoom" src="assets/impl-1.jpg" alt="資料重播"><i class="isn">1</i><h3>資料重播</h3><p>先以既有睡眠資料重播，驗證訊號品質檢查與睡眠分期流程</p></div>
-      <div class="istep card" style="--i:1"><img class="zoom" src="assets/impl-2.jpg" alt="頭戴裝置訊號量測"><i class="isn">2</i><h3>頭戴裝置訊號量測</h3><p>實測腦波與動作訊號，確認封包傳輸與時間戳同步</p></div>
-      <div class="istep card" style="--i:2"><img class="zoom" src="assets/impl-3.jpg" alt="雙軌整合"><i class="isn">3</i><h3>雙軌整合</h3><p>睡眠互動與外部思考分開處理，再於床邊主機整合</p></div>
-      <div class="istep card" style="--i:3"><img class="zoom" src="assets/impl-4.jpg" alt="回饋停止情境模擬"><i class="isn">4</i><h3>回饋停止情境模擬</h3><p>模擬訊號不足或手動停止，確認回饋立即暫停</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="tradeoff">
   <div class="wrap">
-    <h2><span class="no">附錄 B</span>系統設計的優缺點</h2>
+    <h2><span class="no">附錄 A</span>系統設計的優缺點</h2>
     <div class="tbl reveal">
       <table>
         <thead><tr><th></th><th style="color:var(--blue)">優點</th><th style="color:var(--rose)">限制</th></tr></thead>
@@ -1164,7 +1140,7 @@ body.present.idle{cursor:none}
 
 <section id="team">
   <div class="wrap">
-    <h2><span class="no">附錄 C</span>組員分工</h2>
+    <h2><span class="no">附錄 B</span>組員分工</h2>
     <div class="grid g5">
       <div class="card mem reveal" style="--d:0.0s"><img class="zoom" src="assets/team-hong.jpg" alt="洪紹禎"><b>資訊四丙</b><span>D1249373 洪紹禎</span><em>簡報製作、口頭報告</em></div>
       <div class="card mem reveal" style="--d:0.1s"><img class="zoom" src="assets/team-huang.jpg" alt="黃宇珩"><b>資訊四丙</b><span>D1249271 黃宇珩</span><em>整理資料、簡報製作</em></div>
