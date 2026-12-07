@@ -177,16 +177,15 @@ img.zoom{cursor:zoom-in}
 .fig2 figcaption{margin-top:8px;font-weight:700;font-size:14px}
 .toc{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .tocg{padding:22px 26px}
+.tocg.two{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.tocg.two h3{grid-column:1/-1}
+@media(max-width:900px){.tocg.two{grid-template-columns:1fr}}
 .tocg h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .tocg h3::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--dawn)}
 .tocit{display:flex;align-items:center;gap:14px;padding:10px 6px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:18px;border-radius:8px;transition:background .2s,transform .2s;opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s,background .2s;transition-delay:calc(var(--k,0) * 70ms + .3s),calc(var(--k,0) * 70ms + .3s),0s}
 .in .tocit{opacity:1;transform:none}
 .tocit:hover{background:rgba(250,204,21,.16)}
 .tocit i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;font-size:15px;display:grid;place-items:center}
-.tocap{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:15px}
-.tocap b{color:#fff;background:var(--blue);border-radius:999px;padding:3px 14px}
-.tocap a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:2px solid var(--dawn)}
-.tocap em{font-style:normal;color:var(--text);opacity:.7;margin-left:auto}
 @media(max-width:900px){.toc{grid-template-columns:1fr}}
 /* 01 動機：五種睡不好的人 → 睡眠與健康 */
 #problem h2{margin-bottom:26px}
@@ -538,8 +537,6 @@ body.present.idle{cursor:none}
 .qual{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px;align-items:start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.5}
 .qual b{color:var(--blue)}
 @media(max-width:900px){.bens,.qual{grid-template-columns:1fr}}
-#ctrl #modeBtn{white-space:nowrap;width:auto;height:auto;border:1px solid var(--line);background:#fff;color:var(--blue);font:inherit;font-size:13px;font-weight:900;padding:4px 12px;border-radius:99px;cursor:pointer}
-#ctrl #modeBtn:hover{background:rgba(37,99,235,.08)}
 @media(prefers-reduced-motion:reduce){#so .dt,#so .ck{opacity:1}*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.fill{width:var(--w)}.ring .fg{stroke-dashoffset:calc(377 - 377 * var(--p) / 100)}}
 </style>
 </head>
@@ -565,7 +562,7 @@ body.present.idle{cursor:none}
 <nav>
   <div class="wrap">
     <b>NHSS</b>
-    <button id="presentBtn" type="button" title="簡報模式（P）。簡報中按 A 切換主線／全部"><svg class="icon" style="width:16px;height:16px"><use href="#i-play"/></svg>簡報模式</button>
+    <button id="presentBtn" type="button" title="簡報模式（P）"><svg class="icon" style="width:16px;height:16px"><use href="#i-play"/></svg>簡報模式</button>
     <a href="#toc">目錄</a>
     <a href="#problem">社會問題</a>
     <a href="#flow">目標與流程</a>
@@ -580,13 +577,13 @@ body.present.idle{cursor:none}
     <a href="#feedback">安全與驗證</a>
     <a href="#eval">成效評估</a>
     <a href="#market">商業與效益</a>
-    <a href="#swot">SWOT</a>
-    <a href="#tradeoff">附錄</a>
+    <a href="#swot">優缺點與 SWOT</a>
+    <a href="#team">組員分工</a>
     <a href="#refs">資料來源</a>
   </div>
 </nav>
 
-<section data-main id="hero">
+<section id="hero">
   <canvas id="eeg"></canvas>
   <div class="wrap hero-grid">
     <div>
@@ -609,7 +606,7 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="toc">
+<section id="toc">
   <div class="wrap">
     <h2>目錄</h2>
     <div class="toc">
@@ -637,14 +634,18 @@ body.present.idle{cursor:none}
           <a class="tocit" href="#feedback" data-go="feedback"><i>11</i><span>安全停止與驗證路線</span></a>
           <a class="tocit" href="#eval" data-go="eval"><i>12</i><span>成效評估指標</span></a>
           <a class="tocit" href="#market" data-go="market"><i>13</i><span>商業可行性與社會效益</span></a>
-          <a class="tocit" href="#swot" data-go="swot"><i>14</i><span>SWOT 與結論</span></a>
+          <a class="tocit" href="#swot" data-go="swot"><i>14</i><span>優缺點與 SWOT</span></a>
+        </div>
+        <div class="card tocg two reveal" style="--d:0.48s;grid-column:1/-1">
+          <h3>團隊與來源</h3>
+          <a class="tocit" href="#team" data-go="team"><i>15</i><span>組員分工</span></a>
+          <a class="tocit" href="#refs" data-go="refs"><i>16</i><span>資料來源</span></a>
         </div>
     </div>
-    <p class="tocap reveal" style="--d:.5s"><b>附錄</b><a href="#tradeoff" data-go="tradeoff">A 系統設計的優缺點</a><a href="#team" data-go="team">B 組員分工</a><a href="#refs" data-go="refs">資料來源</a><em>簡報中按 A 鍵切換全部頁面</em></p>
   </div>
 </section>
 
-<section data-main id="problem">
+<section id="problem">
   <div class="wrap">
     <h2><span class="no">01</span>社會問題與設計動機</h2>
 
@@ -710,7 +711,7 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="flow">
+<section id="flow">
   <div class="wrap">
     <h2><span class="no">02</span>計畫目標與使用流程</h2>
     <div class="trio">
@@ -750,7 +751,7 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="compare">
+<section id="compare">
   <div class="wrap">
     <h2><span class="no">03</span>市售睡眠設備比較與 NHSS 產品外觀</h2>
     <div class="tbl reveal">
@@ -778,7 +779,7 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="arch">
+<section id="arch">
   <div class="wrap">
     <h2><span class="no">04</span>系統架構</h2>
     <div class="archgrid">
@@ -791,14 +792,14 @@ body.present.idle{cursor:none}
 <div class="arch reveal">
       <div class="arow ra"><div class="ahead"><i>A</i><b>頭戴裝置與資料傳輸</b><em>腦波量測構想 <sup>[8]</sup></em></div><div class="acells"><div class="node cell"><b>乾式電極＋動作感測</b><span>電極量測頭皮電位差；三軸加速度標記翻身</span></div><span class="ar"></span><div class="node cell"><b>類比前端＋ADC</b><span>差動放大與濾波；將微弱電位轉為數位資料</span></div><span class="ar"></span><div class="node cell"><b>封包與時間戳</b><span>同步腦波和動作資料；以低功耗無線送至主機</span></div><span class="ar"></span><div class="node cell"><b>床邊主機接收</b><span>整理訊號順序並標記缺漏；交給下方睡眠互動流程</span></div></div></div>
       <div class="arow rb"><div class="ahead"><i>B</i><b>主機｜睡眠互動</b><em>訊號品質、分期推估及回饋控制 <sup>[8][9][10]</sup></em></div><div class="acells"><div class="node cell"><b>訊號品質檢查</b><span>標記晃動、接觸不良與缺訊；低品質片段列為不確定</span></div><span class="ar"></span><div class="node cell"><b>睡眠特徵與分期</b><span>參考 N2 的紡錘波、N3 的慢波等特徵，估計階段</span></div><span class="ar"></span><div class="node cell"><b>醒後睡眠紀錄</b><span>提供睡眠階段、訊號品質與值得回顧的時段</span></div><span class="pl"></span><div class="node cell"><b>可選聲音回饋</b><span>分期後另判斷授權與狀態；訊號不足或手動停止即暫停</span></div></div></div>
-      <div class="arow rc"><div class="ahead"><i>C</i><b>主機｜外部思考</b><em>與睡眠訊號分開處理 <sup>[11]</sup></em></div><div class="acells"><div class="node cell"><b>睡前交接</b><span>輸入問題、草稿與限制</span></div><span class="ar"></span><div class="node cell"><b>檢索相關資料</b><span>擷取已授權筆記片段</span></div><span class="ar"></span><div class="node cell"><b>AI 整理方案</b><span>產出選項、理由及資訊缺口</span></div><span class="ar"></span><div class="node cell"><b>醒後推演摘要</b><span>查看來源並自行決定下一步</span></div></div></div>
+      <div class="arow rc"><div class="ahead"><i>C</i><b>主機｜外部思考</b><em>與睡眠訊號分開處理 </em></div><div class="acells"><div class="node cell"><b>睡前交接</b><span>輸入問題、草稿與限制</span></div><span class="ar"></span><div class="node cell"><b>檢索相關資料</b><span>擷取已授權筆記片段</span></div><span class="ar"></span><div class="node cell"><b>AI 整理方案</b><span>產出選項、理由及資訊缺口</span></div><span class="ar"></span><div class="node cell"><b>醒後推演摘要</b><span>查看來源並自行決定下一步</span></div></div></div>
         <p class="note">ADC 為類比數位轉換。睡眠分期推估將以多項睡眠檢查（PSG）的專家判讀作對照。</p>
       </div>
     </div>
   </div>
 </section>
 
-<section data-main id="brain">
+<section id="brain">
   <div class="wrap">
     <h2><span class="no">05</span>腦科學基礎：可非侵入介入的腦區</h2>
     <div class="braingrid reveal">
@@ -823,11 +824,11 @@ body.present.idle{cursor:none}
         <div class="tbl"><table class="btab">
           <thead><tr><th></th><th>腦區與功能</th><th>非侵入介入</th><th>證據</th></tr></thead>
           <tbody>
-            <tr style="--i:0"><td>1</td><td><b>前額葉</b><span>計畫與判斷；慢波電流集中處<sup>[12]</sup></span></td><td>REM 期 40 Hz 經顱電流刺激，誘發夢中自我覺察<sup>[13]</sup></td><td><span class="tg">人體實驗</span></td></tr>
-            <tr style="--i:1"><td>2</td><td><b>顳葉皮質</b><span>聲音與語言進入大腦的入口</span></td><td>REM 期可傳入簡單問題，夢者以約定的眼動訊號回答<sup>[14]</sup></td><td><span class="tg">人體實驗</span></td></tr>
-            <tr style="--i:2"><td>3</td><td><b>海馬迴</b><span>把新經驗整合成長期記憶</span></td><td>睡中重播提示音強化記憶<sup>[15]</sup>；時間干涉電刺激聚焦海馬迴，提高情節記憶準確度<sup>[16]</sup></td><td><span class="tg">人體實驗</span></td></tr>
-            <tr style="--i:3"><td>4</td><td><b>後部皮質</b><span>夢境經驗的核心相關區<sup>[17]</sup></span></td><td>入睡初期以聲音提示引導夢境主題，49 位成人創造力任務表現比未引導的小睡者高 43%<sup>[18]</sup>；以刺激圖樣組成夢境畫面尚無人體證據</td><td><span class="tg">人體實驗</span><span class="tg as">畫面為假設</span></td></tr>
-            <tr style="--i:4"><td>5</td><td><b>下視丘</b><span>睡醒節律、體溫與自律神經</span></td><td>增強慢波使副交感活動最多 +25%<sup>[19]</sup>；皮膚升溫 0.4 °C 使老年人慢波睡眠比例近乎倍增<sup>[20]</sup></td><td><span class="tg">人體實驗</span></td></tr>
+            <tr style="--i:0"><td>1</td><td><b>前額葉</b><span>計畫與判斷；慢波電流集中處<sup>[11]</sup></span></td><td>REM 期 40 Hz 經顱電流刺激，誘發夢中自我覺察<sup>[12]</sup></td><td><span class="tg">人體實驗</span></td></tr>
+            <tr style="--i:1"><td>2</td><td><b>顳葉皮質</b><span>聲音與語言進入大腦的入口</span></td><td>REM 期可傳入簡單問題，夢者以約定的眼動訊號回答<sup>[13]</sup></td><td><span class="tg">人體實驗</span></td></tr>
+            <tr style="--i:2"><td>3</td><td><b>海馬迴</b><span>把新經驗整合成長期記憶</span></td><td>睡中重播提示音強化記憶<sup>[14]</sup>；時間干涉電刺激聚焦海馬迴，提高情節記憶準確度<sup>[15]</sup></td><td><span class="tg">人體實驗</span></td></tr>
+            <tr style="--i:3"><td>4</td><td><b>後部皮質</b><span>夢境經驗的核心相關區<sup>[16]</sup></span></td><td>入睡初期以聲音提示引導夢境主題，49 位成人創造力任務表現比未引導的小睡者高 43%<sup>[17]</sup>；以刺激圖樣組成夢境畫面尚無人體證據</td><td><span class="tg">人體實驗</span><span class="tg as">畫面為假設</span></td></tr>
+            <tr style="--i:4"><td>5</td><td><b>下視丘</b><span>睡醒節律、體溫與自律神經</span></td><td>增強慢波使副交感活動最多 +25%<sup>[18]</sup>；皮膚升溫 0.4 °C 使老年人慢波睡眠比例近乎倍增<sup>[19]</sup></td><td><span class="tg">人體實驗</span></td></tr>
             <tr style="--i:5"><td>6</td><td><b>腦幹</b><span>心跳、呼吸與 REM 的產生</span></td><td>監測心率與呼吸，頭環與 PSG 平均 60.6 對 61.3 次／分<sup>[8]</sup>；依心率回授調整刺激強度</td><td><span class="tg">相關研究</span><span class="tg as">回授為假設</span></td></tr>
           </tbody>
         </table></div>
@@ -836,7 +837,7 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="neural">
+<section id="neural">
   <div class="wrap">
     <h2><span class="no">06</span>非侵入式神經介面：讀取與寫入</h2>
     <div class="arch reveal">
@@ -844,13 +845,13 @@ body.present.idle{cursor:none}
     </div>
     <div class="rw3 reveal" style="margin-top:22px">
           <div class="rwc"><b>讀取</b><div class="n"><span data-count="83.5" data-dec="1">0</span><small>%</small></div><span class="d">乾式電極頭環睡眠分期與專家判讀一致，專家間為 86.4%<sup>[8]</sup></span></div>
-          <div class="rwc"><b>寫入</b><div class="n"><span data-count="27">0</span><small>位受試者</small></div><span class="d">REM 期 40 Hz 經顱電流刺激額葉，誘發夢中自我覺察<sup>[13]</sup></span></div>
-          <div class="rwc"><b>閉環</b><div class="n">+<span data-count="43.9" data-dec="1">0</span><small>%</small></div><span class="d">居家 90 人，聲音閉環刺激後 4 秒 δ 功率增加<sup>[21]</sup></span></div>
+          <div class="rwc"><b>寫入</b><div class="n"><span data-count="27">0</span><small>位受試者</small></div><span class="d">REM 期 40 Hz 經顱電流刺激額葉，誘發夢中自我覺察<sup>[12]</sup></span></div>
+          <div class="rwc"><b>閉環</b><div class="n">+<span data-count="43.9" data-dec="1">0</span><small>%</small></div><span class="d">居家 90 人，聲音閉環刺激後 4 秒 δ 功率增加<sup>[20]</sup></span></div>
         </div>
     <div class="tbl reveal" style="margin-top:22px"><table>
       <thead><tr><th>限制</th><th>對策</th></tr></thead>
       <tbody>
-        <tr><td>顱骨與頭皮使訊號衰減，空間解析度低；深部腦區難以直接刺激</td><td>讀取以睡眠階段、慢波等整體特徵為主；深部以時間干涉電刺激（20 位健康者）評估<sup>[16]</sup>，並先用聲音提示間接介入</td></tr>
+        <tr><td>顱骨與頭皮使訊號衰減，空間解析度低；深部腦區難以直接刺激</td><td>讀取以睡眠階段、慢波等整體特徵為主；深部以時間干涉電刺激（20 位健康者）評估<sup>[15]</sup>，並先用聲音提示間接介入</td></tr>
         <tr><td><span class="tg as" style="margin:0 8px 0 0">設計假設</span>語意層級的寫入尚無人體證據</td><td>先做感官提示與記憶輔助，結果以聲音與儀表板傳達；再逐步擴充</td></tr>
         <tr><td>刺激可能造成不適或擾亂睡眠</td><td>強度上限、阻抗與溫度監測；出現覺醒跡象或使用者要求即停止</td></tr>
       </tbody>
@@ -858,9 +859,9 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="rag">
+<section id="rag">
   <div class="wrap">
-    <h2><span class="no">07</span>技術原理：外部思考<sup style="font-size:.4em">[11]</sup></h2>
+    <h2><span class="no">07</span>技術原理：外部思考</h2>
     <div class="sig reveal">
       <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="doc"></svg><b>授權筆記</b><span class="v">使用者選定範圍</span></div>
       <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="cut"></svg><b>切片</b><span class="v">≈ 300 字／段</span></div>
@@ -891,22 +892,22 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="tech">
+<section id="tech">
   <div class="wrap">
     <h2><span class="no">08</span>技術原理：腦波量測與傳輸</h2>
     <div class="sig reveal">
       <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="raw"></svg><b>額頭乾式電極</b><span class="v">微伏特級電位差</span></div>
-      <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="amp"></svg><b>類比前端</b><span class="v">輸入雜訊 1 µVpp<sup>[22]</sup></span></div>
-      <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="dig"></svg><b>24 位元 ADC</b><span class="v">250 SPS 起<sup>[22]</sup></span></div>
+      <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="amp"></svg><b>類比前端</b><span class="v">輸入雜訊 1 µVpp</span></div>
+      <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="dig"></svg><b>24 位元 ADC</b><span class="v">250 SPS 起</span></div>
       <div class="node" style="--i:3"><svg viewBox="0 0 120 46" data-i="pkt"></svg><b>封包與時間戳</b><span class="v">腦波＋三軸動作</span></div>
-      <div class="node" style="--i:4"><svg viewBox="0 0 120 46" data-i="rf"></svg><b>低功耗藍牙</b><span class="v">LE 1M PHY<sup>[23]</sup></span></div>
+      <div class="node" style="--i:4"><svg viewBox="0 0 120 46" data-i="rf"></svg><b>低功耗藍牙</b><span class="v">LE 1M PHY</span></div>
       <div class="node" style="--i:5"><svg viewBox="0 0 120 46" data-i="stage"></svg><b>床邊主機</b><span class="v">每 30 秒一段</span></div>
     </div>
     <div class="tech3">
       <div class="card tcard reveal">
-        <h3>雜訊底線對照<span class="tg">文獻</span></h3>
-        <div class="vs"><span>慢波門檻</span><div class="track"><div class="fill warm" style="--w:100%"></div></div><b>75 µV<sup>[24]</sup></b></div>
-        <div class="vs"><span>前端雜訊</span><div class="track"><div class="fill" style="--w:1.33%"></div></div><b>1 µVpp<sup>[22]</sup></b></div>
+        <h3>雜訊底線對照</h3>
+        <div class="vs"><span>慢波門檻</span><div class="track"><div class="fill warm" style="--w:100%"></div></div><b>75 µV</b></div>
+        <div class="vs"><span>前端雜訊</span><div class="track"><div class="fill" style="--w:1.33%"></div></div><b>1 µVpp</b></div>
         <div class="big3" style="margin-top:14px"><span data-count="75">0</span> : 1<small>≈ 37.5 dB</small></div>
         <p class="note">僅比較放大器雜訊與判讀門檻，乾式電極接觸雜訊另計。</p>
       </div>
@@ -919,12 +920,12 @@ body.present.idle{cursor:none}
           <tr><td>整晚 8 小時</td><td>≈ 47.5 MB</td></tr>
         </tbody></table>
         <div class="vs"><span>BLE 用量</span><div class="track"><div class="fill warm" style="--w:1.8%"></div></div><b><span data-count="1.8" data-dec="1">0</span>%</b></div>
-        <p class="note">對照 LE 1M PHY 應用層約 750 kbps<sup>[23]</sup>。</p>
+        <p class="note">對照 LE 1M PHY 應用層約 750 kbps。</p>
       </div>
       <div class="card tcard reveal" style="--d:.24s">
         <h3>訊號品質閘控<span class="tg as">設計假設</span></h3>
         <ul class="dots" style="margin-top:0">
-          <li>電極接觸：前端內建導程脫落偵測<sup>[22]</sup></li>
+          <li>電極接觸：前端內建導程脫落偵測</li>
           <li>晃動：以加速度標記</li>
           <li>振幅異常：超出合理範圍即剔除</li>
         </ul>
@@ -935,12 +936,12 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="stage">
+<section id="stage">
   <div class="wrap">
     <h2><span class="no">09</span>技術原理：睡眠分期</h2>
     <div class="stagegrid">
       <div class="card tcard reveal">
-        <h3>AASM 判讀特徵<span class="tg">文獻</span><sup>[24]</sup></h3>
+        <h3>AASM 判讀特徵</h3>
         <div class="eegrow"><div class="lab"><b>清醒 α</b><span>8–13 Hz</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="wake"><path/></svg></div></div>
         <div class="eegrow"><div class="lab"><b>N2 紡錘波</b><span>11–16 Hz，≥ 0.5 秒</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n2"><path/></svg></div></div>
         <div class="eegrow"><div class="lab"><b>N3 慢波</b><span>0.5–2 Hz，&gt; 75 µV，佔一段 ≥ 20%</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n3"><path/></svg></div></div>
@@ -954,7 +955,7 @@ body.present.idle{cursor:none}
           <p class="note">25 人整夜同步 PSG，分期準確率。</p>
         </div>
         <div class="card tcard reveal" style="--d:.24s">
-          <h3>單通道深度學習<sup>[25]</sup></h3>
+          <h3>單通道深度學習<sup>[21]</sup></h3>
           <div class="big3"><span data-count="86.2" data-dec="1">0</span>%<small>MASS</small></div>
           <div class="big3"><span data-count="82.0" data-dec="1">0</span>%<small>Sleep-EDF</small></div>
           <p class="note">公開 PSG 資料集，僅用單一通道原始 EEG。</p>
@@ -964,7 +965,7 @@ body.present.idle{cursor:none}
     <div class="tbl reveal"><table>
       <thead><tr><th>限制</th><th>對策</th></tr></thead>
       <tbody>
-        <tr><td>額頭沒有中央區與枕區導程<sup>[24]</sup></td><td>以額區慢波為主要特徵，其餘階段標示信賴度並輔以動作訊號</td></tr>
+        <tr><td>額頭沒有中央區與枕區導程</td><td>以額區慢波為主要特徵，其餘階段標示信賴度並輔以動作訊號</td></tr>
         <tr><td>電極接觸與晃動雜訊</td><td>接觸檢測與加速度閘控，低品質片段不分期</td></tr>
         <tr><td>公開資料集不等於本裝置資料</td><td>先重播驗證，再與同步 PSG 比對</td></tr>
       </tbody>
@@ -972,7 +973,7 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="loop">
+<section id="loop">
   <div class="wrap">
     <h2><span class="no">10</span>技術原理：閉環聲音回饋</h2>
     <div class="stagegrid">
@@ -995,13 +996,13 @@ body.present.idle{cursor:none}
       </div>
       <div class="stack">
         <div class="card tcard reveal" style="--d:.12s">
-          <h3>N3 即時偵測<sup>[21]</sup></h3>
+          <h3>N3 即時偵測<sup>[20]</sup></h3>
           <div class="vs"><span>敏感度</span><div class="track"><div class="fill warm" style="--w:70%"></div></div><b>0.70</b></div>
           <div class="vs"><span>特異度</span><div class="track"><div class="fill" style="--w:90%"></div></div><b>0.90</b></div>
           <p class="note">20 人，乾式 EEG 對照迷你 PSG。</p>
         </div>
         <div class="card tcard reveal" style="--d:.24s">
-          <h3>居家 90 人觀察<sup>[21]</sup></h3>
+          <h3>居家 90 人觀察<sup>[20]</sup></h3>
           <div class="big3">+<span data-count="43.9" data-dec="1">0</span>%<small>δ 功率</small></div>
           <p class="note">首次刺激後 4 秒內；相位誤差 45 ± 52°。</p>
         </div>
@@ -1017,7 +1018,7 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="feedback">
+<section id="feedback">
   <div class="wrap">
     <h2><span class="no">11</span>安全停止與驗證路線</h2>
     <h3 class="sh1">閉環安全停止</h3>
@@ -1042,22 +1043,22 @@ body.present.idle{cursor:none}
     <div class="tbl reveal"><table>
       <thead><tr><th>地區</th><th>要求</th></tr></thead>
       <tbody>
-        <tr><td>美國 FDA</td><td>以頭部電流治療失眠或焦慮的經顱電刺激器（CES），屬處方器材，列第二等級特殊控制，須附臨床測試摘要<sup>[26]</sup></td></tr>
-        <tr><td>台灣 TFDA</td><td>醫療器材依風險分三級，睡眠用經顱刺激的等級須向 TFDA 查詢<sup>[27]</sup>；若列第三等級，須查驗登記並附安全與臨床試驗報告<sup>[28]</sup>；試驗須符合赫爾辛基宣言<sup>[29]</sup></td></tr>
+        <tr><td>美國 FDA</td><td>以頭部電流治療失眠或焦慮的經顱電刺激器（CES），屬處方器材，列第二等級特殊控制，須附臨床測試摘要<sup>[22]</sup></td></tr>
+        <tr><td>台灣 TFDA</td><td>醫療器材依風險分三級，睡眠用經顱刺激的等級須向 TFDA 查詢<sup>[23]</sup>；若列第三等級，須查驗登記並附安全與臨床試驗報告<sup>[24]</sup>；試驗須符合赫爾辛基宣言<sup>[25]</sup></td></tr>
       </tbody>
     </table></div>
   </div>
 </section>
 
-<section data-main id="eval">
+<section id="eval">
   <div class="wrap">
     <h2><span class="no">12</span>成效評估指標</h2>
     <div class="tbl reveal"><table class="cmp">
       <thead><tr><th>指標</th><th>現況基準</th><th>目標，設計假設</th><th>驗證階段</th></tr></thead>
       <tbody>
-        <tr><td><b>入睡時間</b></td><td>25.1 分鐘，寫已完成事項組<sup>[30]</sup></td><td>≤ 15.8 分鐘，縮短 ≥ 9.3 分</td><td>階段 3–4</td></tr>
+        <tr><td><b>入睡時間</b></td><td>25.1 分鐘，寫已完成事項組<sup>[26]</sup></td><td>≤ 15.8 分鐘，縮短 ≥ 9.3 分</td><td>階段 3–4</td></tr>
         <tr><td><b>睡眠分期一致性</b></td><td>83.5%，專家間 86.4%<sup>[8]</sup></td><td>與專家差距 ≤ 2.9 個百分點</td><td>階段 1</td></tr>
-        <tr><td><b>慢波增強</b></td><td>居家 90 人，刺激後 4 秒 δ 功率 +43.9%<sup>[21]</sup></td><td>不低於 +43.9%</td><td>階段 3</td></tr>
+        <tr><td><b>慢波增強</b></td><td>居家 90 人，刺激後 4 秒 δ 功率 +43.9%<sup>[20]</sup></td><td>不低於 +43.9%</td><td>階段 3</td></tr>
         <tr><td><b>推演遵守條件</b></td><td>對照組：只留筆記</td><td>≥ 90% 的推演遵守睡前條件並附依據</td><td>階段 3–4</td></tr>
         <tr><td><b>安全與可控</b></td><td>—</td><td>嚴重不良事件 0 例；停止指令 ≤ 1 秒生效</td><td>階段 2–3</td></tr>
       </tbody>
@@ -1065,20 +1066,20 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="market">
+<section id="market">
   <div class="wrap">
     <h2><span class="no">13</span>商業可行性與社會效益</h2>
     <div class="mkgrid">
       <div class="card reveal">
         <h3>台灣目標族群</h3>
-        <div class="mkrow"><span class="lab">20 歲以上人口<sup>[31]</sup></span><div class="track"><div class="fill" style="--w:100%"></div></div><b><span data-count="19643077" data-sep="1">0</span></b></div>
+        <div class="mkrow"><span class="lab">20 歲以上人口<sup>[27]</sup></span><div class="track"><div class="fill" style="--w:100%"></div></div><b><span data-count="19643077" data-sep="1">0</span></b></div>
         <div class="mkrow"><span class="lab">慢性失眠，盛行率 10.7%<sup>[1]</sup></span><div class="track"><div class="fill" style="--w:62%"></div></div><b><span data-count="2101809" data-sep="1">0</span></b></div>
         <div class="mkrow"><span class="lab">願意購買，假設 1%</span><div class="track"><div class="fill warm" style="--w:30%"></div></div><b><span data-count="21018" data-sep="1">0</span></b></div>
         <div class="mkrow"><span class="lab">首階段可行性試驗</span><div class="track"><div class="fill warm" style="--w:8%"></div></div><b>20–30</b></div>
-        <p class="note">條寬為示意。後兩列為設計假設，首階段人數對照既有非侵入式刺激研究的 20–36 位<sup>[16][13][14]</sup>。</p>
+        <p class="note">條寬為示意。後兩列為設計假設，首階段人數對照既有非侵入式刺激研究的 20–36 位<sup>[15][12][13]</sup>。</p>
       </div>
       <div class="card reveal" style="--d:.15s">
-        <h3>首年成本：以市售神經調控頭環為參照<sup>[32]</sup></h3>
+        <h3>首年成本：以市售神經調控頭環為參照<span class="tg as" style="margin-left:6px">設計假設</span></h3>
         <div class="big3" style="margin-top:6px">US$<span data-count="505" data-sep="1">0</span></div>
         <div class="costbar"><i style="--w:69.1%"></i><i style="--w:30.9%"></i></div>
         <div class="costleg">
@@ -1090,7 +1091,7 @@ body.present.idle{cursor:none}
     </div>
     <div class="card reveal bens-card">
       <div class="bens">
-        <div class="bn"><div class="big3"><span data-count="210">0</span><small>萬人</small></div><span class="d">台灣 20 歲以上慢性失眠人口<sup>[1][31]</sup></span></div>
+        <div class="bn"><div class="big3"><span data-count="210">0</span><small>萬人</small></div><span class="d">台灣 20 歲以上慢性失眠人口<sup>[1][27]</sup></span></div>
         <div class="bn"><div class="big3"><span data-count="56.6" data-dec="1">0</span><small>小時／人／年</small></div><span class="d">入睡時間縮短 9.3 分 × 365 夜 ÷ 60<span class="tg as" style="margin-left:6px">設計假設</span></span></div>
         <div class="bn"><div class="big3"><span data-count="119">0</span><small>萬小時／年</small></div><span class="d">21,018 位使用者合計<span class="tg as" style="margin-left:6px">設計假設</span></span></div>
       </div>
@@ -1100,47 +1101,25 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section data-main id="swot">
+<section id="swot">
   <div class="wrap">
-    <h2><span class="no">14</span>SWOT 分析</h2>
+    <h2><span class="no">14</span>優缺點與 SWOT</h2>
     <div class="grid swot">
       <div class="card sw S reveal"><div class="ltr">S</div><h3>優勢</h3>
-        <ul class="dots"><li>睡中同時代理思考、調控夢境與身體，醒後結果以聲音與儀表板傳達</li><li>讀取與寫入皆有非侵入式人體研究：分期一致性 83.5%<sup>[8]</sup>、27 位受試者的 REM 期 40 Hz 刺激<sup>[13]</sup></li><li>模組可熱插拔更換，免手術、可居家使用<span class="tg as" style="margin-left:6px">設計假設</span></li></ul></div>
+        <ul class="dots"><li>外部思考交回可追溯的結果，儀表板可回頭檢查</li><li>讀寫皆有非侵入式人體研究：分期一致性 83.5%<sup>[8]</sup>、27 位受試者的 REM 期 40 Hz 刺激<sup>[12]</sup></li><li>模組可熱插拔，免手術、可居家使用，使用者可隨時停止<span class="tg as" style="margin-left:6px">設計假設</span></li></ul></div>
       <div class="card sw W reveal" style="--d:.12s"><div class="ltr">W</div><h3>弱點</h3>
-        <ul class="dots"><li>經頭皮刺激深部腦區的能力有限，需時間干涉等新技術<sup>[16]</sup></li><li>語意層級的寫入尚無人體證據</li><li>交接不完整時，AI 可能偏離原意</li></ul></div>
+        <ul class="dots"><li>AI 可能誤解問題，聲音傳達的結果也難與自己的想法區分</li><li>語意層級的寫入尚無人體證據</li><li>顱骨使訊號衰減，深部腦區需時間干涉等新技術<sup>[15]</sup>，且需每晚穿戴</li></ul></div>
       <div class="card sw O reveal" style="--d:.24s"><div class="ltr">O</div><h3>機會</h3>
-        <ul class="dots"><li>台灣 20 歲以上慢性失眠盛行率 10.7%，約 210 萬人<sup>[1][31]</sup></li><li>市售神經調控頭環已上市，單價 US$349 起<sup>[32]</sup></li><li>聲音閉環刺激已有居家 90 人的研究<sup>[21]</sup></li></ul></div>
+        <ul class="dots"><li>台灣 20 歲以上慢性失眠盛行率 10.7%，約 210 萬人<sup>[1][27]</sup></li><li>入睡困難者日後罹患糖尿病的風險比 1.57<sup>[6]</sup>，睡眠改善有健康需求</li><li>聲音閉環刺激已有居家 90 人的研究<sup>[20]</sup></li></ul></div>
       <div class="card sw T reveal" style="--d:.36s"><div class="ltr">T</div><h3>威脅</h3>
-        <ul class="dots"><li>頭部電流治療失眠屬 FDA 第二等級處方器材<sup>[26]</sup>，台灣等級須向 TFDA 查詢<sup>[27]</sup></li><li>神經資料、夢境與刺激紀錄涉及隱私與自主性</li><li>刺激可能干擾睡眠，使用者可能過度依賴推演結果</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="tradeoff">
-  <div class="wrap">
-    <h2><span class="no">附錄 A</span>系統設計的優缺點</h2>
-    <div class="tbl reveal">
-      <table>
-        <thead><tr><th></th><th style="color:var(--blue)">優點</th><th style="color:var(--rose)">限制</th></tr></thead>
-        <tbody>
-          <tr><td>外部思考</td>
-            <td><b>交回可追溯的結果</b><ul class="dots"><li>清楚區分原始想法和系統建議</li><li>結果同步存在儀表板，可回頭檢查</li></ul></td>
-            <td><b>判讀可能出錯</b><ul class="dots"><li>AI 可能誤解問題或使用者條件</li><li>以聲音傳達的結果可能難與自己的想法區分</li></ul></td></tr>
-          <tr><td>神經調控</td>
-            <td><b>讀寫與閉環皆有人體研究</b><ul class="dots"><li>依腦活動調整刺激位置、強度與時機</li><li>使用者可隨時停止，各功能分開開關</li></ul></td>
-            <td><b>證據與干擾</b><ul class="dots"><li>語意層級的寫入尚無人體證據</li><li>刺激可能干擾休息，需設強度上限與停止條件</li></ul></td></tr>
-          <tr><td>非侵入與成本</td>
-            <td><b>免手術、可居家使用</b><ul class="dots"><li>頭戴裝置與主機可隨時取下或升級</li><li>無組織損傷風險，使用者可自行啟停</li></ul></td>
-            <td><b>精度受限、需每晚穿戴</b><ul class="dots"><li>顱骨使訊號衰減，深部腦區難直接刺激<sup>[16]</sup></li><li>單價參照市售頭環 US$349 起，另有會員費<sup>[32]</sup></li></ul></td></tr>
-        </tbody>
-      </table>
+        <ul class="dots"><li>頭部電流治療失眠屬 FDA 第二等級處方器材<sup>[22]</sup>，台灣等級須向 TFDA 查詢<sup>[23]</sup></li><li>神經資料、夢境與刺激紀錄涉及隱私與自主性</li><li>刺激可能干擾睡眠，需設強度上限與停止條件；使用者可能過度依賴推演結果</li></ul></div>
     </div>
   </div>
 </section>
 
 <section id="team">
   <div class="wrap">
-    <h2><span class="no">附錄 B</span>組員分工</h2>
+    <h2><span class="no">15</span>組員分工</h2>
     <div class="grid g5">
       <div class="card mem reveal" style="--d:0.0s"><img class="zoom" src="assets/team-hong.jpg" alt="洪紹禎"><b>資訊四丙</b><span>D1249373 洪紹禎</span><em>簡報製作、口頭報告</em></div>
       <div class="card mem reveal" style="--d:0.1s"><img class="zoom" src="assets/team-huang.jpg" alt="黃宇珩"><b>資訊四丙</b><span>D1249271 黃宇珩</span><em>整理資料、簡報製作</em></div>
@@ -1153,7 +1132,7 @@ body.present.idle{cursor:none}
 
 <section id="refs">
   <div class="wrap">
-    <h2><span class="no">資料來源</span></h2>
+    <h2><span class="no">16</span>資料來源</h2>
     <ul class="refs reveal">
       <li>[1] 衛生福利部食品藥物管理署（引用台灣睡眠醫學學會 2019 年調查：慢性失眠症盛行率 10.7%）。<a href="https://www.mohw.gov.tw/fp-16-55275-1.html" target="_blank" rel="noopener">https://www.mohw.gov.tw/fp-16-55275-1.html</a></li>
       <li>[2] 勞動部（2026）。114 年勞工生活及就業狀況調查統計結果（有效樣本 4,029 份，對象為參加勞保的本國籍受僱勞工）。<a href="https://www.mol.gov.tw/1607/1632/1633/87690/" target="_blank" rel="noopener">https://www.mol.gov.tw/1607/1632/1633/87690/</a></li>
@@ -1165,35 +1144,29 @@ body.present.idle{cursor:none}
       <li>[8] Arnal et al. (2020). The Dreem Headband compared to polysomnography. Sleep, 43(11), zsaa097. <a href="https://doi.org/10.1093/sleep/zsaa097" target="_blank" rel="noopener">doi:10.1093/sleep/zsaa097</a></li>
       <li>[9] Haar Horowitz et al. (2020). Dormio: A targeted dream incubation device. Consciousness and Cognition, 83, 102938. <a href="https://doi.org/10.1016/j.concog.2020.102938" target="_blank" rel="noopener">doi:10.1016/j.concog.2020.102938</a></li>
       <li>[10] Ngo et al. (2013). Auditory closed-loop stimulation of the sleep slow oscillation enhances memory. Neuron. <a href="https://doi.org/10.1016/j.neuron.2013.03.006" target="_blank" rel="noopener">doi:10.1016/j.neuron.2013.03.006</a></li>
-      <li>[11] Lewis et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li>
-      <li>[12] Murphy et al. (2009). Source modeling sleep slow waves. PNAS, 106(5), 1608–1613. <a href="https://doi.org/10.1073/pnas.0807933106" target="_blank" rel="noopener">doi:10.1073/pnas.0807933106</a></li>
-      <li>[13] Voss et al. (2014). Induction of self awareness in dreams through frontal low current stimulation of gamma activity. Nature Neuroscience, 17, 810–812. <a href="https://doi.org/10.1038/nn.3719" target="_blank" rel="noopener">doi:10.1038/nn.3719</a></li>
-      <li>[14] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">doi:10.1016/j.cub.2021.01.026</a></li>
-      <li>[15] Rudoy et al. (2009). Strengthening individual memories by reactivating them during sleep. Science, 326(5956), 1079. <a href="https://doi.org/10.1126/science.1179013" target="_blank" rel="noopener">doi:10.1126/science.1179013</a></li>
-      <li>[16] Violante et al. (2023). Non-invasive temporal interference electrical stimulation of the human hippocampus. Nature Neuroscience, 26, 1994–2004. <a href="https://doi.org/10.1038/s41593-023-01456-8" target="_blank" rel="noopener">doi:10.1038/s41593-023-01456-8</a></li>
-      <li>[17] Siclari et al. (2017). The neural correlates of dreaming. Nature Neuroscience, 20(6), 872–878. <a href="https://doi.org/10.1038/nn.4545" target="_blank" rel="noopener">doi:10.1038/nn.4545</a></li>
-      <li>[18] Haar Horowitz et al. (2023). Targeted dream incubation at sleep onset increases post-sleep creative performance. Sci Rep, 13, 7319. <a href="https://doi.org/10.1038/s41598-023-31361-w" target="_blank" rel="noopener">doi:10.1038/s41598-023-31361-w</a></li>
-      <li>[19] Grimaldi et al. (2019). Strengthening sleep–autonomic interaction via acoustic enhancement of slow oscillations. Sleep, 42(5), zsz036. <a href="https://doi.org/10.1093/sleep/zsz036" target="_blank" rel="noopener">doi:10.1093/sleep/zsz036</a></li>
-      <li>[20] Raymann et al. (2008). Skin deep: enhanced sleep depth by cutaneous temperature manipulation. Brain, 131, 500–513. <a href="https://doi.org/10.1093/brain/awm315" target="_blank" rel="noopener">doi:10.1093/brain/awm315</a></li>
-      <li>[21] Debellemaniere et al. (2018). Performance of an ambulatory dry-EEG device for auditory closed-loop stimulation of sleep slow oscillations in the home environment. Front Hum Neurosci, 12:88. <a href="https://doi.org/10.3389/fnhum.2018.00088" target="_blank" rel="noopener">doi:10.3389/fnhum.2018.00088</a></li>
-      <li>[22] Texas Instruments (2017). ADS1299-x Low-Noise, 4-, 6-, 8-Channel, 24-Bit ADC for EEG and Biopotential Measurements (SBAS499C). <a href="https://www.ti.com/product/ADS1299" target="_blank" rel="noopener">https://www.ti.com/product/ADS1299</a></li>
-      <li>[23] Texas Instruments (2023). Application report SWRA793A: Bluetooth LE PHYs and application data rates (CC2340R5), Table 4-1. <a href="https://www.ti.com/document-viewer/lit/html/SWRA793A/GUID-EEDB5A72-AFF9-45B5-9EBB-03D94195D1F7" target="_blank" rel="noopener">https://www.ti.com/document-viewer/lit/html/SWRA793A</a></li>
-      <li>[24] American Academy of Sleep Medicine (2018). The AASM Manual for the Scoring of Sleep and Associated Events, Version 2.5. <a href="https://aasm.org/clinical-resources/scoring-manual/" target="_blank" rel="noopener">https://aasm.org/clinical-resources/scoring-manual/</a></li>
-      <li>[25] Supratak et al. (2017). DeepSleepNet: a model for automatic sleep stage scoring based on raw single-channel EEG. IEEE Trans Neural Syst Rehabil Eng, 25(11). <a href="https://doi.org/10.1109/TNSRE.2017.2721116" target="_blank" rel="noopener">doi:10.1109/TNSRE.2017.2721116</a></li>
-      <li>[26] U.S. Code of Federal Regulations. 21 CFR 882.5800 Cranial electrotherapy stimulator. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-882/subpart-F/section-882.5800" target="_blank" rel="noopener">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-882/subpart-F/section-882.5800</a></li>
-      <li>[27] 衛生福利部。醫療器材分類分級管理辦法（第 3 條：依風險分三級；第 5 條：得向主管機關查詢分級）。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120</a></li>
-      <li>[28] 衛生福利部食品藥物管理署。醫療器材查驗登記應檢附資料。<a href="https://www.fda.gov.tw/tc/lawContent.aspx?cid=55&amp;id=696&amp;pn=3" target="_blank" rel="noopener">https://www.fda.gov.tw/tc/lawContent.aspx?cid=55&amp;id=696&amp;pn=3</a></li>
-      <li>[29] 醫療器材優良臨床試驗管理辦法（民國 110 年 4 月 9 日）。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030114" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030114</a></li>
-      <li>[30] Scullin et al. (2018). The effects of bedtime writing on difficulty falling asleep. J Exp Psychol Gen, 147(1), 139–146. <a href="https://doi.org/10.1037/xge0000374" target="_blank" rel="noopener">doi:10.1037/xge0000374</a></li>
-      <li>[31] 內政部戶政司（2025）。113 年 12 月戶口統計：20 歲以上人口 19,643,077 人。<a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858" target="_blank" rel="noopener">https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858</a></li>
-      <li>[32] IEEE Spectrum. Elemind's $349 headband tweaks brain waves for better sleep and more（頭環 US$349，選用會員每月 US$7–13）。<a href="https://spectrum.ieee.org/elemind-neuromodulation" target="_blank" rel="noopener">https://spectrum.ieee.org/elemind-neuromodulation</a></li>
+      <li>[11] Murphy et al. (2009). Source modeling sleep slow waves. PNAS, 106(5), 1608–1613. <a href="https://doi.org/10.1073/pnas.0807933106" target="_blank" rel="noopener">doi:10.1073/pnas.0807933106</a></li>
+      <li>[12] Voss et al. (2014). Induction of self awareness in dreams through frontal low current stimulation of gamma activity. Nature Neuroscience, 17, 810–812. <a href="https://doi.org/10.1038/nn.3719" target="_blank" rel="noopener">doi:10.1038/nn.3719</a></li>
+      <li>[13] Konkoly et al. (2021). Real-time dialogue between experimenters and dreamers during REM sleep. Current Biology 31, 1417–1427.e6. <a href="https://doi.org/10.1016/j.cub.2021.01.026" target="_blank" rel="noopener">doi:10.1016/j.cub.2021.01.026</a></li>
+      <li>[14] Rudoy et al. (2009). Strengthening individual memories by reactivating them during sleep. Science, 326(5956), 1079. <a href="https://doi.org/10.1126/science.1179013" target="_blank" rel="noopener">doi:10.1126/science.1179013</a></li>
+      <li>[15] Violante et al. (2023). Non-invasive temporal interference electrical stimulation of the human hippocampus. Nature Neuroscience, 26, 1994–2004. <a href="https://doi.org/10.1038/s41593-023-01456-8" target="_blank" rel="noopener">doi:10.1038/s41593-023-01456-8</a></li>
+      <li>[16] Siclari et al. (2017). The neural correlates of dreaming. Nature Neuroscience, 20(6), 872–878. <a href="https://doi.org/10.1038/nn.4545" target="_blank" rel="noopener">doi:10.1038/nn.4545</a></li>
+      <li>[17] Haar Horowitz et al. (2023). Targeted dream incubation at sleep onset increases post-sleep creative performance. Sci Rep, 13, 7319. <a href="https://doi.org/10.1038/s41598-023-31361-w" target="_blank" rel="noopener">doi:10.1038/s41598-023-31361-w</a></li>
+      <li>[18] Grimaldi et al. (2019). Strengthening sleep–autonomic interaction via acoustic enhancement of slow oscillations. Sleep, 42(5), zsz036. <a href="https://doi.org/10.1093/sleep/zsz036" target="_blank" rel="noopener">doi:10.1093/sleep/zsz036</a></li>
+      <li>[19] Raymann et al. (2008). Skin deep: enhanced sleep depth by cutaneous temperature manipulation. Brain, 131, 500–513. <a href="https://doi.org/10.1093/brain/awm315" target="_blank" rel="noopener">doi:10.1093/brain/awm315</a></li>
+      <li>[20] Debellemaniere et al. (2018). Performance of an ambulatory dry-EEG device for auditory closed-loop stimulation of sleep slow oscillations in the home environment. Front Hum Neurosci, 12:88. <a href="https://doi.org/10.3389/fnhum.2018.00088" target="_blank" rel="noopener">doi:10.3389/fnhum.2018.00088</a></li>
+      <li>[21] Supratak et al. (2017). DeepSleepNet: a model for automatic sleep stage scoring based on raw single-channel EEG. IEEE Trans Neural Syst Rehabil Eng, 25(11). <a href="https://doi.org/10.1109/TNSRE.2017.2721116" target="_blank" rel="noopener">doi:10.1109/TNSRE.2017.2721116</a></li>
+      <li>[22] U.S. Code of Federal Regulations. 21 CFR 882.5800 Cranial electrotherapy stimulator. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-882/subpart-F/section-882.5800" target="_blank" rel="noopener">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-882/subpart-F/section-882.5800</a></li>
+      <li>[23] 衛生福利部。醫療器材分類分級管理辦法（第 3 條：依風險分三級；第 5 條：得向主管機關查詢分級）。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120</a></li>
+      <li>[24] 衛生福利部食品藥物管理署。醫療器材查驗登記應檢附資料。<a href="https://www.fda.gov.tw/tc/lawContent.aspx?cid=55&amp;id=696&amp;pn=3" target="_blank" rel="noopener">https://www.fda.gov.tw/tc/lawContent.aspx?cid=55&amp;id=696&amp;pn=3</a></li>
+      <li>[25] 醫療器材優良臨床試驗管理辦法（民國 110 年 4 月 9 日）。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030114" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030114</a></li>
+      <li>[26] Scullin et al. (2018). The effects of bedtime writing on difficulty falling asleep. J Exp Psychol Gen, 147(1), 139–146. <a href="https://doi.org/10.1037/xge0000374" target="_blank" rel="noopener">doi:10.1037/xge0000374</a></li>
+      <li>[27] 內政部戶政司（2025）。113 年 12 月戶口統計：20 歲以上人口 19,643,077 人。<a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858" target="_blank" rel="noopener">https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858</a></li>
     </ul>
   </div>
 </section>
 
 <div id="ctrl" aria-hidden="true">
   <button type="button" id="prevBtn" aria-label="上一張">‹</button>
-  <button type="button" id="modeBtn" aria-label="切換主線與全部投影片" title="A">主線</button>
   <span id="count">1 / 1</span>
   <button type="button" id="nextBtn" aria-label="下一張">›</button>
   <button type="button" id="exitBtn" aria-label="離開簡報模式">✕</button>
@@ -1379,10 +1352,7 @@ body.present.idle{cursor:none}
   });
   /* presentation mode */
   var all = Array.prototype.slice.call(document.querySelectorAll('section'));
-  var mainOnly = true;
-  function deck(){ return mainOnly ? all.filter(function(x){ return x.hasAttribute('data-main'); }) : all; }
-  var slides = deck();
-  var modeBtn = document.getElementById('modeBtn');
+  var slides = all;
   var idx = 0, on = false, idleT;
   var ctrl = document.getElementById('ctrl'), cnt = document.getElementById('count'), pb = document.getElementById('pbar');
   function fit(){
@@ -1408,7 +1378,6 @@ body.present.idle{cursor:none}
       });
     }, 80);
     cnt.textContent = (idx + 1) + ' / ' + slides.length;
-    modeBtn.textContent = mainOnly ? '主線' : '全部';
     pb.style.width = ((idx + 1) / slides.length * 100) + '%';
   }
   function wake(){
@@ -1420,7 +1389,6 @@ body.present.idle{cursor:none}
     if(on) return;
     var y = document.documentElement.scrollTop + 120, at = 0;
     all.forEach(function(sec, k){ if(sec.offsetTop <= y) at = k; });
-    slides = deck();
     var start = 0;
     for(var k = 0; k <= at; k++){ var j = slides.indexOf(all[k]); if(j >= 0) start = j; }
     on = true; document.body.classList.add('present');
@@ -1443,21 +1411,11 @@ body.present.idle{cursor:none}
     a.addEventListener('click', function(e){
       if(!document.body.classList.contains('present')) return;
       e.preventDefault();
-      var t = document.getElementById(a.dataset.go), j = slides.indexOf(t);
-      if(j < 0){ mainOnly = false; slides = deck(); j = slides.indexOf(t); }
-      show(j); wake();
+      show(slides.indexOf(document.getElementById(a.dataset.go))); wake();
     });
   });
   document.getElementById('presentBtn').addEventListener('click', enter);
   document.getElementById('exitBtn').addEventListener('click', exit);
-  function setMode(main){
-    var curSec = slides[idx], at = all.indexOf(curSec);
-    mainOnly = main; slides = deck();
-    var i = 0;
-    for(var k = 0; k <= at; k++){ var j = slides.indexOf(all[k]); if(j >= 0) i = j; }
-    show(i);
-  }
-  modeBtn.addEventListener('click', function(){ setMode(!mainOnly); wake(); });
   document.getElementById('prevBtn').addEventListener('click', function(){ show(idx - 1); wake(); });
   document.getElementById('nextBtn').addEventListener('click', function(){ show(idx + 1); wake(); });
   document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement && on) exit(); });
@@ -1472,7 +1430,6 @@ body.present.idle{cursor:none}
     else if(k === 'Home'){ show(0); }
     else if(k === 'End'){ show(slides.length - 1); }
     else if(k === 'Escape'){ exit(); }
-    else if(k === 'a' || k === 'A'){ setMode(!mainOnly); }
     wake();
   });
   var tx = null;
