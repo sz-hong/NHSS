@@ -379,6 +379,17 @@ body.present.idle{cursor:none}
 .mini td:first-child{font-weight:400}
 .mini td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 .mini tr:last-child td{border-bottom:0}
+.extrow{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:center;margin-bottom:14px;padding:14px 24px}
+.extrow h3{margin:0 0 4px}
+.extrow .sig{margin-bottom:0;gap:18px}.extrow .sig .node{padding-left:2px;padding-right:2px}.extrow .sig b{font-size:13.5px;white-space:nowrap}.extrow .sig .node span.v{font-size:12px;white-space:nowrap}
+.extrow .sig .node{padding:6px 6px 4px}
+.extrow .sig .node:not(:last-child)::after{top:22px}
+.extrow .sig svg{height:38px;margin-bottom:4px}
+.extrow .extr{border-left:2px solid var(--line,#dbe6f7);padding-left:24px}
+.extrow .big3{font-size:44px}.extrow .big3 small{white-space:nowrap}
+.extrow .cap{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5}
+h3.grp{margin:2px 0 8px;font-size:18px;color:var(--blue)}
+@media(max-width:900px){.extrow{grid-template-columns:1fr}.extrow .extr{border-left:0;padding-left:0}}
 .flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-bottom:22px}
 .flow3>.card{position:relative}
 .flow3>.card:not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;border-left:12px solid var(--blue);border-top:8px solid transparent;border-bottom:8px solid transparent}
@@ -422,20 +433,6 @@ body.present.idle{cursor:none}
 @keyframes sorg{0%{opacity:.95;transform:scale(.5)}14%{opacity:0;transform:scale(2.8)}100%{opacity:0}}
 .legend2{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--muted);margin-top:8px}
 .legend2 i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
-#knn{width:100%;height:auto;display:block;border-radius:12px;background:rgba(37,99,235,.05)}
-#knn .pt{fill:var(--blue);opacity:.35;transition:fill .4s,opacity .4s,r .4s}
-#knn .pt.sel{fill:var(--dawn);opacity:1;r:6;stroke:var(--blue);stroke-width:1.4}
-#knn .ln{stroke:var(--dawn);stroke-width:1.6;stroke-dasharray:4 4;opacity:0;transition:opacity .4s}
-#knn .ln.on{opacity:1}
-#knn .q{transition:transform .9s cubic-bezier(.5,0,.2,1)}
-#knn .q circle{fill:#fff;stroke:var(--blue);stroke-width:2.4}
-#knn .q text{font-size:12px;font-weight:900;fill:var(--blue);text-anchor:middle}
-.ragwrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-#rag #knn{display:block;width:100%;height:250px}
-#rag .ragwrap>.card:last-child{display:flex;flex-direction:column;justify-content:center}
-#rag .ragwrap .big3{font-size:56px}
-@media(max-width:900px){.ragwrap{grid-template-columns:1fr}}
-
 /* brain map */
 .braingrid{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start}
 .brainfig{position:relative;margin:0;aspect-ratio:1100/862;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(37,99,235,.08);background:#fff}
@@ -565,8 +562,7 @@ body.present.idle{cursor:none}
     <a href="#arch">系統架構</a>
     <a href="#brain">腦科學基礎</a>
     <a href="#neural">神經介面</a>
-    <a href="#rag">外部思考</a>
-    <a href="#tech">量測與回饋</a>
+    <a href="#tech">技術原理</a>
     <a href="#eval">成效評估</a>
     <a href="#market">商業與效益</a>
     <a href="#swot">優缺點與 SWOT</a>
@@ -617,19 +613,18 @@ body.present.idle{cursor:none}
         </div>
         <div class="card tocg reveal" style="--d:0.24s">
           <h3>技術原理</h3>
-          <a class="tocit" href="#rag" data-go="rag"><i>07</i><span>外部思考</span></a>
-          <a class="tocit" href="#tech" data-go="tech"><i>08</i><span>量測、分期與閉環回饋</span></a>
+          <a class="tocit" href="#tech" data-go="tech"><i>07</i><span>外部思考與睡眠閉環</span></a>
         </div>
         <div class="card tocg reveal" style="--d:0.36s">
           <h3>驗證與價值</h3>
-          <a class="tocit" href="#eval" data-go="eval"><i>09</i><span>成效評估指標</span></a>
-          <a class="tocit" href="#market" data-go="market"><i>10</i><span>商業可行性與社會效益</span></a>
-          <a class="tocit" href="#swot" data-go="swot"><i>11</i><span>優缺點與 SWOT</span></a>
+          <a class="tocit" href="#eval" data-go="eval"><i>08</i><span>成效評估指標</span></a>
+          <a class="tocit" href="#market" data-go="market"><i>09</i><span>商業可行性與社會效益</span></a>
+          <a class="tocit" href="#swot" data-go="swot"><i>10</i><span>優缺點與 SWOT</span></a>
         </div>
         <div class="card tocg two reveal" style="--d:0.48s;grid-column:1/-1">
           <h3>團隊與來源</h3>
-          <a class="tocit" href="#team" data-go="team"><i>12</i><span>組員分工</span></a>
-          <a class="tocit" href="#refs" data-go="refs"><i>13</i><span>資料來源</span></a>
+          <a class="tocit" href="#team" data-go="team"><i>11</i><span>組員分工</span></a>
+          <a class="tocit" href="#refs" data-go="refs"><i>12</i><span>資料來源</span></a>
         </div>
     </div>
   </div>
@@ -849,36 +844,27 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<section id="rag">
+<section id="tech">
   <div class="wrap">
-    <h2><span class="no">07</span>技術原理：外部思考</h2>
-    <div class="sig reveal">
+    <h2><span class="no">07</span>技術原理</h2>
+    <div class="card tcard extrow reveal">
+      <div class="extl">
+        <h3>外部思考<span class="tg as">設計假設</span></h3>
+        <div class="sig">
       <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="doc"></svg><b>授權筆記</b><span class="v">使用者選定範圍</span></div>
       <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="cut"></svg><b>切片</b><span class="v">≈ 300 字／段</span></div>
       <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="vec"></svg><b>向量嵌入</b><span class="v">384 維</span></div>
       <div class="node" style="--i:3"><svg viewBox="0 0 120 46" data-i="db"></svg><b>本地索引</b><span class="v">≈ 7.7 MB</span></div>
       <div class="node" style="--i:4"><svg viewBox="0 0 120 46" data-i="search"></svg><b>檢索</b><span class="v">最近 5 段</span></div>
       <div class="node" style="--i:5"><svg viewBox="0 0 120 46" data-i="model"></svg><b>小型語言模型</b><span class="v">附來源摘要</span></div>
-    </div>
-    <div class="ragwrap">
-      <div class="card tcard reveal">
-        <h3>檢索示意<span class="tg as">示意</span></h3>
-        <svg id="knn" viewBox="0 0 360 220" role="img" aria-label="向量檢索示意圖"></svg>
-        <p class="note">每點為一段筆記；查詢向量找出距離最近的 5 段。</p>
+        </div>
       </div>
-      <div class="card tcard reveal" style="--d:.12s">
-        <h3>規模估算<span class="tg as">設計假設</span></h3>
+      <div class="extr">
         <div class="big3"><span data-count="7.7" data-dec="1">0</span> MB<small>整份索引</small></div>
-        <p class="cap" style="margin-top:8px;font-size:15px;color:var(--muted)">1,000 則筆記切成 5,000 段，每段 384 維；單次查詢只取最近 5 段</p>
-        <div class="order" style="margin-top:14px"><b>本地處理</b><i>→</i>筆記不上傳，且與腦波資料分開</div>
-              </div>
+        <p class="cap">1,000 則筆記切成 5,000 段；單次查詢只取最近 5 段。筆記本地處理、不上傳，與腦波資料分開</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="tech">
-  <div class="wrap">
-    <h2><span class="no">08</span>技術原理：量測、分期與閉環回饋</h2>
+    <h3 class="grp">睡眠閉環</h3>
     <div class="flow3">
       <div class="card tcard reveal">
         <div class="stp"><b>1</b>腦波量測</div>
@@ -924,7 +910,7 @@ body.present.idle{cursor:none}
 
 <section id="eval">
   <div class="wrap">
-    <h2><span class="no">09</span>成效評估指標</h2>
+    <h2><span class="no">08</span>成效評估指標</h2>
     <div class="tbl reveal"><table class="cmp">
       <thead><tr><th>指標</th><th>現況基準</th><th>目標，設計假設</th></tr></thead>
       <tbody>
@@ -940,7 +926,7 @@ body.present.idle{cursor:none}
 
 <section id="market">
   <div class="wrap">
-    <h2><span class="no">10</span>商業可行性與社會效益</h2>
+    <h2><span class="no">09</span>商業可行性與社會效益</h2>
     <div class="mkgrid">
       <div class="card reveal">
         <h3>台灣目標族群</h3>
@@ -975,7 +961,7 @@ body.present.idle{cursor:none}
 
 <section id="swot">
   <div class="wrap">
-    <h2><span class="no">11</span>優缺點與 SWOT</h2>
+    <h2><span class="no">10</span>優缺點與 SWOT</h2>
     <div class="grid swot">
       <div class="card sw S reveal"><div class="ltr">S</div><h3>優勢</h3>
         <ul class="dots"><li>外部思考交回可追溯的結果，儀表板可回頭檢查</li><li>讀寫皆有非侵入式人體研究：分期一致性 83.5%<sup>[8]</sup>、27 位受試者的 REM 期 40 Hz 刺激<sup>[12]</sup></li><li>模組可熱插拔，免手術、可居家使用，使用者可隨時停止<span class="tg as" style="margin-left:6px">設計假設</span></li></ul></div>
@@ -991,7 +977,7 @@ body.present.idle{cursor:none}
 
 <section id="team">
   <div class="wrap">
-    <h2><span class="no">12</span>組員分工</h2>
+    <h2><span class="no">11</span>組員分工</h2>
     <div class="grid g5">
       <div class="card mem reveal" style="--d:0.0s"><img class="zoom" src="assets/team-hong-v3.jpg" alt="洪紹禎"><b>資訊四丙</b><span>D1249373 洪紹禎</span><em>簡報製作、口頭報告</em></div>
       <div class="card mem reveal" style="--d:0.1s"><img class="zoom" src="assets/team-huang-v2.jpg" alt="黃宇珩"><b>資訊四丙</b><span>D1249271 黃宇珩</span><em>整理資料、簡報製作</em></div>
@@ -1004,7 +990,7 @@ body.present.idle{cursor:none}
 
 <section id="refs">
   <div class="wrap">
-    <h2><span class="no">13</span>資料來源</h2>
+    <h2><span class="no">12</span>資料來源</h2>
     <ul class="refs reveal">
       <li>[1] 衛生福利部食品藥物管理署（引用台灣睡眠醫學學會 2019 年調查：慢性失眠症盛行率 10.7%）。<a href="https://www.mohw.gov.tw/fp-16-55275-1.html" target="_blank" rel="noopener">https://www.mohw.gov.tw/fp-16-55275-1.html</a></li>
       <li>[2] 勞動部（2026）。114 年勞工生活及就業狀況調查統計結果（有效樣本 4,029 份，對象為參加勞保的本國籍受僱勞工）。<a href="https://www.mol.gov.tw/1607/1632/1633/87690/" target="_blank" rel="noopener">https://www.mol.gov.tw/1607/1632/1633/87690/</a></li>
@@ -1172,42 +1158,6 @@ body.present.idle{cursor:none}
 
   var sop = document.getElementById('sop');
   if(sop){ sop.setAttribute('d', pathOf(function(u){ return 85 - 45 * (-Math.cos(TAU * (u * 600) / 240)); }, 300, 600)); }
-
-  var kn = document.getElementById('knn');
-  if(kn){
-    var seed = 11, rnd = function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    var cs = [[85, 72], [250, 62], [195, 160]], pts = [], els = [], i;
-    for(i = 0; i < 48; i++){
-      var c = cs[i % 3];
-      pts.push([Math.max(12, Math.min(348, c[0] + (rnd() - .5) * 130)), Math.max(12, Math.min(208, c[1] + (rnd() - .5) * 96))]);
-    }
-    var lines = [];
-    for(i = 0; i < 5; i++){ lines.push(mk('line', {'class': 'ln'}, kn)); }
-    pts.forEach(function(p){ els.push(mk('circle', {'class': 'pt', cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 4}, kn)); });
-    var q = mk('g', {'class': 'q'}, kn);
-    mk('circle', {r: 11}, q);
-    var qt = mk('text', {y: 4}, q); qt.textContent = 'Q';
-    var Q = [[88, 78], [246, 58], [192, 164]], qi = 0, tm = null;
-    function tick(){
-      var qp = Q[qi % Q.length]; qi++;
-      lines.forEach(function(l){ l.setAttribute('class', 'ln'); });
-      els.forEach(function(e){ e.setAttribute('class', 'pt'); });
-      q.style.transform = 'translate(' + qp[0] + 'px,' + qp[1] + 'px)';
-      var order = pts.map(function(p, k){ return [Math.hypot(p[0] - qp[0], p[1] - qp[1]), k]; }).sort(function(a, b){ return a[0] - b[0]; }).slice(0, 5);
-      clearTimeout(tm);
-      tm = setTimeout(function(){
-        order.forEach(function(o, k){
-          var p = pts[o[1]];
-          els[o[1]].setAttribute('class', 'pt sel');
-          lines[k].setAttribute('x1', qp[0]); lines[k].setAttribute('y1', qp[1]);
-          lines[k].setAttribute('x2', p[0].toFixed(1)); lines[k].setAttribute('y2', p[1].toFixed(1));
-          lines[k].setAttribute('class', 'ln on');
-        });
-      }, reduce ? 0 : 900);
-    }
-    tick();
-    if(!reduce){ setInterval(tick, 3600); }
-  }
 
   /* lightbox */
   var lb = document.createElement('div'); lb.id = 'lb'; lb.innerHTML = '<img alt="">'; document.body.appendChild(lb);
