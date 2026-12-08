@@ -379,21 +379,26 @@ body.present.idle{cursor:none}
 .mini td:first-child{font-weight:400}
 .mini td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 .mini tr:last-child td{border-bottom:0}
-.tech3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.stagegrid{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;margin-bottom:22px}
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-bottom:22px}
+.flow3>.card{position:relative}
+.flow3>.card:not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;border-left:12px solid var(--blue);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.stp{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;color:var(--text);margin-bottom:12px}
+.stp b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--dawn);color:var(--text);align-items:center;justify-content:center;font-size:16px}
+.flow3 .big3{margin-top:14px;font-size:50px}
+.flow3 .cap{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.5}
+.flow3 .sig.mini{grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:6px}
+.flow3 .sig.mini .node{padding:8px 4px 8px}
+.flow3 .sig.mini .node:not(:last-child)::after{right:-13px;top:20px;border-left-width:7px;border-top-width:5px;border-bottom-width:5px}
+.flow3 .sig.mini svg{height:34px;margin-bottom:4px}
+.flow3 .sig.mini b{font-size:13px}
+.flow3 .eegrow{grid-template-columns:88px 1fr;padding:3px 0}
+.flow3 .eegview,.flow3 .eegview svg{height:36px}
+.flow3 .eegview .sc{height:16px;margin-top:-8px}
+.flow3 .vs{margin:6px 0;grid-template-columns:70px 1fr auto}
+.flow3 #so{display:block;width:100%;height:auto}
+#tech .order{gap:12px}
+@media(max-width:900px){.flow3{grid-template-columns:1fr}.flow3>.card:not(:last-child)::after{display:none}}
 .stack{display:grid;gap:22px;align-content:start}
-#stage .stagegrid{gap:18px;margin-bottom:18px}
-#stage .stack{gap:18px}
-#stage .eegrow{padding:6px 0;grid-template-columns:170px 1fr}
-#stage .eegview{height:54px}
-#stage .eegview svg{height:54px}
-#stage .eegview .sc{height:24px;margin-top:-12px}
-#stage .tcard h3{margin-bottom:6px}
-#stage .big3{display:inline-block;font-size:34px;margin-right:26px;white-space:nowrap}
-#stage .tcard .big3+.big3{margin-top:0}
-#stage .vs{margin:6px 0}
-#stage .tbl td,#stage .tbl th{padding:8px 14px}
-@media(max-width:900px){.tech3,.stagegrid{grid-template-columns:1fr}}
 .eegrow{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .eegrow:last-of-type{border-bottom:0}
 .eegrow .lab b{display:block;font-size:15px}
@@ -426,6 +431,9 @@ body.present.idle{cursor:none}
 #knn .q circle{fill:#fff;stroke:var(--blue);stroke-width:2.4}
 #knn .q text{font-size:12px;font-weight:900;fill:var(--blue);text-anchor:middle}
 .ragwrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#rag #knn{display:block;width:100%;height:250px}
+#rag .ragwrap>.card:last-child{display:flex;flex-direction:column;justify-content:center}
+#rag .ragwrap .big3{font-size:56px}
 @media(max-width:900px){.ragwrap{grid-template-columns:1fr}}
 
 /* brain map */
@@ -517,24 +525,6 @@ body.present.idle{cursor:none}
 .pc h3{margin-bottom:6px;font-size:18px}
 .pc .dots li{font-size:14px}
 @media(max-width:900px){.pcards{grid-template-columns:1fr}.pc{grid-template-columns:1fr}}
-#feedback h2{margin-bottom:20px}
-#feedback .sh1{margin-bottom:24px;font-size:18px}
-#feedback .sh2{margin:16px 0 10px;font-size:18px}
-#feedback .step{padding:24px 20px 12px}
-#feedback .step h3{margin:0;font-size:17px}
-#feedback .step::before{width:34px;height:34px;top:-16px}
-#feedback .stop-list{margin-top:12px;gap:10px}
-#feedback .stop-list span{padding:3px 14px;font-size:14px}
-#feedback .road{margin-bottom:12px;gap:16px}
-#feedback .rs{padding:10px 16px}
-#feedback .rs .n{width:24px;height:24px;font-size:13px;margin-bottom:4px}
-#feedback .rs h3{margin-bottom:3px;font-size:15px}
-#feedback .rs p{font-size:13px;line-height:1.45}
-#feedback .tbl th,#feedback .tbl td{padding:7px 16px}
-#feedback .tbl{overflow-x:visible}
-#feedback .tbl table{min-width:0}
-#feedback .tbl td:first-child{white-space:nowrap}
-#feedback .tbl td:nth-child(2){white-space:normal;line-height:1.6}
 #market .mkgrid{margin-bottom:0}
 .bens-card{margin-top:18px;padding:16px 22px}
 .bens{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -576,10 +566,7 @@ body.present.idle{cursor:none}
     <a href="#brain">腦科學基礎</a>
     <a href="#neural">神經介面</a>
     <a href="#rag">外部思考</a>
-    <a href="#tech">腦波量測</a>
-    <a href="#stage">睡眠分期</a>
-    <a href="#loop">閉環回饋</a>
-    <a href="#feedback">安全與驗證</a>
+    <a href="#tech">量測與回饋</a>
     <a href="#eval">成效評估</a>
     <a href="#market">商業與效益</a>
     <a href="#swot">優缺點與 SWOT</a>
@@ -631,21 +618,18 @@ body.present.idle{cursor:none}
         <div class="card tocg reveal" style="--d:0.24s">
           <h3>技術原理</h3>
           <a class="tocit" href="#rag" data-go="rag"><i>07</i><span>外部思考</span></a>
-          <a class="tocit" href="#tech" data-go="tech"><i>08</i><span>腦波量測與傳輸</span></a>
-          <a class="tocit" href="#stage" data-go="stage"><i>09</i><span>睡眠分期</span></a>
-          <a class="tocit" href="#loop" data-go="loop"><i>10</i><span>閉環聲音回饋</span></a>
+          <a class="tocit" href="#tech" data-go="tech"><i>08</i><span>量測、分期與閉環回饋</span></a>
         </div>
         <div class="card tocg reveal" style="--d:0.36s">
           <h3>驗證與價值</h3>
-          <a class="tocit" href="#feedback" data-go="feedback"><i>11</i><span>安全停止與驗證路線</span></a>
-          <a class="tocit" href="#eval" data-go="eval"><i>12</i><span>成效評估指標</span></a>
-          <a class="tocit" href="#market" data-go="market"><i>13</i><span>商業可行性與社會效益</span></a>
-          <a class="tocit" href="#swot" data-go="swot"><i>14</i><span>優缺點與 SWOT</span></a>
+          <a class="tocit" href="#eval" data-go="eval"><i>09</i><span>成效評估指標</span></a>
+          <a class="tocit" href="#market" data-go="market"><i>10</i><span>商業可行性與社會效益</span></a>
+          <a class="tocit" href="#swot" data-go="swot"><i>11</i><span>優缺點與 SWOT</span></a>
         </div>
         <div class="card tocg two reveal" style="--d:0.48s;grid-column:1/-1">
           <h3>團隊與來源</h3>
-          <a class="tocit" href="#team" data-go="team"><i>15</i><span>組員分工</span></a>
-          <a class="tocit" href="#refs" data-go="refs"><i>16</i><span>資料來源</span></a>
+          <a class="tocit" href="#team" data-go="team"><i>12</i><span>組員分工</span></a>
+          <a class="tocit" href="#refs" data-go="refs"><i>13</i><span>資料來源</span></a>
         </div>
     </div>
   </div>
@@ -885,106 +869,39 @@ body.present.idle{cursor:none}
       <div class="card tcard reveal" style="--d:.12s">
         <h3>規模估算<span class="tg as">設計假設</span></h3>
         <div class="big3"><span data-count="7.7" data-dec="1">0</span> MB<small>整份索引</small></div>
-        <table class="mini" style="margin-top:12px"><tbody>
-          <tr><td>筆記 1,000 則 × 5 段</td><td>5,000 段</td></tr>
-          <tr><td>5,000 段 × 384 維 × 4 B</td><td>≈ 7.7 MB</td></tr>
-          <tr><td>單次查詢（5,000 × 384）</td><td>≈ 1.9 百萬次乘加</td></tr>
-          <tr><td>送入模型：5 段 × 300 字</td><td>≈ 1,500 字</td></tr>
-        </tbody></table>
+        <p class="cap" style="margin-top:8px;font-size:15px;color:var(--muted)">1,000 則筆記切成 5,000 段，每段 384 維；單次查詢只取最近 5 段</p>
         <div class="order" style="margin-top:14px"><b>本地處理</b><i>→</i>筆記不上傳，且與腦波資料分開</div>
-        <p class="note">維度與模型大小為假設，實際依選用模型調整。</p>
-      </div>
+              </div>
     </div>
   </div>
 </section>
 
 <section id="tech">
   <div class="wrap">
-    <h2><span class="no">08</span>技術原理：腦波量測與傳輸</h2>
-    <div class="sig reveal">
-      <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="raw"></svg><b>額頭乾式電極</b><span class="v">微伏特級電位差</span></div>
-      <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="amp"></svg><b>類比前端</b><span class="v">輸入雜訊 1 µVpp</span></div>
-      <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="dig"></svg><b>24 位元 ADC</b><span class="v">250 SPS 起</span></div>
-      <div class="node" style="--i:3"><svg viewBox="0 0 120 46" data-i="pkt"></svg><b>封包與時間戳</b><span class="v">腦波＋三軸動作</span></div>
-      <div class="node" style="--i:4"><svg viewBox="0 0 120 46" data-i="rf"></svg><b>低功耗藍牙</b><span class="v">LE 1M PHY</span></div>
-      <div class="node" style="--i:5"><svg viewBox="0 0 120 46" data-i="stage"></svg><b>床邊主機</b><span class="v">每 30 秒一段</span></div>
-    </div>
-    <div class="tech3">
+    <h2><span class="no">08</span>技術原理：量測、分期與閉環回饋</h2>
+    <div class="flow3">
       <div class="card tcard reveal">
-        <h3>雜訊底線對照</h3>
-        <div class="vs"><span>慢波門檻</span><div class="track"><div class="fill warm" style="--w:100%"></div></div><b>75 µV</b></div>
-        <div class="vs"><span>前端雜訊</span><div class="track"><div class="fill" style="--w:1.33%"></div></div><b>1 µVpp</b></div>
-        <div class="big3" style="margin-top:14px"><span data-count="75">0</span> : 1<small>≈ 37.5 dB</small></div>
-        <p class="note">僅比較放大器雜訊與判讀門檻，乾式電極接觸雜訊另計。</p>
+        <div class="stp"><b>1</b>腦波量測</div>
+        <div class="sig mini">
+          <div class="node" style="--i:0"><svg viewBox="0 0 120 46" data-i="raw"></svg><b>電極</b></div>
+          <div class="node" style="--i:1"><svg viewBox="0 0 120 46" data-i="amp"></svg><b>放大</b></div>
+          <div class="node" style="--i:2"><svg viewBox="0 0 120 46" data-i="dig"></svg><b>數位化</b></div>
+          <div class="node" style="--i:3"><svg viewBox="0 0 120 46" data-i="rf"></svg><b>藍牙</b></div>
+        </div>
+        <div class="big3"><span data-count="75">0</span> : 1</div>
+        <p class="cap">慢波門檻 75 µV 對前端雜訊 1 µVpp</p>
       </div>
       <div class="card tcard reveal" style="--d:.12s">
-        <h3>資料量估算<span class="tg as">設計假設</span></h3>
-        <table class="mini"><tbody>
-          <tr><td>腦波 2 通道 × 250 SPS × 24 bit</td><td>12 kbps</td></tr>
-          <tr><td>三軸加速度 25 Hz × 16 bit</td><td>1.2 kbps</td></tr>
-          <tr><td>合計（不含封包標頭）</td><td>≈ 13.2 kbps</td></tr>
-          <tr><td>整晚 8 小時</td><td>≈ 47.5 MB</td></tr>
-        </tbody></table>
-        <div class="vs"><span>BLE 用量</span><div class="track"><div class="fill warm" style="--w:1.8%"></div></div><b><span data-count="1.8" data-dec="1">0</span>%</b></div>
-        <p class="note">對照 LE 1M PHY 應用層約 750 kbps。</p>
+        <div class="stp"><b>2</b>睡眠分期</div>
+        <div class="eegrow"><div class="lab"><b>清醒 α</b></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="wake"><path/></svg></div></div>
+        <div class="eegrow"><div class="lab"><b>N2 紡錘波</b></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n2"><path/></svg></div></div>
+        <div class="eegrow"><div class="lab"><b>N3 慢波</b></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n3"><path/></svg></div></div>
+        <div class="vs"><span>5 位專家</span><div class="track"><div class="fill" style="--w:86.4%"></div></div><b>86.4%</b></div>
+        <div class="vs"><span>乾式頭環</span><div class="track"><div class="fill warm" style="--w:83.5%"></div></div><b>83.5%</b></div>
+        <p class="cap">與 PSG 對照的分期準確率，25 人整夜<sup>[8]</sup></p>
       </div>
       <div class="card tcard reveal" style="--d:.24s">
-        <h3>訊號品質閘控<span class="tg as">設計假設</span></h3>
-        <ul class="dots" style="margin-top:0">
-          <li>電極接觸：前端內建導程脫落偵測</li>
-          <li>晃動：以加速度標記</li>
-          <li>振幅異常：超出合理範圍即剔除</li>
-        </ul>
-        <div class="order" style="margin-top:14px"><b>不達標</b><i>→</i>標為「不確定」，不觸發回饋</div>
-        <p class="note">實測參考：乾式電極頭環與 PSG 比對，α 頻帶誤差 15 ± 3.5%、θ 10 ± 1.4%<sup>[8]</sup>。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="stage">
-  <div class="wrap">
-    <h2><span class="no">09</span>技術原理：睡眠分期</h2>
-    <div class="stagegrid">
-      <div class="card tcard reveal">
-        <h3>AASM 判讀特徵</h3>
-        <div class="eegrow"><div class="lab"><b>清醒 α</b><span>8–13 Hz</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="wake"><path/></svg></div></div>
-        <div class="eegrow"><div class="lab"><b>N2 紡錘波</b><span>11–16 Hz，≥ 0.5 秒</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n2"><path/></svg></div></div>
-        <div class="eegrow"><div class="lab"><b>N3 慢波</b><span>0.5–2 Hz，&gt; 75 µV，佔一段 ≥ 20%</span></div><div class="eegview"><i class="sc"></i><svg viewBox="0 0 1200 70" preserveAspectRatio="none" data-e="n3"><path/></svg></div></div>
-        <p class="note">示意波形；黃條為 75 µV 刻度。30 秒一段，250 SPS 每通道 7,500 點。</p>
-      </div>
-      <div class="stack">
-        <div class="card tcard reveal" style="--d:.12s">
-          <h3>與專家判讀的差距<sup>[8]</sup></h3>
-          <div class="vs"><span>5 位專家</span><div class="track"><div class="fill" style="--w:86.4%"></div></div><b>86.4%</b></div>
-          <div class="vs"><span>乾式頭環</span><div class="track"><div class="fill warm" style="--w:83.5%"></div></div><b>83.5%</b></div>
-          <p class="note">25 人整夜同步 PSG，分期準確率。</p>
-        </div>
-        <div class="card tcard reveal" style="--d:.24s">
-          <h3>單通道深度學習<sup>[21]</sup></h3>
-          <div class="big3"><span data-count="86.2" data-dec="1">0</span>%<small>MASS</small></div>
-          <div class="big3"><span data-count="82.0" data-dec="1">0</span>%<small>Sleep-EDF</small></div>
-          <p class="note">公開 PSG 資料集，僅用單一通道原始 EEG。</p>
-        </div>
-      </div>
-    </div>
-    <div class="tbl reveal"><table>
-      <thead><tr><th>限制</th><th>對策</th></tr></thead>
-      <tbody>
-        <tr><td>額頭沒有中央區與枕區導程</td><td>以額區慢波為主要特徵，其餘階段標示信賴度並輔以動作訊號</td></tr>
-        <tr><td>電極接觸與晃動雜訊</td><td>接觸檢測與加速度閘控，低品質片段不分期</td></tr>
-        <tr><td>公開資料集不等於本裝置資料</td><td>先重播驗證，再與同步 PSG 比對</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
-<section id="loop">
-  <div class="wrap">
-    <h2><span class="no">10</span>技術原理：閉環聲音回饋</h2>
-    <div class="stagegrid">
-      <div class="card tcard reveal">
-        <h3>慢波相位鎖定<span class="tg">文獻</span><sup>[10]</sup></h3>
+        <div class="stp"><b>3</b>閉環聲音回饋</div>
         <svg id="so" viewBox="0 0 600 170" role="img" aria-label="慢波與聲音刺激時序示意圖">
           <line class="ax" x1="0" y1="85" x2="600" y2="85"/>
           <path id="sop" class="wv"/>
@@ -997,76 +914,25 @@ body.present.idle{cursor:none}
           <line class="cur" x1="0" y1="6" x2="0" y2="164"/>
           <text x="6" y="22">＋</text><text x="6" y="160">－</text>
         </svg>
-        <div class="legend2"><span><i style="background:var(--blue)"></i>偵測負向波峰</span><span><i style="background:var(--dawn)"></i>上升相位送出短聲（2 聲，各 50 ms 粉紅噪音）</span></div>
-        <p class="note">示意波形，非實測資料。</p>
-      </div>
-      <div class="stack">
-        <div class="card tcard reveal" style="--d:.12s">
-          <h3>N3 即時偵測<sup>[20]</sup></h3>
-          <div class="vs"><span>敏感度</span><div class="track"><div class="fill warm" style="--w:70%"></div></div><b>0.70</b></div>
-          <div class="vs"><span>特異度</span><div class="track"><div class="fill" style="--w:90%"></div></div><b>0.90</b></div>
-          <p class="note">20 人，乾式 EEG 對照迷你 PSG。</p>
-        </div>
-        <div class="card tcard reveal" style="--d:.24s">
-          <h3>居家 90 人觀察<sup>[20]</sup></h3>
-          <div class="big3">+<span data-count="43.9" data-dec="1">0</span>%<small>δ 功率</small></div>
-          <p class="note">首次刺激後 4 秒內；相位誤差 45 ± 52°。</p>
-        </div>
+        <div class="big3">+<span data-count="43.9" data-dec="1">0</span>%<small>δ 功率</small></div>
+        <p class="cap">居家 90 人，刺激後 4 秒內<sup>[20]</sup>；上升相位送短聲<sup>[10]</sup></p>
       </div>
     </div>
-    <div class="tbl reveal"><table>
-      <thead><tr><th>限制</th><th>對策</th></tr></thead>
-      <tbody>
-        <tr><td>相位誤差大，聲音可能落在非最佳時點</td><td>僅在 N3 且訊號品質達標時送聲；出現覺醒跡象立即停止</td></tr>
-        <tr><td>證據多為小樣本研究（Ngo 2013 為 11 人）<sup>[10]</sup></td><td>本專案僅提出概念，不宣稱療效；實際效果需另行臨床驗證</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
-<section id="feedback">
-  <div class="wrap">
-    <h2><span class="no">11</span>安全停止與驗證路線</h2>
-    <h3 class="sh1">閉環安全停止</h3>
-    <div class="steps reveal">
-      <div class="card step"><h3>量測神經狀態</h3></div>
-      <div class="card step"><h3>檢查授權與訊號</h3></div>
-      <div class="card step"><h3>依設定刺激或暫停</h3></div>
-    </div>
-    <div class="stop-list reveal">
-      <span><svg class="icon"><use href="#i-wave"/></svg>訊號不足</span>
-      <span><svg class="icon"><use href="#i-sun"/></svg>出現覺醒跡象</span>
-      <span><svg class="icon"><use href="#i-ban"/></svg>使用者停止</span>
-      <span><svg class="icon"><use href="#i-wave"/></svg>強度達上限</span>
-    </div>
-    <h3 class="sh2">驗證路線</h3>
-    <div class="road reveal">
-      <div class="rs" style="--i:0"><div class="n">1</div><h3>模擬與資料重播</h3><p>既有 PSG 資料集與頭環訊號<br><b>分期準確率 ≥ 83.5%</b>，即文獻頭環值<sup>[8]</sup></p></div>
-      <div class="rs" style="--i:1"><div class="n">2</div><h3>健康受試者實驗</h3><p>睡眠實驗室，PSG 對照<br><b>刺激閾值與不適感可控，無嚴重不良事件</b></p></div>
-      <div class="rs" style="--i:2"><div class="n">3</div><h3>早期可行性臨床</h3><p>約 20–30 位慢性失眠者<br><b>刺激可隨時停止，入睡時間與慢波可量測</b></p></div>
-      <div class="rs" style="--i:3"><div class="n">4</div><h3>關鍵性臨床與審查</h3><p>慢性失眠患者<br><b>主要療效終點達標後，申請上市許可</b></p></div>
-    </div>
-    <div class="tbl reveal"><table>
-      <thead><tr><th>地區</th><th>要求</th></tr></thead>
-      <tbody>
-        <tr><td>美國 FDA</td><td>以頭部電流治療失眠或焦慮的經顱電刺激器（CES），屬處方器材，列第二等級特殊控制，須附臨床測試摘要<sup>[22]</sup></td></tr>
-        <tr><td>台灣 TFDA</td><td>醫療器材依風險分三級，睡眠用經顱刺激的等級須向 TFDA 查詢<sup>[23]</sup>；若列第三等級，須查驗登記並附安全與臨床試驗報告<sup>[24]</sup>；試驗須符合赫爾辛基宣言<sup>[25]</sup></td></tr>
-      </tbody>
-    </table></div>
+    <div class="order reveal" style="--d:.36s"><span class="tg as">設計假設</span><b>送聲條件</b><i>→</i>僅在 N3 且訊號品質達標時送聲；不達標標為「不確定」；出現覺醒跡象立即停止</div>
   </div>
 </section>
 
 <section id="eval">
   <div class="wrap">
-    <h2><span class="no">12</span>成效評估指標</h2>
+    <h2><span class="no">09</span>成效評估指標</h2>
     <div class="tbl reveal"><table class="cmp">
-      <thead><tr><th>指標</th><th>現況基準</th><th>目標，設計假設</th><th>驗證階段</th></tr></thead>
+      <thead><tr><th>指標</th><th>現況基準</th><th>目標，設計假設</th></tr></thead>
       <tbody>
-        <tr><td><b>入睡時間</b></td><td>25.1 分鐘，寫已完成事項組<sup>[26]</sup></td><td>≤ 15.8 分鐘，縮短 ≥ 9.3 分</td><td>階段 3–4</td></tr>
-        <tr><td><b>睡眠分期一致性</b></td><td>83.5%，專家間 86.4%<sup>[8]</sup></td><td>與專家差距 ≤ 2.9 個百分點</td><td>階段 1</td></tr>
-        <tr><td><b>慢波增強</b></td><td>居家 90 人，刺激後 4 秒 δ 功率 +43.9%<sup>[20]</sup></td><td>不低於 +43.9%</td><td>階段 3</td></tr>
-        <tr><td><b>推演遵守條件</b></td><td>對照組：只留筆記</td><td>≥ 90% 的推演遵守睡前條件並附依據</td><td>階段 3–4</td></tr>
-        <tr><td><b>安全與可控</b></td><td>—</td><td>嚴重不良事件 0 例；停止指令 ≤ 1 秒生效</td><td>階段 2–3</td></tr>
+        <tr><td><b>入睡時間</b></td><td>25.1 分鐘，寫已完成事項組<sup>[21]</sup></td><td>≤ 15.8 分鐘，縮短 ≥ 9.3 分</td></tr>
+        <tr><td><b>睡眠分期一致性</b></td><td>83.5%，專家間 86.4%<sup>[8]</sup></td><td>與專家差距 ≤ 2.9 個百分點</td></tr>
+        <tr><td><b>慢波增強</b></td><td>居家 90 人，刺激後 4 秒 δ 功率 +43.9%<sup>[20]</sup></td><td>不低於 +43.9%</td></tr>
+        <tr><td><b>推演遵守條件</b></td><td>對照組：只留筆記</td><td>≥ 90% 的推演遵守睡前條件並附依據</td></tr>
+        <tr><td><b>安全與可控</b></td><td>—</td><td>嚴重不良事件 0 例；停止指令 ≤ 1 秒生效</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -1074,11 +940,11 @@ body.present.idle{cursor:none}
 
 <section id="market">
   <div class="wrap">
-    <h2><span class="no">13</span>商業可行性與社會效益</h2>
+    <h2><span class="no">10</span>商業可行性與社會效益</h2>
     <div class="mkgrid">
       <div class="card reveal">
         <h3>台灣目標族群</h3>
-        <div class="mkrow"><span class="lab">20 歲以上人口<sup>[27]</sup></span><div class="track"><div class="fill" style="--w:100%"></div></div><b><span data-count="19643077" data-sep="1">0</span></b></div>
+        <div class="mkrow"><span class="lab">20 歲以上人口<sup>[22]</sup></span><div class="track"><div class="fill" style="--w:100%"></div></div><b><span data-count="19643077" data-sep="1">0</span></b></div>
         <div class="mkrow"><span class="lab">慢性失眠，盛行率 10.7%<sup>[1]</sup></span><div class="track"><div class="fill" style="--w:62%"></div></div><b><span data-count="2101809" data-sep="1">0</span></b></div>
         <div class="mkrow"><span class="lab">願意購買，假設 1%</span><div class="track"><div class="fill warm" style="--w:30%"></div></div><b><span data-count="21018" data-sep="1">0</span></b></div>
         <div class="mkrow"><span class="lab">首階段可行性試驗</span><div class="track"><div class="fill warm" style="--w:8%"></div></div><b>20–30</b></div>
@@ -1097,7 +963,7 @@ body.present.idle{cursor:none}
     </div>
     <div class="card reveal bens-card">
       <div class="bens">
-        <div class="bn"><div class="big3"><span data-count="210">0</span><small>萬人</small></div><span class="d">台灣 20 歲以上慢性失眠人口<sup>[1][27]</sup></span></div>
+        <div class="bn"><div class="big3"><span data-count="210">0</span><small>萬人</small></div><span class="d">台灣 20 歲以上慢性失眠人口<sup>[1][22]</sup></span></div>
         <div class="bn"><div class="big3"><span data-count="56.6" data-dec="1">0</span><small>小時／人／年</small></div><span class="d">入睡時間縮短 9.3 分 × 365 夜 ÷ 60<span class="tg as" style="margin-left:6px">設計假設</span></span></div>
         <div class="bn"><div class="big3"><span data-count="119">0</span><small>萬小時／年</small></div><span class="d">21,018 位使用者合計<span class="tg as" style="margin-left:6px">設計假設</span></span></div>
       </div>
@@ -1109,23 +975,23 @@ body.present.idle{cursor:none}
 
 <section id="swot">
   <div class="wrap">
-    <h2><span class="no">14</span>優缺點與 SWOT</h2>
+    <h2><span class="no">11</span>優缺點與 SWOT</h2>
     <div class="grid swot">
       <div class="card sw S reveal"><div class="ltr">S</div><h3>優勢</h3>
         <ul class="dots"><li>外部思考交回可追溯的結果，儀表板可回頭檢查</li><li>讀寫皆有非侵入式人體研究：分期一致性 83.5%<sup>[8]</sup>、27 位受試者的 REM 期 40 Hz 刺激<sup>[12]</sup></li><li>模組可熱插拔，免手術、可居家使用，使用者可隨時停止<span class="tg as" style="margin-left:6px">設計假設</span></li></ul></div>
       <div class="card sw W reveal" style="--d:.12s"><div class="ltr">W</div><h3>弱點</h3>
         <ul class="dots"><li>AI 可能誤解問題，聲音傳達的結果也難與自己的想法區分</li><li>語意層級的寫入尚無人體證據</li><li>顱骨使訊號衰減，深部腦區需時間干涉等新技術<sup>[15]</sup>，且需每晚穿戴</li></ul></div>
       <div class="card sw O reveal" style="--d:.24s"><div class="ltr">O</div><h3>機會</h3>
-        <ul class="dots"><li>台灣 20 歲以上慢性失眠盛行率 10.7%，約 210 萬人<sup>[1][27]</sup></li><li>入睡困難者日後罹患糖尿病的風險比 1.57<sup>[6]</sup>，睡眠改善有健康需求</li><li>聲音閉環刺激已有居家 90 人的研究<sup>[20]</sup></li></ul></div>
+        <ul class="dots"><li>台灣 20 歲以上慢性失眠盛行率 10.7%，約 210 萬人<sup>[1][22]</sup></li><li>入睡困難者日後罹患糖尿病的風險比 1.57<sup>[6]</sup>，睡眠改善有健康需求</li><li>聲音閉環刺激已有居家 90 人的研究<sup>[20]</sup></li></ul></div>
       <div class="card sw T reveal" style="--d:.36s"><div class="ltr">T</div><h3>威脅</h3>
-        <ul class="dots"><li>頭部電流治療失眠屬 FDA 第二等級處方器材<sup>[22]</sup>，台灣等級須向 TFDA 查詢<sup>[23]</sup></li><li>神經資料、夢境與刺激紀錄涉及隱私與自主性</li><li>刺激可能干擾睡眠，需設強度上限與停止條件；使用者可能過度依賴推演結果</li></ul></div>
+        <ul class="dots"><li>頭部電流治療失眠屬 FDA 第二等級處方器材<sup>[23]</sup>，台灣等級須向 TFDA 查詢<sup>[24]</sup></li><li>神經資料、夢境與刺激紀錄涉及隱私與自主性</li><li>刺激可能干擾睡眠，需設強度上限與停止條件；使用者可能過度依賴推演結果</li></ul></div>
     </div>
   </div>
 </section>
 
 <section id="team">
   <div class="wrap">
-    <h2><span class="no">15</span>組員分工</h2>
+    <h2><span class="no">12</span>組員分工</h2>
     <div class="grid g5">
       <div class="card mem reveal" style="--d:0.0s"><img class="zoom" src="assets/team-hong-v3.jpg" alt="洪紹禎"><b>資訊四丙</b><span>D1249373 洪紹禎</span><em>簡報製作、口頭報告</em></div>
       <div class="card mem reveal" style="--d:0.1s"><img class="zoom" src="assets/team-huang-v2.jpg" alt="黃宇珩"><b>資訊四丙</b><span>D1249271 黃宇珩</span><em>整理資料、簡報製作</em></div>
@@ -1138,7 +1004,7 @@ body.present.idle{cursor:none}
 
 <section id="refs">
   <div class="wrap">
-    <h2><span class="no">16</span>資料來源</h2>
+    <h2><span class="no">13</span>資料來源</h2>
     <ul class="refs reveal">
       <li>[1] 衛生福利部食品藥物管理署（引用台灣睡眠醫學學會 2019 年調查：慢性失眠症盛行率 10.7%）。<a href="https://www.mohw.gov.tw/fp-16-55275-1.html" target="_blank" rel="noopener">https://www.mohw.gov.tw/fp-16-55275-1.html</a></li>
       <li>[2] 勞動部（2026）。114 年勞工生活及就業狀況調查統計結果（有效樣本 4,029 份，對象為參加勞保的本國籍受僱勞工）。<a href="https://www.mol.gov.tw/1607/1632/1633/87690/" target="_blank" rel="noopener">https://www.mol.gov.tw/1607/1632/1633/87690/</a></li>
@@ -1160,13 +1026,10 @@ body.present.idle{cursor:none}
       <li>[18] Grimaldi et al. (2019). Strengthening sleep–autonomic interaction via acoustic enhancement of slow oscillations. Sleep, 42(5), zsz036. <a href="https://doi.org/10.1093/sleep/zsz036" target="_blank" rel="noopener">doi:10.1093/sleep/zsz036</a></li>
       <li>[19] Raymann et al. (2008). Skin deep: enhanced sleep depth by cutaneous temperature manipulation. Brain, 131, 500–513. <a href="https://doi.org/10.1093/brain/awm315" target="_blank" rel="noopener">doi:10.1093/brain/awm315</a></li>
       <li>[20] Debellemaniere et al. (2018). Performance of an ambulatory dry-EEG device for auditory closed-loop stimulation of sleep slow oscillations in the home environment. Front Hum Neurosci, 12:88. <a href="https://doi.org/10.3389/fnhum.2018.00088" target="_blank" rel="noopener">doi:10.3389/fnhum.2018.00088</a></li>
-      <li>[21] Supratak et al. (2017). DeepSleepNet: a model for automatic sleep stage scoring based on raw single-channel EEG. IEEE Trans Neural Syst Rehabil Eng, 25(11). <a href="https://doi.org/10.1109/TNSRE.2017.2721116" target="_blank" rel="noopener">doi:10.1109/TNSRE.2017.2721116</a></li>
-      <li>[22] U.S. Code of Federal Regulations. 21 CFR 882.5800 Cranial electrotherapy stimulator. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-882/subpart-F/section-882.5800" target="_blank" rel="noopener">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-882/subpart-F/section-882.5800</a></li>
-      <li>[23] 衛生福利部。醫療器材分類分級管理辦法（第 3 條：依風險分三級；第 5 條：得向主管機關查詢分級）。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120</a></li>
-      <li>[24] 衛生福利部食品藥物管理署。醫療器材查驗登記應檢附資料。<a href="https://www.fda.gov.tw/tc/lawContent.aspx?cid=55&amp;id=696&amp;pn=3" target="_blank" rel="noopener">https://www.fda.gov.tw/tc/lawContent.aspx?cid=55&amp;id=696&amp;pn=3</a></li>
-      <li>[25] 醫療器材優良臨床試驗管理辦法（民國 110 年 4 月 9 日）。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030114" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030114</a></li>
-      <li>[26] Scullin et al. (2018). The effects of bedtime writing on difficulty falling asleep. J Exp Psychol Gen, 147(1), 139–146. <a href="https://doi.org/10.1037/xge0000374" target="_blank" rel="noopener">doi:10.1037/xge0000374</a></li>
-      <li>[27] 內政部戶政司（2025）。113 年 12 月戶口統計：20 歲以上人口 19,643,077 人。<a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858" target="_blank" rel="noopener">https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858</a></li>
+      <li>[21] Scullin et al. (2018). The effects of bedtime writing on difficulty falling asleep. J Exp Psychol Gen, 147(1), 139–146. <a href="https://doi.org/10.1037/xge0000374" target="_blank" rel="noopener">doi:10.1037/xge0000374</a></li>
+      <li>[22] 內政部戶政司（2025）。113 年 12 月戶口統計：20 歲以上人口 19,643,077 人。<a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858" target="_blank" rel="noopener">https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858</a></li>
+      <li>[23] U.S. Code of Federal Regulations. 21 CFR 882.5800 Cranial electrotherapy stimulator. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-882/subpart-F/section-882.5800" target="_blank" rel="noopener">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-882/subpart-F/section-882.5800</a></li>
+      <li>[24] 衛生福利部。醫療器材分類分級管理辦法（第 3 條：依風險分三級；第 5 條：得向主管機關查詢分級）。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120</a></li>
     </ul>
   </div>
 </section>
