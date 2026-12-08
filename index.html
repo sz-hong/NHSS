@@ -178,13 +178,12 @@ img.zoom{cursor:zoom-in}
 .fig2 img{display:block;width:100%;height:auto;border-radius:10px}
 .fig2 figcaption{margin-top:8px;font-weight:700;font-size:14px}
 .toc{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.tocg{padding:22px 26px}
-.tocg.two{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
-.tocg.two h3{grid-column:1/-1}
-@media(max-width:900px){.tocg.two{grid-template-columns:1fr}}
+.tocg{padding:18px 26px 12px}
+.tocol{display:grid;gap:22px;align-content:start}
+body.present #toc.cur .wrap{max-width:900px;padding-bottom:36px}
 .tocg h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .tocg h3::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--dawn)}
-.tocit{display:flex;align-items:center;gap:14px;padding:10px 6px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:18px;border-radius:8px;transition:background .2s,transform .2s;opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s,background .2s;transition-delay:calc(var(--k,0) * 70ms + .3s),calc(var(--k,0) * 70ms + .3s),0s}
+.tocit{display:flex;align-items:center;gap:14px;padding:7px 6px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:18px;border-radius:8px;transition:background .2s,transform .2s;opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s,background .2s;transition-delay:calc(var(--k,0) * 70ms + .3s),calc(var(--k,0) * 70ms + .3s),0s}
 .in .tocit{opacity:1;transform:none}
 .tocit:hover{background:rgba(250,204,21,.16)}
 .tocit i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;font-size:15px;display:grid;place-items:center}
@@ -599,33 +598,34 @@ h3.grp{margin:2px 0 8px;font-size:18px;color:var(--blue)}
   <div class="wrap">
     <h2>目錄</h2>
     <div class="toc">
-        <div class="card tocg reveal">
+      <div class="tocol">
+        <div class="card tocg reveal" style="--d:0s">
           <h3>動機與概念</h3>
           <a class="tocit" href="#problem" data-go="problem"><i>01</i><span>社會問題與設計動機</span></a>
           <a class="tocit" href="#flow" data-go="flow"><i>02</i><span>計畫目標與使用流程</span></a>
           <a class="tocit" href="#compare" data-go="compare"><i>03</i><span>市售設備比較與產品外觀</span></a>
         </div>
-        <div class="card tocg reveal" style="--d:0.12s">
+        <div class="card tocg reveal" style="--d:0.24s">
           <h3>系統與科學</h3>
           <a class="tocit" href="#arch" data-go="arch"><i>04</i><span>系統架構</span></a>
           <a class="tocit" href="#brain" data-go="brain"><i>05</i><span>腦科學基礎：可非侵入介入的腦區</span></a>
           <a class="tocit" href="#neural" data-go="neural"><i>06</i><span>非侵入式神經介面：讀取與寫入</span></a>
         </div>
-        <div class="card tocg reveal" style="--d:0.24s">
-          <h3>技術原理</h3>
-          <a class="tocit" href="#tech" data-go="tech"><i>07</i><span>外部思考與睡眠閉環</span></a>
-        </div>
-        <div class="card tocg reveal" style="--d:0.36s">
-          <h3>驗證與價值</h3>
+      </div>
+      <div class="tocol">
+        <div class="card tocg reveal" style="--d:0.12s">
+          <h3>技術與驗證</h3>
+          <a class="tocit" href="#tech" data-go="tech"><i>07</i><span>技術原理：外部思考與睡眠閉環</span></a>
           <a class="tocit" href="#eval" data-go="eval"><i>08</i><span>成效評估指標</span></a>
           <a class="tocit" href="#market" data-go="market"><i>09</i><span>商業可行性與社會效益</span></a>
           <a class="tocit" href="#swot" data-go="swot"><i>10</i><span>優缺點與 SWOT</span></a>
         </div>
-        <div class="card tocg two reveal" style="--d:0.48s;grid-column:1/-1">
+        <div class="card tocg reveal" style="--d:0.36s">
           <h3>團隊與來源</h3>
           <a class="tocit" href="#team" data-go="team"><i>11</i><span>組員分工</span></a>
           <a class="tocit" href="#refs" data-go="refs"><i>12</i><span>資料來源</span></a>
         </div>
+      </div>
     </div>
   </div>
 </section>
